@@ -31,3 +31,4 @@
 
 - `/why-india` cluster list and `/industries/mining` machine breakdown will be upgraded to interactive `<ClusterMap />` and `<MachineExplorer />` components in Phase 6.
 - Optional analytics scripts listening for `sii:consent-updated` will be mounted in Phase 7.
+
