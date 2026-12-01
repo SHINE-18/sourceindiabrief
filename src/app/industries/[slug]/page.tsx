@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight, Cpu, Wrench } from "lucide-react";
+import { AlertTriangle, ArrowRight, Wrench } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { PartLabel } from "@/components/blueprint/PartLabel";
 import { SmartImage } from "@/components/blueprint/SmartImage";
 import { AddToRfqButton } from "@/components/features/AddToRfqButton";
+import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getCategoryBySlug } from "@/content/categories";
@@ -165,30 +166,10 @@ export default async function IndustryDetailPage({
         </div>
       </section>
 
-      {/* Mining Interactive Machine Explorer Slot (completed in Phase 6) */}
+      {/* Mining Interactive Machine Explorer */}
       {ind.slug === "mining" ? (
-        <section className="mx-auto max-w-[1320px] px-5 sm:px-6 pb-8">
-          <Card variant="raised" cornerMarks className="p-6 sm:p-8">
-            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent">
-                  <Cpu aria-hidden="true" className="h-4 w-4" />
-                  <span>Machine Anatomy Breakdown</span>
-                </div>
-                <h2 className="font-display text-2xl font-bold text-text">
-                  Jaw Crusher &amp; Belt Conveyor Component Map
-                </h2>
-                <p className="max-w-[60ch] text-sm text-steel">
-                  Interactive schematic breakdown for Jaw Crushers and Belt Conveyors (Phase 6)
-                  lets maintenance and procurement engineers click assembly zones directly to queue
-                  wear parts, shafts, pulleys, and hydraulic assemblies.
-                </p>
-              </div>
-              <ButtonLink href="/submit-rfq" variant="secondary">
-                Quote Mining Spares
-              </ButtonLink>
-            </div>
-          </Card>
+        <section className="mx-auto max-w-[1320px] px-5 sm:px-6 pb-16">
+          <DynamicMachineExplorer />
         </section>
       ) : null}
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
+import { DynamicClusterMap } from "@/components/features/DynamicFeatures";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -69,16 +70,6 @@ const riskControls = [
     mitigation:
       "Private encrypted file intake, need-to-quote release strictly to audited plants, watermarked revision tracking, and NDA execution on request.",
   },
-];
-
-// TODO_CONFIRM: verify against final supplier network before publishing live cluster claims
-const indicativeClusters = [
-  { region: "Rajkot & Gujarat Belt", focus: "Investment & sand castings, CNC turning, hydraulic fittings" },
-  { region: "Pune & Western Corridor", focus: "Precision machining, automotive/heavy drivetrain gears, hydraulics" },
-  { region: "Kolhapur Foundry Cluster", focus: "Grey iron, ductile (SG) iron & cast steel housings" },
-  { region: "Coimbatore Industrial Hub", focus: "Alloy castings, pump housings, precision engineering & patterns" },
-  { region: "Ludhiana Forging & Machining", focus: "Closed/open-die forgings, shafts, fasteners & agricultural/earthmoving hardware" },
-  { region: "Jamshedpur & Eastern Heavy Belt", focus: "Heavy structural fabrications, steel plant & mining weldments" },
 ];
 
 export default function WhyIndiaPage() {
@@ -150,31 +141,9 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* Indicative Manufacturing Clusters (Phase 6 interactive ClusterMap embeds here) */}
+      {/* Interactive India Cluster Map */}
       <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20 space-y-8">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <PartLabel code="CLUSTERS" label="INDICATIVE MANUFACTURING REGIONS" />
-            <h2 className="font-display text-2xl font-bold text-text sm:text-3xl">
-              Regional Industrial Clusters
-            </h2>
-          </div>
-          <span className="font-mono text-xs text-steel">
-            Indicative manufacturing regions · Interactive map arriving in Phase 6
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {indicativeClusters.map((cluster) => (
-            <Card key={cluster.region} variant="dark" className="p-5">
-              <div className="flex items-center gap-2 font-mono text-xs text-accent-2">
-                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
-                <span>{cluster.region}</span>
-              </div>
-              <p className="mt-2 text-sm text-steel">{cluster.focus}</p>
-            </Card>
-          ))}
-        </div>
+        <DynamicClusterMap />
 
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-strong bg-ink-2 p-7">
           <div>

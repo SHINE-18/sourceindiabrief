@@ -3,7 +3,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Cog,
-  Cpu,
   Flame,
   HardHat,
   Layers,
@@ -19,6 +18,7 @@ import { PartLabel } from "@/components/blueprint/PartLabel";
 import { SectionCut } from "@/components/blueprint/SectionCut";
 import { SmartImage } from "@/components/blueprint/SmartImage";
 import { AddToRfqButton } from "@/components/features/AddToRfqButton";
+import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
 import { HeroBlueprintDrawing } from "@/components/features/HeroBlueprintDrawing";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -367,58 +367,9 @@ export default function HomePage() {
 
       <SectionCut />
 
-      {/* 6. MACHINE ANATOMY EXPLORER TEASER (Phase 6 interactive slot) */}
+      {/* 6. MACHINE ANATOMY EXPLORER */}
       <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-24">
-        <Card variant="raised" cornerMarks className="overflow-hidden p-6 sm:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
-              <PartLabel code="SYSTEM-MAP" label="MACHINE ANATOMY EXPLORER" variant="accent" />
-              <h2 className="font-display text-2xl font-bold text-text sm:text-3xl">
-                Trace complete machine assemblies down to individual sourced components
-              </h2>
-              <p className="max-w-[62ch] text-sm leading-relaxed text-steel sm:text-base">
-                From manganese jaw plates and eccentric shafts on primary crushers to idlers,
-                gearboxes, and MCC panels on conveyor lines — map sub-assemblies directly to the
-                Indian manufacturing disciplines that produce them.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <ButtonLink href="/industries/mining" variant="secondary" size="md">
-                  Mining Equipment Scope
-                </ButtonLink>
-                <ButtonLink href="/submit-rfq" variant="primary" size="md">
-                  Quote Multi-Part Assembly
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-[4px] border border-line-strong bg-ink p-5 space-y-3">
-                <div className="flex items-center justify-between border-b border-line pb-2.5 font-mono text-[11px] text-accent-2">
-                  <span>JAW CRUSHER &amp; CONVEYOR SUB-SYSTEMS</span>
-                  <Cpu aria-hidden="true" className="h-4 w-4 text-accent" />
-                </div>
-                <ul className="space-y-2 text-xs font-mono">
-                  <li className="flex items-center justify-between border-b border-line/60 pb-1.5">
-                    <span className="text-text">01 · Jaw Plates &amp; Chute Liners</span>
-                    <span className="text-accent">SII-WC / SII-CF</span>
-                  </li>
-                  <li className="flex items-center justify-between border-b border-line/60 pb-1.5">
-                    <span className="text-text">02 · Eccentric Shaft &amp; Idler Rollers</span>
-                    <span className="text-accent-2">SII-PM</span>
-                  </li>
-                  <li className="flex items-center justify-between border-b border-line/60 pb-1.5">
-                    <span className="text-text">03 · Main Frame &amp; Support Gantry</span>
-                    <span className="text-accent-2">SII-EF</span>
-                  </li>
-                  <li className="flex items-center justify-between">
-                    <span className="text-text">04 · Gearbox, Hydraulic Take-Up &amp; MCC</span>
-                    <span className="text-accent-2">SII-PT / HP / EA</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Card>
+        <DynamicMachineExplorer />
       </section>
 
       {/* 7. WHY INDIA HIGHLIGHTS */}
