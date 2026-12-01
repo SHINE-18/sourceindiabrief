@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { ImageProtectionGuard } from "@/components/blueprint/ImageProtectionGuard";
+import { CookieBanner } from "@/components/features/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StickyRfqBar } from "@/components/layout/StickyRfqBar";
@@ -58,6 +59,7 @@ export default function RootLayout({
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
         <StickyRfqBar />
+        <CookieBanner />
         <ToastViewport />
       </body>
     </html>
