@@ -38,3 +38,4 @@
 
 - Castings & Forgings process steps currently render as static stages; the interactive scroll-driven `<ProcessVisualiser />` replaces this in Phase 6.
 - Real factory photography files are not yet supplied; `<SmartImage />` serves Blueprint placeholders until `.webp` assets are placed under `/public/images/categories/<slug>/`.
+

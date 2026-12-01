@@ -1,13 +1,63 @@
-import { RouteStub } from "@/components/layout/RouteStub";
+import type { Metadata } from "next";
+import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
+import { PartLabel } from "@/components/blueprint/PartLabel";
+import { Card } from "@/components/ui/Card";
 
-export default function TermsStubPage() {
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description: "Draft terms of use governing SourceInIndia.com technical specifications and enquiries.",
+};
+
+// DRAFT_COPY — flagged for client & legal counsel sign-off prior to launch
+export default function TermsPage() {
   return (
-    <RouteStub
-      code="LEGAL-02"
-      title="Terms of Use"
-      description="Terms of use (draft copy for legal review) will be completed in Phase 3."
-      targetPhase="PHASE 3 LEGAL"
-    />
+    <main id="main-content" className="flex-1">
+      <section className="relative overflow-hidden border-b border-line-strong py-14 md:py-20">
+        <BlueprintGrid variant="dark" />
+        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-4">
+          <PartLabel code="LEGAL-02" label="DRAFT FOR LEGAL REVIEW" variant="accent" />
+          <h1 className="font-display text-4xl font-bold text-text">Terms of Use</h1>
+          <p className="max-w-[65ch] text-sm text-steel">
+            Draft terms prepared for legal review before commercial launch.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14">
+        <Card variant="dark" className="max-w-4xl space-y-5 p-7 text-sm leading-relaxed text-steel">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-text">
+              1. Informational Specifications
+            </h2>
+            <p className="mt-1.5">
+              Material grades, ASTM/EN references, and manufacturing sequences shown on
+              SourceInIndia.com are indicative engineering guidance only. Final specifications,
+              tolerances, testing standards, and Incoterms are governed strictly by signed
+              quotations, purchase orders, and approved buyer drawings.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg font-semibold text-text">
+              2. Non-E-Commerce RFQ Platform
+            </h2>
+            <p className="mt-1.5">
+              Submitting an RFQ or adding component families to the RFQ basket initiates a
+              technical quoting enquiry and does not constitute a binding purchase order or price
+              commitment.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg font-semibold text-text">
+              3. Intellectual Property
+            </h2>
+            <p className="mt-1.5">
+              Buyers retain full intellectual property ownership over all submitted drawings, CAD
+              models, and proprietary designs. Site design, technical schematics, and visual media
+              on SourceInIndia.com may not be scraped or redistributed without written consent.
+            </p>
+          </div>
+        </Card>
+      </section>
+    </main>
   );
 }
-
