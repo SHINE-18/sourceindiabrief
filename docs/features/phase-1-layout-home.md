@@ -39,3 +39,4 @@
 - Services, Industries, Why India, How We Work, About, Contact, and Legal pages render stubs and will be built out in Phase 3.
 - `/submit-rfq` form, file uploads, and API routes will be implemented in Phase 4.
 - `/insights` MDX articles and interactive Phase 6 diagrams will follow in Phases 5 and 6.
+
