@@ -10,9 +10,42 @@ function estimateReadingMinutes(markdown: string): number {
   return Math.max(1, Math.ceil(words / 200));
 }
 
+export function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+export interface TocHeading {
+  level: 2 | 3;
+  text: string;
+  id: string;
+}
+
+export function extractHeadings(markdown: string): TocHeading[] {
+  const headings: TocHeading[] = [];
+  for (const line of markdown.split(/\r?\n/)) {
+    const h2 = line.match(/^##\s+(.+)$/);
+    if (h2) {
+      const text = h2[1].trim();
+      headings.push({ level: 2, text, id: slugifyHeading(text) });
+      continue;
+    }
+    const h3 = line.match(/^###\s+(.+)$/);
+    if (h3) {
+      const text = h3[1].trim();
+      headings.push({ level: 3, text, id: slugifyHeading(text) });
+    }
+  }
+  return headings;
+}
+
 /**
  * Loads MDX insights from `content/insights/`.
- * By default returns only `status === "published"` in production (and optionally drafts in dev).
+ * Draft posts are visible ONLY when `includeDraftsInDev` is true AND `NODE_ENV !== "production"`.
  */
 export function getAllInsights(includeDraftsInDev = false): InsightPost[] {
   if (!fs.existsSync(INSIGHTS_DIR)) {
@@ -53,3 +86,9 @@ export function getAllInsights(includeDraftsInDev = false): InsightPost[] {
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+export function getInsightBySlug(
+  slug: string,
+  includeDraftsInDev = false
+): InsightPost | undefined {
+  return getAllInsights(includeDraftsInDev).find((post) => post.slug === slug);
+}
