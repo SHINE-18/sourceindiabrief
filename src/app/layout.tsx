@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { ImageProtectionGuard } from "@/components/blueprint/ImageProtectionGuard";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { StickyRfqBar } from "@/components/layout/StickyRfqBar";
 import { ToastViewport } from "@/components/ui/Toast";
 import { siteConfig } from "@/content/site-config";
 import "./globals.css";
@@ -46,12 +49,15 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-ink text-text antialiased selection:bg-accent selection:text-ink">
+      <body className="min-h-full flex flex-col bg-ink text-text antialiased selection:bg-accent selection:text-ink pb-16 md:pb-0">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <ImageProtectionGuard />
-        {children}
+        <Header />
+        <div className="flex-1 flex flex-col">{children}</div>
+        <Footer />
+        <StickyRfqBar />
         <ToastViewport />
       </body>
     </html>
