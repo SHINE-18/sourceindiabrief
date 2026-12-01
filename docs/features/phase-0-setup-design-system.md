@@ -40,3 +40,4 @@
 
 - Full site navigation (`Header`, `MegaMenu`, `MobileNav`, `Footer`, `StickyRfqBar`) and full Home page sections will be built in Phase 1.
 - Category, Service, Industry, and MDX Insight seed data will be populated in Phases 2, 3, and 5.
+
