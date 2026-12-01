@@ -10,7 +10,7 @@ import { industries } from "@/content/industries";
 import type { IndustrySlug } from "@/content/types";
 
 export const metadata: Metadata = {
-  title: "Industries — Mining, Construction, Asphalt, Concrete & Recycling",
+  title: "Industries We Supply",
   description:
     "Sourced wear parts, castings, CNC components, hydraulics, and structural fabrications built to drawing for heavy industrial sectors.",
 };

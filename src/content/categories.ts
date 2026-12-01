@@ -777,7 +777,8 @@ export const categories: CategoryItem[] = [
     technicalNotes: [
       "IP protection rating options (e.g. IP54 / IP55 / IP65) built to enclosure specification.",
       "Factory Acceptance Test (FAT) with live video or third-party witness option.",
-      "Destination-market electrical compliance (TODO_CONFIRM per project: IEC / UL / AS/NZS scope confirmed at feasibility).",
+      // TODO_CONFIRM: confirm certified destination-market compliance capabilities (IEC / UL / AS/NZS)
+      "Destination-market electrical compliance (IEC / UL / AS/NZS scope confirmed per project at feasibility).",
     ],
     materials: [
       {
@@ -866,8 +867,9 @@ export const categories: CategoryItem[] = [
       },
       {
         question: "How are destination country electrical standards handled?",
+        // TODO_CONFIRM: confirm exact regional compliance listings with electrical partner plants
         answer:
-          "Target grid voltage, frequency, wiring color codes, and market compliance standards (TODO_CONFIRM per project) must be stated in the RFQ so panel shops quote compliant assemblies.",
+          "Target grid voltage, frequency, wiring color codes, and destination compliance requirements must be stated in the RFQ so panel shops quote compliant assemblies.",
       },
       {
         question: "What do you verify during Factory Acceptance Testing (FAT)?",

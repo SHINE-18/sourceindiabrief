@@ -1,13 +1,13 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { PartLabel } from "@/components/blueprint/PartLabel";
 import { RfqForm } from "@/components/features/RfqForm";
+import { TrackEventOnMount } from "@/components/features/TrackEventOnMount";
 
 export const metadata: Metadata = {
-  title: "Submit RFQ — Confidential Drawing & Component Intake",
+  title: "Submit RFQ — Confidential Drawing Intake",
   description:
-    "Submit engineering drawings, quantities, and material requirements for drawing-controlled component sourcing from qualified Indian manufacturers.",
+    "Submit engineering drawings, quantities, and material specs for confidential component sourcing from qualified Indian manufacturers.",
 };
 
 export default function SubmitRfqPage() {
@@ -28,15 +28,8 @@ export default function SubmitRfqPage() {
       </section>
 
       <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-12 md:py-16">
-        <Suspense
-          fallback={
-            <div className="rounded-[4px] border border-line-strong bg-ink-2 p-8 font-mono text-xs text-steel">
-              Initializing RFQ Intake Workspace...
-            </div>
-          }
-        >
-          <RfqForm />
-        </Suspense>
+        <TrackEventOnMount event="rfq_start" />
+        <RfqForm />
       </section>
     </main>
   );

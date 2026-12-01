@@ -53,12 +53,7 @@ export function GalleryLightbox({
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {items.map((item, idx) => (
           <figure key={item.src} className="group space-y-2.5">
-            <button
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Inspect ${categoryTitle} image: ${item.alt}`}
-              className="relative block w-full text-left rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
-            >
+            <div className="relative">
               <SmartImageView
                 src={item.src}
                 hasAsset={item.hasAsset}
@@ -71,13 +66,20 @@ export function GalleryLightbox({
                 shotBrief={item.shotBrief}
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
-              <span
-                aria-hidden="true"
-                className="absolute right-3 bottom-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-line-strong bg-ink/85 text-accent-2 transition-colors group-hover:border-accent group-hover:text-accent"
+              <button
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Inspect ${categoryTitle} image: ${item.alt}`}
+                className="absolute inset-0 z-20 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
               >
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-            </button>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-line-strong bg-ink/85 text-accent-2 transition-colors group-hover:border-accent group-hover:text-accent"
+                >
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </button>
+            </div>
             <figcaption className="flex items-baseline justify-between gap-3 text-xs text-steel">
               <span>{item.shotBrief}</span>
               <span className="font-mono text-[10px] text-accent-2 shrink-0">

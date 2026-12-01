@@ -13,9 +13,9 @@ import { categories } from "@/content/categories";
 import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
-  title: "What We Source — Engineered Components from India",
+  title: "What We Source — 8 Component Families",
   description:
-    "Explore eight industrial component families sourced from qualified Indian manufacturers: castings, CNC machining, fabrications, hydraulics, wear parts, and equipment.",
+    "Explore eight engineered component families from qualified Indian plants: castings, CNC machining, fabrications, hydraulics, and wear parts.",
 };
 
 export default function WhatWeSourcePage() {

@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!ind) return { title: "Industry Not Found" };
 
   return {
-    title: `${ind.title} Equipment & Component Sourcing from India`,
+    title: `${ind.title} Component Sourcing`,
     description: ind.summary.slice(0, 155),
     alternates: { canonical: `/industries/${ind.slug}` },
   };

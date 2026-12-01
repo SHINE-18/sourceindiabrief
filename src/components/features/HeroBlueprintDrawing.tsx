@@ -1,21 +1,11 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { CornerMarks } from "@/components/blueprint/CornerMarks";
 import { PartLabel } from "@/components/blueprint/PartLabel";
 
 /**
  * Technical drive-housing and stepped shaft engineering line-drawing for the Home hero.
- * Immediately legible in initial DOM; gently draws contour lines on mount when motion is allowed.
+ * Server-rendered with CSS contour draw animation and automatic reduced-motion support.
  */
 export function HeroBlueprintDrawing() {
-  const prefersReducedMotion = useReducedMotion();
-
-  const drawTransition = {
-    duration: prefersReducedMotion ? 0 : 1.1,
-    ease: "easeOut" as const,
-  };
-
   return (
     <div className="relative rounded-[4px] border border-line-strong bg-ink-2/90 p-5 sm:p-6">
       <CornerMarks tone="cyan" size="md" />
@@ -54,25 +44,21 @@ export function HeroBlueprintDrawing() {
         />
 
         {/* Stepped precision shaft outline */}
-        <motion.path
+        <path
           d="M 88 182 L 154 182 L 154 164 L 240 164 L 240 144 L 400 144 L 400 164 L 486 164 L 486 182 L 552 182 L 552 228 L 486 228 L 486 246 L 400 246 L 400 266 L 240 266 L 240 246 L 154 246 L 154 228 L 88 228 Z"
           fill="rgba(26, 37, 64, 0.45)"
           stroke="#E6EDF5"
           strokeWidth="1.8"
-          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0.35 }}
-          animate={{ pathLength: 1 }}
-          transition={drawTransition}
+          className="blueprint-draw-stroke"
         />
 
         {/* Cast housing flanges & ribs */}
-        <motion.path
+        <path
           d="M 210 108 L 430 108 L 456 144 L 456 266 L 430 302 L 210 302 L 184 266 L 184 144 Z"
           fill="none"
           stroke="#4FC3F7"
           strokeWidth="1.5"
-          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0.25 }}
-          animate={{ pathLength: 1 }}
-          transition={{ ...drawTransition, delay: prefersReducedMotion ? 0 : 0.15 }}
+          className="blueprint-draw-stroke"
         />
 
         {/* Bore inner rings */}
@@ -97,7 +83,15 @@ export function HeroBlueprintDrawing() {
         <line x1="88" y1="342" x2="552" y2="342" stroke="#4FC3F7" strokeWidth="1" />
         <line x1="88" y1="234" x2="88" y2="350" stroke="rgba(79,195,247,0.45)" strokeWidth="1" />
         <line x1="552" y1="234" x2="552" y2="350" stroke="rgba(79,195,247,0.45)" strokeWidth="1" />
-        <rect x="242" y="331" width="156" height="22" rx="2" fill="#0B1220" stroke="rgba(120,160,220,0.35)" />
+        <rect
+          x="242"
+          y="331"
+          width="156"
+          height="22"
+          rx="2"
+          fill="#0B1220"
+          stroke="rgba(120,160,220,0.35)"
+        />
         <text
           x="320"
           y="346"
@@ -113,13 +107,7 @@ export function HeroBlueprintDrawing() {
         <line x1="352" y1="173" x2="466" y2="66" stroke="#FF6B1A" strokeWidth="1.1" />
         <circle cx="352" cy="173" r="3" fill="#FF6B1A" />
         <rect x="466" y="48" width="144" height="36" rx="2" fill="#0B1220" stroke="#FF6B1A" />
-        <text
-          x="476"
-          y="64"
-          fill="#E6EDF5"
-          fontSize="10"
-          fontFamily="var(--font-mono), monospace"
-        >
+        <text x="476" y="64" fill="#E6EDF5" fontSize="10" fontFamily="var(--font-mono), monospace">
           Ø 120 H7 BORE
         </text>
         <text
@@ -134,14 +122,16 @@ export function HeroBlueprintDrawing() {
 
         <line x1="194" y1="142" x2="88" y2="68" stroke="#4FC3F7" strokeWidth="1.1" />
         <circle cx="194" cy="142" r="3" fill="#4FC3F7" />
-        <rect x="24" y="46" width="148" height="36" rx="2" fill="#0B1220" stroke="rgba(79,195,247,0.6)" />
-        <text
-          x="34"
-          y="62"
-          fill="#4FC3F7"
-          fontSize="10"
-          fontFamily="var(--font-mono), monospace"
-        >
+        <rect
+          x="24"
+          y="46"
+          width="148"
+          height="36"
+          rx="2"
+          fill="#0B1220"
+          stroke="rgba(79,195,247,0.6)"
+        />
+        <text x="34" y="62" fill="#4FC3F7" fontSize="10" fontFamily="var(--font-mono), monospace">
           CAST HOUSING
         </text>
         <text
@@ -172,4 +162,3 @@ export function HeroBlueprintDrawing() {
     </div>
   );
 }
-
