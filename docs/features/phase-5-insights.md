@@ -30,3 +30,4 @@
 2. Start production server (`pnpm start`) and confirm `/insights` hides all `status: "draft"` posts, draft article URLs return `404`, `/insights/feed.xml` returns HTTP `200` XML, and `POST /api/newsletter` validates emails cleanly.
 3. Start development server (`pnpm dev`), open `/insights`, verify all 8 draft articles appear with `DEV DRAFT` badges, test category filtering and title search, and open an article to inspect MDX formatting, Table of Contents anchor links, and `Article` JSON-LD.
 4. Change `status: "draft"` to `status: "published"` in any `.mdx` frontmatter to publish an article to Home, Category pages, `/insights`, and RSS.
+

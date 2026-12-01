@@ -10,6 +10,7 @@ import { SectionCut } from "@/components/blueprint/SectionCut";
 import { SmartImage } from "@/components/blueprint/SmartImage";
 import { AddToRfqButton } from "@/components/features/AddToRfqButton";
 import { CategoryStickyBar } from "@/components/features/CategoryStickyBar";
+import { DynamicProcessVisualiser } from "@/components/features/DynamicFeatures";
 import { GalleryLightbox, type ResolvedGalleryItem } from "@/components/features/GalleryLightbox";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
@@ -377,19 +378,23 @@ export default async function CategoryDetailPage({
 
         <DimensionLine label={`${cat.processes.length} CONTROLLED PRODUCTION STAGES`} className="my-8" />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cat.processes.map((step, idx) => (
-            <div
-              key={step}
-              className="relative rounded-[4px] border border-line bg-ink-2 p-5"
-            >
-              <span className="font-mono text-xs text-accent">
-                STAGE {String(idx + 1).padStart(2, "0")}
-              </span>
-              <p className="mt-2 font-display text-base font-semibold text-text">{step}</p>
-            </div>
-          ))}
-        </div>
+        {cat.slug === "castings-forgings" ? (
+          <DynamicProcessVisualiser />
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {cat.processes.map((step, idx) => (
+              <div
+                key={step}
+                className="relative rounded-[4px] border border-line bg-ink-2 p-5"
+              >
+                <span className="font-mono text-xs text-accent">
+                  STAGE {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-2 font-display text-base font-semibold text-text">{step}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-4">
