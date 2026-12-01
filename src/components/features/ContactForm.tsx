@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { useToastStore } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 
+z.config({ jitless: true });
+
 const contactFormSchema = z.object({
   name: z.string().trim().min(2, "Name is required"),
   company: z.string().trim().min(2, "Company name is required"),

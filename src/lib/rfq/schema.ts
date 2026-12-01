@@ -2,6 +2,8 @@ import { z } from "zod";
 import { categories } from "@/content/categories";
 import type { CategorySlug } from "@/content/types";
 
+z.config({ jitless: true });
+
 export const RFQ_ACCEPTED_EXTENSIONS = [
   "pdf",
   "dwg",

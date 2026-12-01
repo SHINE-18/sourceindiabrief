@@ -9,28 +9,28 @@ importers:
   .:
     dependencies:
       '@hookform/resolvers':
-        specifier: ^7.0.10
+        specifier: 7.0.10
         version: 7.0.10(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)
       '@supabase/supabase-js':
-        specifier: ^2.120.0
+        specifier: 2.120.0
         version: 2.120.0
       clsx:
-        specifier: ^2.1.1
+        specifier: 2.1.1
         version: 2.1.1
       framer-motion:
-        specifier: ^14.14.0
+        specifier: 14.14.0
         version: 14.14.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       gray-matter:
-        specifier: ^4.0.3
+        specifier: 4.0.3
         version: 4.0.3
       lucide-react:
-        specifier: ^1.85.0
+        specifier: 1.85.0
         version: 1.85.0(@types/react@19.3.3)(react@19.3.0)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.16)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next-mdx-remote:
-        specifier: ^6.0.0
+        specifier: 6.0.0
         version: 6.0.0(@types/react@19.3.3)(react@19.3.0)
       react:
         specifier: 19.3.0
@@ -39,19 +39,19 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       react-hook-form:
-        specifier: ^7.92.0
+        specifier: 7.92.0
         version: 7.92.0(@types/react@19.3.3)(react@19.3.0)
       resend:
-        specifier: ^6.41.0
+        specifier: 6.41.0
         version: 6.41.0
       tailwind-merge:
-        specifier: ^3.7.2
+        specifier: 3.7.2
         version: 3.7.2
       zod:
-        specifier: ^4.6.7
+        specifier: 4.6.7
         version: 4.6.7
       zustand:
-        specifier: ^5.1.0
+        specifier: 5.1.0
         version: 5.1.0(@types/react@19.3.3)(react@19.3.0)
     devDependencies:
       '@tailwindcss/turbopack':
@@ -73,10 +73,10 @@ importers:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-config-prettier:
-        specifier: ^10.1.9
+        specifier: 10.1.9
         version: 10.1.9(eslint@9.39.5(jiti@2.7.0))
       prettier:
-        specifier: ^3.10.1
+        specifier: 3.10.1
         version: 3.10.1
       tailwindcss:
         specifier: 4.3.3

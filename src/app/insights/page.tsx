@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { getAllInsights } from "@/lib/insights";
 
 export const metadata: Metadata = {
-  title: "Insights — Technical Sourcing Guides & Market Intelligence",
+  title: "Insights — Technical Sourcing Guides",
   description:
     "Engineering guides on wear alloys, casting drawings, Indian foundry audits, IP protection, Incoterms, and raw material drivers.",
 };

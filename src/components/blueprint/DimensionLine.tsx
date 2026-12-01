@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 export interface DimensionLineProps {
@@ -12,7 +9,7 @@ export interface DimensionLineProps {
 
 /**
  * SVG drafting dimension line with perpendicular end ticks and mono measurement callout.
- * Reveals line draw gently on scroll while remaining immediately readable and reduced-motion safe.
+ * Pure CSS stroke animation respects `prefers-reduced-motion` with zero JS hydration overhead.
  */
 export function DimensionLine({
   label,
@@ -20,7 +17,6 @@ export function DimensionLine({
   variant = "dark",
   className,
 }: DimensionLineProps) {
-  const prefersReducedMotion = useReducedMotion();
   const lineColor = variant === "paper" ? "stroke-paper-ink/35" : "stroke-accent-2/55";
   const tickColor = variant === "paper" ? "stroke-paper-ink/60" : "stroke-accent-2";
   const labelColor =
@@ -43,17 +39,13 @@ export function DimensionLine({
       >
         <line x1="1" y1="2" x2="1" y2="14" className={tickColor} strokeWidth="1.5" />
         <line x1="799" y1="2" x2="799" y2="14" className={tickColor} strokeWidth="1.5" />
-        <motion.line
+        <line
           x1="1"
           y1="8"
           x2="799"
           y2="8"
-          className={lineColor}
+          className={cn(lineColor, "blueprint-draw-stroke")}
           strokeWidth="1"
-          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0.25 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
         />
       </svg>
 
@@ -71,4 +63,3 @@ export function DimensionLine({
     </div>
   );
 }
-

@@ -12,6 +12,7 @@ import { AddToRfqButton } from "@/components/features/AddToRfqButton";
 import { CategoryStickyBar } from "@/components/features/CategoryStickyBar";
 import { DynamicProcessVisualiser } from "@/components/features/DynamicFeatures";
 import { GalleryLightbox, type ResolvedGalleryItem } from "@/components/features/GalleryLightbox";
+import { TrackEventOnMount } from "@/components/features/TrackEventOnMount";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -112,6 +113,7 @@ export default async function CategoryDetailPage({
 
   return (
     <main id="main-content" className="flex-1">
+      <TrackEventOnMount event="category_view" props={{ category: cat.slug }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

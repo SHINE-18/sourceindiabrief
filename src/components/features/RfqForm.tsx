@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -19,6 +19,7 @@ import { useToastStore } from "@/components/ui/Toast";
 import { categories } from "@/content/categories";
 import type { BasketItem, CategorySlug } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { trackAnalyticsEvent } from "@/lib/analytics/events";
 import { useRfqBasketStore } from "@/lib/rfq/basket-store";
 import {
   isAcceptedRfqFile,
@@ -120,7 +121,6 @@ function uploadFileWithProgress(
 
 export function RfqForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const pushToast = useToastStore((s) => s.push);
 
   const storeBasket = useRfqBasketStore((s) => s.items);
@@ -151,7 +151,8 @@ export function RfqForm() {
       }
     } catch {}
 
-    const categoryParam = searchParams.get("category") as CategorySlug | null;
+    const params = new URLSearchParams(window.location.search);
+    const categoryParam = params.get("category") as CategorySlug | null;
     const validSlugs = new Set(categories.map((c) => c.slug));
 
     const mergedCats = new Set<CategorySlug>(
@@ -169,7 +170,7 @@ export function RfqForm() {
     setForm({ ...nextDraft, categories: Array.from(mergedCats) });
     setBasketDraft(storeBasket);
     setHydrated(true);
-  }, [searchParams, storeBasket]);
+  }, [storeBasket]);
 
   // Autosave text fields (never storing File objects)
   useEffect(() => {
@@ -363,9 +364,11 @@ export function RfqForm() {
 
   const goNext = () => {
     if (step === 1 && validateStep1()) {
+      trackAnalyticsEvent("rfq_step_complete", { step: 1 });
       setStep(2);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (step === 2 && validateStep2()) {
+      trackAnalyticsEvent("rfq_step_complete", { step: 2 });
       setStep(3);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -424,6 +427,10 @@ export function RfqForm() {
       try {
         window.localStorage.removeItem(DRAFT_STORAGE_KEY);
       } catch {}
+      trackAnalyticsEvent("rfq_submit", {
+        categoriesCount: clientCheck.data.categories.length,
+        filesCount: clientCheck.data.files.length,
+      });
       clearBasket();
       pushToast({
         title: "RFQ submitted",

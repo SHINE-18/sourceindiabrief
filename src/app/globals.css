@@ -161,3 +161,29 @@
 .skip-link:focus {
   top: 1rem;
 }
+
+@keyframes blueprint-line-draw {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0.72;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.blueprint-draw-stroke {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 0;
+  animation: blueprint-line-draw 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-draw-stroke {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

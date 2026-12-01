@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, Download } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { CornerMarks } from "@/components/blueprint/CornerMarks";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
+import { TrackedDownloadLink } from "@/components/features/TrackedDownloadLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { hasPublicDownload } from "@/lib/media";
 
 export const metadata: Metadata = {
-  title: "How We Work — 9-Step Sourcing & 5-Gate Qualification",
+  title: "How We Work — 9-Step Sourcing Process",
   description:
     "Our 9-step drawing-to-dock workflow, 5-gate Indian supplier qualification funnel, inspection milestones, and weekly buyer communication cadence.",
 };
@@ -241,24 +242,18 @@ export default function HowWeWorkPage() {
           {hasSampleReport || hasAuditChecklist ? (
             <div className="flex flex-wrap gap-4 pt-2">
               {hasSampleReport ? (
-                <a
+                <TrackedDownloadLink
                   href="/downloads/sample-inspection-report.pdf"
-                  download
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-paper-ink bg-paper-ink px-5 py-2.5 font-display text-sm font-semibold text-paper hover:opacity-90"
-                >
-                  <Download aria-hidden="true" className="h-4 w-4 text-accent" />
-                  Download Sample Inspection Report
-                </a>
+                  label="Download Sample Inspection Report"
+                  variant="solid"
+                />
               ) : null}
               {hasAuditChecklist ? (
-                <a
+                <TrackedDownloadLink
                   href="/downloads/supplier-audit-checklist.pdf"
-                  download
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-paper-ink bg-transparent px-5 py-2.5 font-display text-sm font-semibold text-paper-ink hover:bg-paper-2"
-                >
-                  <Download aria-hidden="true" className="h-4 w-4 text-accent-paper" />
-                  Download Supplier Audit Checklist
-                </a>
+                  label="Download Supplier Audit Checklist"
+                  variant="outline"
+                />
               ) : null}
             </div>
           ) : null}

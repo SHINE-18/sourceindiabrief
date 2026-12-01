@@ -4,6 +4,7 @@ import { Check, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useToastStore } from "@/components/ui/Toast";
 import type { CategorySlug } from "@/content/types";
+import { trackAnalyticsEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/cn";
 import { useRfqBasketStore } from "@/lib/rfq/basket-store";
 
@@ -51,6 +52,7 @@ export function AddToRfqButton({
     }
 
     addItem({ id, type, label, categorySlug });
+    trackAnalyticsEvent("basket_add", { category: categorySlug, itemType: type });
     pushToast({
       title: "Added to RFQ basket",
       description: `${label} queued for quotation.`,

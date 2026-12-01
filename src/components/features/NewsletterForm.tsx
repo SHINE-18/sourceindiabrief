@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useToastStore } from "@/components/ui/Toast";
+import { trackAnalyticsEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/cn";
 
 export function NewsletterForm({ className }: { className?: string }) {
@@ -36,6 +37,7 @@ export function NewsletterForm({ className }: { className?: string }) {
       }
       setStatus("done");
       setEmail("");
+      trackAnalyticsEvent("newsletter_signup");
       pushToast({
         title: "Subscribed to Market Intelligence",
         description: "You will receive technical guides and steel/foundry updates.",

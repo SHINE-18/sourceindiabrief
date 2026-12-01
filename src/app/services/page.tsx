@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Services — Procurement, Engineering, QA & Supplier Development",
+  title: "Services — Sourcing, Engineering & QA",
   description:
     "End-to-end India industrial sourcing services: drawing-first procurement, DFM engineering support, pre-shipment inspection, and supplier development.",
 };

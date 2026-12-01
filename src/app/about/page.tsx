@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
-  title: "About SourceInIndia — Drawing-Controlled Industrial Sourcing",
+  title: "About Us — Drawing-Controlled Sourcing",
   description:
     "Our mission and engineering-led sourcing approach connecting overseas industrial buyers with qualified Indian manufacturers.",
 };

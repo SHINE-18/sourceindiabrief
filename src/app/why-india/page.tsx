@@ -8,9 +8,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
-  title: "Why India — Industrial Clusters, Engineering & Risk Control",
+  title: "Why India — Clusters & Risk Control",
   description:
-    "Why overseas industrial buyers source castings, CNC parts, and assemblies from India—and how SourceInIndia manages quality, communication, logistics, and IP risks.",
+    "Why industrial buyers source castings, CNC parts, and assemblies from India—and how SourceInIndia manages quality, logistics, and IP risks.",
 };
 
 // DRAFT_COPY — no unverified statistics; indicative clusters marked TODO_CONFIRM
