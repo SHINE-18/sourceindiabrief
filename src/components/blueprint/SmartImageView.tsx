@@ -193,7 +193,7 @@ export function SmartImageView({
             width={width}
             height={height}
             sizes={sizes}
-            priority={priority}
+            preload={priority}
             className="h-full w-full object-cover blueprint-photo-grade"
           />
           <div
@@ -314,4 +314,3 @@ export function SmartImageView({
     </div>
   );
 }
-

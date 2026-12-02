@@ -1,5 +1,7 @@
 # SourceInIndia Image & Photography Guide
 
+The homepage gearset and eight category covers currently use AI-generated industrial illustrations. The gallery slots use technical drawings until plant or product photography is supplied. The category image paths below also feed the catalogue and detail pages.
+
 ## How `<SmartImage />` Works (Zero Code Changes Needed)
 
 Every category and editorial image slot uses `<SmartImage />`. At render/build time, the server checks whether the target file exists under `public/`:
@@ -67,4 +69,3 @@ Place files under `public/images/categories/<slug>/`:
 - `gallery-1.webp` (`1200×900`, 4:3): Modular pre-piped and pre-wired industrial equipment skid.
 - `gallery-2.webp` (`1200×900`, 4:3): Engineers conducting Factory Acceptance Test (FAT) and dimensional sign-off.
 - `gallery-3.webp` (`1200×900`, 4:3): Export crating and sea-container lashing with moisture barrier packaging.
-

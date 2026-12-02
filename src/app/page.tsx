@@ -1,32 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
+import "@/styles/home.css";
 import {
   ArrowRight,
   CheckCircle2,
   Cog,
+  FileCheck2,
   Flame,
   HardHat,
   Layers,
   Lock,
   Pickaxe,
   Recycle,
+  ScanLine,
   ShieldCheck,
 } from "lucide-react";
-import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
-import { CornerMarks } from "@/components/blueprint/CornerMarks";
-import { DimensionLine } from "@/components/blueprint/DimensionLine";
-import { PartLabel } from "@/components/blueprint/PartLabel";
-import { SectionCut } from "@/components/blueprint/SectionCut";
+import { ManufacturingHero } from "@/components/features/ManufacturingHero";
+import { CapabilityIndex } from "@/components/features/CapabilityIndex";
 import { SmartImage } from "@/components/blueprint/SmartImage";
-import { AddToRfqButton } from "@/components/features/AddToRfqButton";
-import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
-import { HeroBlueprintDrawing } from "@/components/features/HeroBlueprintDrawing";
-import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { categories } from "@/content/categories";
+import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
+import { ButtonLink } from "@/components/ui/Button";
 import { industries } from "@/content/industries";
+import { services } from "@/content/services";
 import { siteConfig } from "@/content/site-config";
-import type { IndustrySlug } from "@/content/types";
+import type { CategorySlug, IndustrySlug } from "@/content/types";
+import { IMAGE_PROTECTION_ENABLED, IMAGE_WATERMARK_TEXT } from "@/lib/image-protection";
 import { getAllInsights } from "@/lib/insights";
+
+const safeguardIcons = [FileCheck2, ShieldCheck, ScanLine, Lock];
 
 const industryIcons: Record<IndustrySlug, typeof Pickaxe> = {
   mining: Pickaxe,
@@ -86,6 +88,66 @@ const whyIndiaHighlights = [
   },
 ];
 
+interface ShopFloorOperation {
+  code: string;
+  title: string;
+  subtitle: string;
+  imageSrc: string;
+  imageAlt: string;
+  summary: string;
+  categorySlug: CategorySlug;
+  routeChecks: string[];
+}
+
+const shopFloorOperations: ShopFloorOperation[] = [
+  {
+    code: "OPS-01 · CASTING & FORGING",
+    title: "Foundry & Pour Control",
+    subtitle: "Green sand · Resin no-bake · Shell mould · Closed-die forging",
+    imageSrc: "/images/operations/foundry.webp",
+    imageAlt:
+      "Rough iron and alloy steel industrial castings staged on an audited Indian foundry yard",
+    summary:
+      "Metallurgy controlled per melt ladle across grey iron, SG ductile iron, high-chrome iron, and manganese or alloy steel.",
+    categorySlug: "castings-forgings",
+    routeChecks: [
+      "Pattern & gating allowance sign-off before first pour",
+      "Spectrometer (OES) heat-batch chemistry & EN 10204 3.1 certs",
+      "Normalising, quench/temper verify + UT / MPI non-destructive checks",
+    ],
+  },
+  {
+    code: "OPS-02 · PRECISION MACHINING",
+    title: "CNC Turning, Milling & Bores",
+    subtitle: "Multi-axis centres · Deep-hole drilling · Cylindrical grinding",
+    imageSrc: "/images/operations/machining.webp",
+    imageAlt: "Precision bore and outer-diameter gauging on a machined industrial steel shaft",
+    summary:
+      "Tight-tolerance bar stock, forged blanks, and proof-machined castings inspected against your GD&T datums before shipment.",
+    categorySlug: "precision-machining",
+    routeChecks: [
+      "First-Article Inspection (FAI) across critical GD&T callouts",
+      "CMM concentricity, true-position, and Ra surface finish readings",
+      "Go/no-go spline, thread & bearing-journal verification",
+    ],
+  },
+  {
+    code: "OPS-03 · FABRICATION & SKIDS",
+    title: "Heavy Weldments & Frames",
+    subtitle: "CNC plate profiling · Qualified welds · Post-weld line boring",
+    imageSrc: "/images/operations/welding.webp",
+    imageAlt: "Heavy welded structural steel machine frame staged inside an Indian fabrication bay",
+    summary:
+      "Structural frames, conveyor trusses, chutes, and modular skids built to WPS procedures with stress relief and export coating.",
+    categorySlug: "engineered-fabrications",
+    routeChecks: [
+      "Qualified WPS / welder records and weld NDT (DPT / MPI / UT)",
+      "Vibratory or furnace stress relief prior to datum line-boring",
+      "Sa 2.5 abrasive blast prep and wet-film / DFT paint audit",
+    ],
+  },
+];
+
 export default function HomePage() {
   const { trust, fallbackProcessClaims } = siteConfig;
   const trustStats = [
@@ -100,370 +162,347 @@ export default function HomePage() {
   const publishedInsights = getAllInsights(false).slice(0, 3);
 
   return (
-    <main id="main-content" className="flex-1">
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden border-b border-line-strong py-16 md:py-24 lg:py-28">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <PartLabel code="SII-RFQ-DESK" label="DRAWING-TO-DOCK SOURCING" />
-              <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-text sm:text-5xl lg:text-6xl">
-                Engineered components from India. Sourced, inspected, shipped.
-              </h1>
-              <p className="max-w-[62ch] text-base leading-relaxed text-steel sm:text-lg">
-                We connect mining, construction, asphalt, concrete and processing businesses with
-                qualified Indian manufacturers, and manage quality from drawing to dock.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <ButtonLink href="/submit-rfq" variant="primary" size="lg">
-                  Submit RFQ
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </ButtonLink>
-                <ButtonLink href="/what-we-source" variant="secondary" size="lg">
-                  Explore What We Source
-                </ButtonLink>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-mono text-xs text-steel">
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
-                  NDA available before upload
-                </span>
-                <span>STEP / IGES / DWG / PDF</span>
-                <span>No minimum catalogue lock-in</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <HeroBlueprintDrawing />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. TRUST STRIP */}
-      <section
-        aria-label="Core sourcing safeguards"
-        className="border-b border-line bg-ink-2/90 py-5"
-      >
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-6">
-          {trustStats.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {trustStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="border-l-2 border-accent pl-3"
-                >
-                  <p className="font-display text-xl font-bold text-text">{stat.value}</p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {fallbackProcessClaims.map((claim, idx) => (
-                <li
-                  key={claim}
-                  className="flex items-center gap-3 rounded-[2px] border border-line bg-ink/70 px-3.5 py-2.5"
-                >
-                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
-                  <div className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-accent-2">
-                      PROC-0{idx + 1}
-                    </span>
-                    <span className="block text-sm font-medium text-text">{claim}</span>
-                  </div>
+    <main id="main-content" className="home">
+      <ManufacturingHero />
+      <section className="safeguards" aria-label="Core sourcing safeguards">
+        <ul className="site-width">
+          {trustStats.length
+            ? trustStats.map((stat) => (
+                <li key={stat.label + stat.value}>
+                  <b>{stat.value}</b> {stat.label}
                 </li>
-              ))}
-            </ul>
-          )}
-        </div>
+              ))
+            : fallbackProcessClaims.map((claim, index) => {
+                const Icon = safeguardIcons[index] ?? ShieldCheck;
+                return (
+                  <li key={claim}>
+                    <Icon size={21} aria-hidden="true" />
+                    {claim}
+                  </li>
+                );
+              })}
+        </ul>
       </section>
 
-      {/* 3. WHAT WE SOURCE (8 CATEGORIES) */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-24">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-3">
-            <PartLabel code="INDEX-08" label="COMPONENT FAMILIES" />
-            <h2 className="font-display text-3xl font-bold text-text sm:text-4xl">
-              What We Source
-            </h2>
-            <p className="max-w-[62ch] text-sm text-steel sm:text-base">
-              Build-to-drawing parts and modular sub-assemblies across eight heavy-engineering
-              manufacturing disciplines.
-            </p>
-          </div>
-          <ButtonLink href="/what-we-source" variant="secondary" size="md">
-            View full index
-          </ButtonLink>
-        </div>
-
-        <DimensionLine label="08 QUALIFIED MANUFACTURING FAMILIES" className="my-8" />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat) => (
-            <article
-              key={cat.slug}
-              className="group relative flex flex-col rounded-[4px] border border-line bg-ink-2 transition-colors hover:border-accent-2/60"
-            >
-              <div className="p-3 pb-0">
-                <SmartImage
-                  src={cat.images.hero.src}
-                  alt={cat.images.hero.alt}
-                  width={cat.images.hero.width}
-                  height={cat.images.hero.height}
-                  aspectRatio="3/2"
-                  partCode={cat.code}
-                  categorySlug={cat.slug}
-                  shotBrief={cat.images.hero.shotBrief}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-accent-2">{cat.code}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
-                    {cat.applications.length} sectors
-                  </span>
-                </div>
-
-                <h3 className="mt-2 font-display text-lg font-semibold text-text">
-                  <Link
-                    href={`/what-we-source/${cat.slug}`}
-                    className="hover:text-accent transition-colors"
-                  >
-                    {cat.title}
-                  </Link>
-                </h3>
-
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-steel line-clamp-3">
-                  {cat.summary}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4">
-                  <Link
-                    href={`/what-we-source/${cat.slug}`}
-                    className="inline-flex min-h-9 items-center gap-1 font-mono text-xs uppercase tracking-[0.06em] text-accent-2 hover:text-accent"
-                  >
-                    <span>Explore</span>
-                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </Link>
-
-                  <AddToRfqButton
-                    id={`cat-${cat.slug}`}
-                    type="category"
-                    label={cat.title}
-                    categorySlug={cat.slug}
-                  />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. HOW IT WORKS — DRAFTING PAPER LIGHT SECTION */}
-      <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink md:py-24">
-        <BlueprintGrid variant="paper" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-3">
-              <PartLabel code="WORKFLOW-04" label="FROM DRAWING TO DOCK" variant="paper" />
-              <h2 className="font-display text-3xl font-bold text-paper-ink sm:text-4xl">
-                How It Works
+      <section id="components" className="capability-scene surface-paper">
+        <div className="site-width scene">
+          <div className="scene-heading">
+            <div>
+              <h2>
+                What we <em className="editorial-word">source.</em>
               </h2>
-              <p className="max-w-[62ch] text-sm text-paper-steel sm:text-base">
-                Every enquiry follows a gated technical and inspection workflow before production
-                release or sea dispatch.
+              <p>Eight component families, built to your drawings and specifications.</p>
+            </div>
+            <ButtonLink href="/what-we-source" variant="secondary" surface="paper">
+              View full catalogue
+            </ButtonLink>
+          </div>
+          <CapabilityIndex
+            families={categories.map(({ slug, code, title, summary, quotationInputs, images }) => ({
+              slug,
+              code,
+              title,
+              summary,
+              quotationInputs,
+              image: (
+                <SmartImage
+                  {...images.hero}
+                  categorySlug={slug}
+                  showCornerMarks={false}
+                  sizes="(max-width: 820px) 90vw, 49vw"
+                />
+              ),
+            }))}
+          />
+        </div>
+      </section>
+
+      <section id="operations" className="operations-scene surface-paper">
+        <div className="site-width scene">
+          <div className="scene-heading">
+            <div>
+              <h2>
+                On the shop floor
+              </h2>
+              <p>
+                Direct shop-floor control across Indian foundries, multi-axis CNC bays, and heavy
+                fabrication yards.
               </p>
             </div>
-            <ButtonLink href="/how-we-work" variant="secondary" surface="paper">
-              Full 9-step process
+            <ButtonLink href="/services/inspection-quality" variant="ghost" surface="paper">
+              Inspect QA protocol
             </ButtonLink>
           </div>
 
-          <DimensionLine
-            label="GATED ENGINEERING & QUALITY FLOW"
-            variant="paper"
-            className="my-8"
-          />
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {howItWorksSummary.map((step, index) => (
-              <div
-                key={step.code}
-                className="relative flex flex-col rounded-[4px] border border-line-paper bg-paper-2/85 p-6"
-              >
-                <CornerMarks tone="paper" size="sm" />
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-accent-paper">
-                    {step.code}
-                  </span>
-                  {index < howItWorksSummary.length - 1 ? (
-                    <ArrowRight aria-hidden="true" className="hidden lg:block h-4 w-4 text-paper-steel" />
-                  ) : (
-                    <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-accent-2-paper" />
-                  )}
-                </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-paper-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-paper-steel">{step.detail}</p>
+          <div className="inspection-strip">
+            <div
+              className="inspection-photo"
+              data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
+            >
+              <Image
+                src="/images/helical-gearset.jpg"
+                alt="Close inspection of ground helical gearset teeth in alloy steel"
+                fill
+                sizes="(max-width: 1050px) 100vw, 58vw"
+              />
+              {IMAGE_PROTECTION_ENABLED ? (
+                <span className="image-watermark-layer" aria-hidden="true">
+                  <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
+                </span>
+              ) : null}
+            </div>
+            <div className="inspection-meta">
+              <small>CLOSE INSPECTION · SII-PT-01</small>
+              <h3>Ground helical flanks, checked tooth by tooth</h3>
+              <p>
+                Every sub-assembly breaks down into verifiable tolerances—case depth, HRC hardness,
+                profile lead error, and blue-contact tooth bearing verified before crating.
+              </p>
+              <div className="inspection-actions">
+                <ButtonLink href="/submit-rfq?category=power-transmission" size="sm">
+                  Quote power transmission
+                </ButtonLink>
+                <ButtonLink href="/what-we-source/power-transmission" variant="ghost" surface="paper" size="sm">
+                  See gear &amp; shaft specs
+                </ButtonLink>
               </div>
+            </div>
+          </div>
+
+          <div className="operations-grid">
+            {shopFloorOperations.map((op) => (
+              <article key={op.code} className="operation-card surface-paper">
+                <div
+                  className="operation-photo"
+                  data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
+                >
+                  <Image
+                    src={op.imageSrc}
+                    alt={op.imageAlt}
+                    fill
+                    sizes="(max-width: 740px) 100vw, (max-width: 1050px) 50vw, 33vw"
+                  />
+                  {IMAGE_PROTECTION_ENABLED ? (
+                    <span className="image-watermark-layer" aria-hidden="true">
+                      <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
+                    </span>
+                  ) : null}
+                </div>
+                <div className="operation-body">
+                  <small>{op.code}</small>
+                  <h3>{op.title}</h3>
+                  <p>{op.summary}</p>
+                  <details className="operation-details">
+                    <summary>Process &amp; inspection controls</summary>
+                    <ul>
+                      {op.routeChecks.map((check) => (
+                        <li key={check}>• {check}</li>
+                      ))}
+                    </ul>
+                  </details>
+                  <div className="operation-links">
+                    <Link href={`/what-we-source/${op.categorySlug}`}>View component specs</Link>
+                    <Link href={`/submit-rfq?category=${op.categorySlug}`}>Quote family →</Link>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. INDUSTRIES STRIP */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-24">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <PartLabel code="SECTORS-06" label="OPERATING ENVIRONMENTS" />
-            <h2 className="font-display text-3xl font-bold text-text sm:text-4xl">
-              Industries We Supply
-            </h2>
+      <section id="services" className="paper-scene surface-paper">
+        <div className="site-width scene">
+          <div className="scene-heading">
+            <div>
+              <h2>
+                Sourcing services
+              </h2>
+              <p>What our team executes on the ground between RFQ receipt and arrival at dock.</p>
+            </div>
+            <ButtonLink href="/services" variant="secondary" surface="paper">
+              All service scopes
+            </ButtonLink>
           </div>
-          <Link
-            href="/industries"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-accent-2 hover:text-accent"
-          >
-            <span>Explore all industries</span>
-            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-          </Link>
-        </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.map((ind) => {
-            const Icon = industryIcons[ind.slug];
-            return (
-              <Link
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                className="group flex items-start gap-4 rounded-[4px] border border-line bg-ink-2 p-5 transition-colors hover:border-accent-2/60 hover:bg-ink-3/60"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-line-strong bg-ink text-accent">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
+          <div className="services-track-grid">
+            {services.map((svc) => (
+              <article key={svc.slug} className="service-track">
+                <div>
+                  <h3>{svc.title}</h3>
+                  <p>{svc.summary}</p>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-lg font-semibold text-text group-hover:text-accent">
-                      {ind.title}
-                    </h3>
-                    <span className="font-mono text-[11px] text-accent-2">{ind.code}</span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-steel">{ind.summary}</p>
+                <details>
+                  <summary>Included work</summary>
+                  <ul className="service-work-list">
+                    {svc.included.slice(0, 3).map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={16} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <div className="service-track-footer">
+                  <Link href={`/services/${svc.slug}`}>
+                    <span>See {svc.title.toLowerCase()} scope</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
                 </div>
-              </Link>
-            );
-          })}
+              </article>
+            ))}
+          </div>
+
+          <div className="compact-workflow">
+            <div className="scene-heading" style={{ marginBottom: "1.25rem" }}>
+              <div>
+                <h3 className="milestone-title">
+                  Four milestones from drawing to dock
+                </h3>
+              </div>
+              <ButtonLink href="/how-we-work" variant="secondary" surface="paper" size="sm">
+                Full 9-step process
+              </ButtonLink>
+            </div>
+            <ol className="workflow-list">
+              {howItWorksSummary.map((step) => (
+                <li key={step.code}>
+                  <small>{step.code}</small>
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
-      <SectionCut />
-
-      {/* 6. MACHINE ANATOMY EXPLORER */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-24">
+      <section className="site-width scene">
         <DynamicMachineExplorer />
       </section>
 
-      {/* 7. WHY INDIA HIGHLIGHTS */}
-      <section className="border-t border-line bg-ink-2/60 py-16 md:py-24">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2">
-              <PartLabel code="WHY-INDIA" label="SOURCING ADVANTAGE & RISK CONTROL" />
-              <h2 className="font-display text-3xl font-bold text-text sm:text-4xl">
-                Why source industrial parts from India
-              </h2>
-            </div>
-            <Link
-              href="/why-india"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-accent-2 hover:text-accent"
-            >
-              <span>Read regional breakdown &amp; risk controls</span>
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link>
+      <section className="paper-scene surface-paper">
+        <div className="site-width scene">
+          <div className="scene-heading">
+            <h2>
+              Industries we supply<span>.</span>
+            </h2>
+            <ButtonLink href="/industries" variant="secondary" surface="paper">
+              Explore all industries
+            </ButtonLink>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {whyIndiaHighlights.map((item) => (
-              <Card key={item.code} variant="dark" cornerMarks>
-                <span className="font-mono text-xs text-accent-2">{item.code}</span>
-                <h3 className="mt-3 font-display text-xl font-semibold text-text">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-steel">{item.description}</p>
-              </Card>
-            ))}
+          <div className="sector-grid">
+            {industries.map((industry) => {
+              const Icon = industryIcons[industry.slug];
+              return (
+                <Link key={industry.slug} href={`/industries/${industry.slug}`}>
+                  <Icon aria-hidden="true" size={25} strokeWidth={1.5} />
+                  <div>
+                    <h3>{industry.title}</h3>
+                    <p>{industry.summary}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 8. LATEST INSIGHTS (hidden automatically if 0 published posts) */}
-      {publishedInsights.length > 0 ? (
-        <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-24">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2">
-              <PartLabel code="INSIGHTS" label="ENGINEERING & SOURCING BRIEFS" />
-              <h2 className="font-display text-3xl font-bold text-text sm:text-4xl">
-                Latest Insights
-              </h2>
-            </div>
-            <Link
-              href="/insights"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-accent-2 hover:text-accent"
-            >
-              <span>View all articles</span>
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link>
+      <section className="regional-scene surface-paper">
+        <div className="site-width scene">
+          <div className="scene-heading">
+            <h2>
+              Why India<span>?</span>
+            </h2>
+            <ButtonLink href="/why-india" variant="ghost" surface="paper">
+              Explore manufacturing clusters
+            </ButtonLink>
           </div>
+          <div className="why-india-layout">
+            <figure className="plant-showcase">
+              <div
+                className="plant-photo"
+                data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
+              >
+                <Image
+                  src="/images/operations/plant.webp"
+                  alt="Overhead crane bay inside an export-oriented Indian machinery manufacturing plant"
+                  fill
+                  sizes="(max-width: 1050px) 100vw, 44vw"
+                />
+                {IMAGE_PROTECTION_ENABLED ? (
+                  <span className="image-watermark-layer" aria-hidden="true">
+                    <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
+                  </span>
+                ) : null}
+              </div>
+              <figcaption className="plant-caption">
+                <strong>EXPORT CLUSTER PLANT</strong>
+                <span>Machining, assembly &amp; container load-out</span>
+              </figcaption>
+            </figure>
+            <div className="regional-grid">
+              {whyIndiaHighlights.map((item) => (
+                <article key={item.code}>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {publishedInsights.map((post) => (
-              <Card key={post.slug} variant="dark" cornerMarks hoverable>
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-2">
-                  {post.category} · {post.readingTimeMinutes} min read
-                </span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-text">
-                  <Link href={`/insights/${post.slug}`} className="hover:text-accent">
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm text-steel">{post.excerpt}</p>
-              </Card>
-            ))}
+      {publishedInsights.length > 0 && (
+        <section className="paper-scene surface-paper">
+          <div className="site-width scene">
+            <p className="eyebrow">
+              <span className="datum" />
+              Engineering &amp; procurement
+            </p>
+            <div className="scene-heading">
+              <h2>
+                Latest insights<span>.</span>
+              </h2>
+              <ButtonLink href="/insights" variant="secondary" surface="paper">
+                All articles
+              </ButtonLink>
+            </div>
+            <div className="regional-grid">
+              {publishedInsights.map((post) => (
+                <article key={post.slug}>
+                  <small>
+                    {post.category} · {post.readingTimeMinutes} min read
+                  </small>
+                  <h3>
+                    <Link href={`/insights/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                  <p>{post.excerpt}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
-      ) : null}
+      )}
 
-      {/* 9. FINAL CTA BAND */}
-      <section className="relative overflow-hidden border-t border-line-strong bg-ink py-16 md:py-24">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-[4px] border border-line-strong bg-ink-2/95 p-8 sm:p-12 lg:flex-row lg:items-center">
-            <div className="space-y-3">
-              <PartLabel code="CONFIDENTIAL-RFQ" label="ENCRYPTED FILE INTAKE" variant="accent" />
-              <h2 className="font-display text-3xl font-bold text-text sm:text-4xl">
-                Have a drawing? Send it in confidence.
-              </h2>
-              <p className="max-w-[58ch] text-sm text-steel sm:text-base">
-                Attach STEP, IGES, DWG, DXF, or PDF engineering drawings. Files remain stored in a
-                private vault and an NDA can be requested before sharing specifications.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <ButtonLink href="/submit-rfq" variant="primary" size="lg">
-                Submit RFQ
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </ButtonLink>
-              <ButtonLink href="/confidentiality" variant="ghost" size="lg">
-                Confidentiality Terms
-              </ButtonLink>
-            </div>
+      <section className="rfq-band surface-paper">
+        <div className="site-width scene">
+          <div>
+            <p className="eyebrow">
+              <Lock size={15} aria-hidden="true" />
+              Confidential drawing intake
+            </p>
+            <h2>Have a <em className="editorial-word">drawing?</em></h2>
+            <p>
+              Upload CAD or PDF drawings for an isolated engineering review and itemized quotation
+              pack—or request a mutual NDA before sharing any proprietary files.
+            </p>
+          </div>
+          <div className="rfq-band-actions">
+            <ButtonLink href="/submit-rfq" size="lg">
+              Submit an RFQ <ArrowRight size={18} aria-hidden="true" />
+            </ButtonLink>
+            <Link href="/confidentiality">How we handle drawings &amp; NDA</Link>
           </div>
         </div>
       </section>

@@ -118,17 +118,17 @@ export function ClusterMap() {
   const active = indiaClusters.find((c) => c.id === selectedId) ?? indiaClusters[0];
 
   return (
-    <div className="relative rounded-[4px] border border-line-strong bg-ink-2 p-6 sm:p-8">
+    <div className="relative rounded-[4px] border border-line-paper bg-paper p-6 sm:p-8">
       <CornerMarks tone="cyan" size="md" />
 
-      <div className="flex flex-col gap-2 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-2 border-b border-line-paper pb-5 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1.5">
-          <PartLabel code="CLUSTER-MAP" label="INDICATIVE MANUFACTURING REGIONS" />
-          <h3 className="font-display text-2xl font-bold text-text sm:text-3xl">
+          <PartLabel variant="paper" code="CLUSTER-MAP" label="INDICATIVE MANUFACTURING REGIONS" />
+          <h3 className="font-display text-2xl font-bold text-paper-ink sm:text-3xl">
             India Industrial Capability Map
           </h3>
         </div>
-        <p className="font-mono text-xs text-steel">
+        <p className="font-mono text-xs text-paper-steel">
           Indicative manufacturing regions · Click a cluster to inspect capabilities
         </p>
       </div>
@@ -136,7 +136,7 @@ export function ClusterMap() {
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Desktop Interactive SVG Schematic Map */}
         <div className="hidden md:block lg:col-span-6">
-          <div className="relative rounded-[4px] border border-line bg-ink p-4">
+          <div className="relative rounded-[4px] border border-line-paper bg-white p-4">
             <svg
               role="img"
               aria-label="Simplified schematic map of indicative Indian industrial clusters"
@@ -183,7 +183,7 @@ export function ClusterMap() {
                       "absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-1 font-mono text-[10px] transition-all cursor-pointer",
                       isSelected
                         ? "z-10 border-ink bg-accent text-ink font-bold shadow-md scale-105"
-                        : "border-accent-2/70 bg-ink/90 text-text hover:border-accent"
+                        : "border-accent/70 bg-white/90 text-paper-ink hover:border-accent"
                     )}
                   >
                     <MapPin aria-hidden="true" className="h-3 w-3 shrink-0" />
@@ -208,38 +208,38 @@ export function ClusterMap() {
                 className={cn(
                   "flex items-center justify-between rounded-[4px] border px-4 py-3 text-left cursor-pointer",
                   isSelected
-                    ? "border-accent bg-accent/15 text-text"
-                    : "border-line bg-ink text-steel"
+                    ? "border-accent bg-accent/15 text-paper-ink"
+                    : "border-line-paper bg-white text-paper-steel"
                 )}
               >
                 <div>
                   <p className="font-display text-sm font-semibold">{cluster.region}</p>
-                  <p className="font-mono text-[11px] text-accent-2">{cluster.state}</p>
+                  <p className="font-mono text-[11px] text-accent-paper">{cluster.state}</p>
                 </div>
-                <MapPin aria-hidden="true" className="h-4 w-4 text-accent" />
+                <MapPin aria-hidden="true" className="h-4 w-4 text-accent-paper" />
               </button>
             );
           })}
         </div>
 
         {/* Cluster Details Panel */}
-        <div className="lg:col-span-6 flex flex-col justify-between rounded-[4px] border border-line-strong bg-ink p-6 space-y-6">
+        <div className="lg:col-span-6 flex flex-col justify-between rounded-[4px] border border-line-paper bg-white p-6 space-y-6">
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <span className="font-mono text-xs uppercase text-accent-2">{active.state}</span>
-              <span className="font-mono text-[11px] text-steel">Indicative Cluster</span>
+            <div className="flex items-center justify-between border-b border-line-paper pb-3">
+              <span className="font-mono text-xs uppercase text-accent-paper">{active.state}</span>
+              <span className="font-mono text-[11px] text-paper-steel">Indicative Cluster</span>
             </div>
 
-            <h4 className="font-display text-2xl font-bold text-text">{active.region}</h4>
-            <p className="text-sm leading-relaxed text-steel">{active.summary}</p>
+            <h4 className="font-display text-2xl font-bold text-paper-ink">{active.region}</h4>
+            <p className="text-sm leading-relaxed text-paper-steel">{active.summary}</p>
 
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-2 mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-paper mb-2">
                 Typical Cluster Capabilities
               </p>
               <div className="flex flex-wrap gap-2">
                 {active.capabilities.map((cap) => (
-                  <Tag key={cap} variant="dark">
+                  <Tag key={cap} variant="paper">
                     {cap}
                   </Tag>
                 ))}
@@ -247,7 +247,7 @@ export function ClusterMap() {
             </div>
 
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-paper-steel mb-2">
                 Related Component Families
               </p>
               <div className="flex flex-wrap gap-2">
@@ -255,7 +255,7 @@ export function ClusterMap() {
                   <Link
                     key={cat.slug}
                     href={`/what-we-source/${cat.slug}`}
-                    className="inline-flex items-center gap-1 rounded-[2px] border border-line-strong bg-ink-2 px-3 py-1.5 font-mono text-xs text-accent-2 hover:border-accent hover:text-accent"
+                    className="inline-flex items-center gap-1 rounded-[2px] border border-line-paper bg-paper px-3 py-1.5 font-mono text-xs text-accent-paper hover:border-accent hover:text-accent-paper"
                   >
                     <span>{cat.label}</span>
                     <ArrowRight aria-hidden="true" className="h-3 w-3" />
@@ -265,13 +265,13 @@ export function ClusterMap() {
             </div>
           </div>
 
-          <div className="border-t border-line pt-4 flex items-center justify-between gap-4">
-            <span className="text-xs text-steel">
+          <div className="border-t border-line-paper pt-4 flex items-center justify-between gap-4">
+            <span className="text-xs text-paper-steel">
               Need multi-cluster routing?
             </span>
             <Link
               href="/submit-rfq"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-accent-paper hover:underline"
             >
               Submit RFQ <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>

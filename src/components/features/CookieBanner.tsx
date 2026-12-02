@@ -37,30 +37,19 @@ export function CookieBanner() {
   };
 
   return (
-    <aside
-      aria-label="Cookie and analytics consent"
-      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-40 rounded-[4px] border border-line-strong bg-ink-2 p-4 shadow-2xl"
-    >
-      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-2">
-        Cookie &amp; Analytics Notice
+    <aside aria-label="Cookie and analytics consent" className="consent-banner surface-paper">
+      <p>
+        <strong>Cookie preferences</strong> We store your RFQ basket and draft. Analytics are
+        optional. <Link href="/privacy">Privacy policy</Link>.
       </p>
-      <p className="mt-1.5 text-xs leading-relaxed text-steel">
-        We use essential browser storage for your RFQ basket and draft recovery. Optional analytics
-        run only if you accept. Read our{" "}
-        <Link href="/privacy" className="text-accent-2 underline underline-offset-2">
-          Privacy Policy
-        </Link>
-        .
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <Button variant="primary" size="sm" onClick={() => saveDecision("accepted")}>
-          Accept Analytics
+      <div>
+        <Button variant="secondary" surface="paper" size="sm" onClick={() => saveDecision("essential")}>
+          Essential only
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => saveDecision("essential")}>
-          Essential Only
+        <Button surface="paper" size="sm" onClick={() => saveDecision("accepted")}>
+          Accept analytics
         </Button>
       </div>
     </aside>
   );
 }
-

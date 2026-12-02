@@ -39,7 +39,7 @@ export function TurnstileWidget({ onTokenChange }: TurnstileWidgetProps) {
       if (!containerRef.current || !window.turnstile) return;
       widgetId = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: "dark",
+        theme: "light",
         callback: (token) => onTokenChange(token),
         "expired-callback": () => onTokenChange(""),
         "error-callback": () => onTokenChange(""),
@@ -67,8 +67,8 @@ export function TurnstileWidget({ onTokenChange }: TurnstileWidgetProps) {
 
   if (!siteKey) {
     return (
-      <div className="flex items-center gap-2.5 rounded-[4px] border border-line bg-ink px-3.5 py-2.5 font-mono text-xs text-steel">
-        <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-2" />
+      <div className="flex items-center gap-2.5 rounded-[4px] border border-line-paper bg-white px-3.5 py-2.5 font-mono text-xs text-paper-steel">
+        <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-paper" />
         <span>Anti-spam verification active in preview mode (Turnstile key unset).</span>
       </div>
     );

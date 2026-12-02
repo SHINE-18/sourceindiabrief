@@ -12,21 +12,21 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative overflow-hidden border-b border-line-strong py-14 md:py-20">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-4">
-          <PartLabel code="LEGAL-01" label="DRAFT FOR LEGAL REVIEW" variant="accent" />
-          <h1 className="font-display text-4xl font-bold text-text">Privacy Policy</h1>
-          <p className="max-w-[65ch] text-sm text-steel">
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-14 md:py-20">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width space-y-4">
+          <PartLabel variant="paper" code="LEGAL-01" label="DRAFT FOR LEGAL REVIEW" />
+          <h1 className="font-display text-4xl font-bold text-paper-ink">Privacy Policy</h1>
+          <p className="max-w-[65ch] text-sm text-paper-steel">
             Draft policy prepared for legal counsel review before commercial launch.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14 space-y-6">
-        <Card variant="dark" className="max-w-4xl space-y-5 p-7 text-sm leading-relaxed text-steel">
+      <section className="site-width py-14 space-y-6">
+        <Card variant="paper" className="max-w-4xl space-y-5 p-7 text-sm leading-relaxed text-paper-steel">
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">1. Information Collected</h2>
+            <h2 className="font-display text-lg font-semibold text-paper-ink">1. Information Collected</h2>
             <p className="mt-1.5">
               When you submit a contact enquiry or Request for Quotation (RFQ), we collect business
               contact details (name, company, role, work email, country, phone/WhatsApp if
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">2. Purpose &amp; Use</h2>
+            <h2 className="font-display text-lg font-semibold text-paper-ink">2. Purpose &amp; Use</h2>
             <p className="mt-1.5">
               Submitted data and drawings are used solely to review technical feasibility, prepare
               quotations with qualified manufacturing partners under confidentiality obligations, and
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">3. IP Addresses &amp; Rate Limiting</h2>
+            <h2 className="font-display text-lg font-semibold text-paper-ink">3. IP Addresses &amp; Rate Limiting</h2>
             <p className="mt-1.5">
               For abuse prevention on RFQ submissions, request IP addresses are processed solely as
               one-way cryptographic hashes (`ip_hash`) for rate limiting—raw IP addresses are not
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">4. Cookies &amp; Analytics</h2>
+            <h2 className="font-display text-lg font-semibold text-paper-ink">4. Cookies &amp; Analytics</h2>
             <p className="mt-1.5">
               Optional web analytics scripts only activate after you explicitly grant cookie
               consent in the site banner. Essential browser storage is used locally for your RFQ
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">5. Deletion Requests</h2>
+            <h2 className="font-display text-lg font-semibold text-paper-ink">5. Deletion Requests</h2>
             <p className="mt-1.5">
               You may request deletion or export of submitted RFQ records and uploaded drawings at
               any time via the Contact page.

@@ -50,7 +50,7 @@ const mdxComponents = {
     return (
       <h2
         id={id}
-        className="mt-10 mb-3 scroll-mt-24 font-display text-2xl font-bold text-text border-b border-line pb-2"
+        className="mt-10 mb-3 scroll-mt-24 font-display text-2xl font-bold text-paper-ink border-b border-line-paper pb-2"
         {...props}
       >
         {children}
@@ -62,7 +62,7 @@ const mdxComponents = {
     return (
       <h3
         id={id}
-        className="mt-7 mb-2 scroll-mt-24 font-display text-lg font-semibold text-accent-2"
+        className="mt-7 mb-2 scroll-mt-24 font-display text-lg font-semibold text-accent-paper"
         {...props}
       >
         {children}
@@ -70,17 +70,17 @@ const mdxComponents = {
     );
   },
   p: ({ children, ...props }: HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="mb-4 max-w-[72ch] text-base leading-relaxed text-steel" {...props}>
+    <p className="mb-4 max-w-[72ch] text-base leading-relaxed text-paper-steel" {...props}>
       {children}
     </p>
   ),
   ul: ({ children, ...props }: HTMLAttributes<HTMLUListElement>) => (
-    <ul className="mb-5 list-disc space-y-2 pl-6 text-steel" {...props}>
+    <ul className="mb-5 list-disc space-y-2 pl-6 text-paper-steel" {...props}>
       {children}
     </ul>
   ),
   ol: ({ children, ...props }: HTMLAttributes<HTMLOListElement>) => (
-    <ol className="mb-5 list-decimal space-y-2 pl-6 text-steel" {...props}>
+    <ol className="mb-5 list-decimal space-y-2 pl-6 text-paper-steel" {...props}>
       {children}
     </ol>
   ),
@@ -90,7 +90,7 @@ const mdxComponents = {
     </li>
   ),
   strong: ({ children, ...props }: HTMLAttributes<HTMLElement>) => (
-    <strong className="font-semibold text-text" {...props}>
+    <strong className="font-semibold text-paper-ink" {...props}>
       {children}
     </strong>
   ),
@@ -151,60 +151,60 @@ export default async function InsightArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="relative overflow-hidden border-b border-line-strong py-14 md:py-20">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-5">
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-14 md:py-20">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width space-y-5">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-2 hover:text-accent"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-paper hover:text-paper-ink"
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
             All Insights
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <PartLabel code={post.category.toUpperCase()} />
+            <PartLabel variant="paper" code={post.category.toUpperCase()} />
             {post.status === "draft" ? (
-              <Tag variant="accent">DRAFT · DEV ONLY</Tag>
+              <Tag variant="paper">DRAFT · DEV ONLY</Tag>
             ) : null}
           </div>
 
-          <h1 className="max-w-4xl font-display text-3xl font-bold tracking-tight text-text sm:text-5xl">
+          <h1 className="max-w-4xl font-display text-3xl font-bold tracking-tight text-paper-ink sm:text-5xl">
             {post.title}
           </h1>
 
-          <p className="max-w-[68ch] text-base leading-relaxed text-steel sm:text-lg">
+          <p className="max-w-[68ch] text-base leading-relaxed text-paper-steel sm:text-lg">
             {post.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-steel pt-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-paper-steel pt-2">
             <span className="inline-flex items-center gap-1.5">
-              <User aria-hidden="true" className="h-3.5 w-3.5 text-accent-2" />
+              <User aria-hidden="true" className="h-3.5 w-3.5 text-accent-paper" />
               {post.author}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-accent-2" />
+              <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-accent-paper" />
               {post.date}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock aria-hidden="true" className="h-3.5 w-3.5 text-accent-2" />
+              <Clock aria-hidden="true" className="h-3.5 w-3.5 text-accent-paper" />
               {post.readingTimeMinutes} min read
             </span>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14 md:py-20">
+      <section className="site-width py-14 md:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Article Body */}
           <article className="lg:col-span-8">
             <MDXRemote source={post.content} components={mdxComponents} />
 
             {/* Related RFQ CTA */}
-            <div className="mt-12 rounded-[4px] border border-line-strong bg-ink-2 p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-12 rounded-[4px] border border-line-paper bg-paper p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1.5">
-                <p className="font-mono text-xs uppercase text-accent-2">Apply to your parts</p>
-                <h2 className="font-display text-xl font-bold text-text">
+                <p className="font-mono text-xs uppercase text-accent-paper">Apply to your parts</p>
+                <h2 className="font-display text-xl font-bold text-paper-ink">
                   Have drawings ready for quoting or feasibility review?
                 </h2>
               </div>
@@ -215,8 +215,8 @@ export default async function InsightArticlePage({
             </div>
 
             {/* Article Footer Newsletter */}
-            <Card variant="raised" cornerMarks className="mt-8 p-6 sm:p-8 space-y-4">
-              <h2 className="font-display text-xl font-bold text-text">
+            <Card variant="paper" cornerMarks className="mt-8 p-6 sm:p-8 space-y-4">
+              <h2 className="font-display text-xl font-bold text-paper-ink">
                 Subscribe to Market Intelligence &amp; Sourcing Guides
               </h2>
               <NewsletterForm />
@@ -227,8 +227,8 @@ export default async function InsightArticlePage({
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24 space-y-6">
               {headings.length > 0 ? (
-                <Card variant="dark" cornerMarks className="p-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent-2 mb-3">
+                <Card variant="paper" cornerMarks className="p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent-paper mb-3">
                     Contents
                   </p>
                   <nav aria-label="Table of contents">
@@ -237,7 +237,7 @@ export default async function InsightArticlePage({
                         <li key={h.id} className={h.level === 3 ? "pl-3 text-xs" : ""}>
                           <a
                             href={`#${h.id}`}
-                            className="text-steel hover:text-accent-2 transition-colors"
+                            className="text-paper-steel hover:text-accent-paper transition-colors"
                           >
                             {h.text}
                           </a>
@@ -249,11 +249,11 @@ export default async function InsightArticlePage({
               ) : null}
 
               {post.tags.length > 0 ? (
-                <Card variant="dark" className="p-6 space-y-3">
-                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-steel">Topics</p>
+                <Card variant="paper" className="p-6 space-y-3">
+                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-paper-steel">Topics</p>
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
-                      <Tag key={tag} variant="dark">
+                      <Tag key={tag} variant="paper">
                         {tag}
                       </Tag>
                     ))}

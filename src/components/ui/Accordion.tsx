@@ -90,13 +90,16 @@ export function Accordion({
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className={cn(
-                "px-5 pb-5 pt-1 text-sm leading-relaxed",
-                isPaper ? "text-paper-steel" : "text-steel"
-              )}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className="accordion-panel"
             >
-              <p className="max-w-[70ch] pl-7">{item.answer}</p>
+              <div>
+                <p className={cn("max-w-[74ch] px-5 pb-5 pt-1 pl-12 text-sm leading-relaxed",
+                  isPaper ? "text-paper-steel" : "text-steel")}>
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );
@@ -104,4 +107,3 @@ export function Accordion({
     </div>
   );
 }
-

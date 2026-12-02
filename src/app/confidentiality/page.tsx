@@ -16,46 +16,46 @@ export const metadata: Metadata = {
 export default function ConfidentialityPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative overflow-hidden border-b border-line-strong py-14 md:py-20">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-4">
-          <PartLabel code="LEGAL-03" label="IP & DRAWING HANDLING · DRAFT" variant="accent" />
-          <h1 className="font-display text-4xl font-bold text-text">
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-14 md:py-20">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width space-y-4">
+          <PartLabel variant="paper" code="LEGAL-03" label="IP & DRAWING HANDLING · DRAFT" />
+          <h1 className="font-display text-4xl font-bold text-paper-ink">
             Drawing Confidentiality &amp; File Handling
           </h1>
-          <p className="max-w-[65ch] text-base text-steel">
+          <p className="max-w-[65ch] text-base text-paper-steel">
             Protecting proprietary designs is non-negotiable. This document outlines how uploaded
             drawings are stored, who sees them, and how to execute an NDA before uploading files.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14 space-y-8">
+      <section className="site-width py-14 space-y-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Card variant="dark" cornerMarks className="p-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase text-accent-2">
-              <Lock aria-hidden="true" className="h-4 w-4 text-accent" />
+          <Card variant="paper" cornerMarks className="p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase text-accent-paper">
+              <Lock aria-hidden="true" className="h-4 w-4 text-accent-paper" />
               <span>Private Encrypted Vault</span>
             </div>
-            <h2 className="font-display text-xl font-bold text-text">
+            <h2 className="font-display text-xl font-bold text-paper-ink">
               No public file URLs
             </h2>
-            <p className="text-sm leading-relaxed text-steel">
+            <p className="text-sm leading-relaxed text-paper-steel">
               Drawings uploaded via `/submit-rfq` go directly to a locked, non-public storage bucket
               over TLS. Internal team notifications use short-lived signed links (7-day expiry);
               files are never indexed or exposed on public endpoints.
             </p>
           </Card>
 
-          <Card variant="dark" cornerMarks className="p-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase text-accent-2">
-              <ShieldCheck aria-hidden="true" className="h-4 w-4 text-accent" />
+          <Card variant="paper" cornerMarks className="p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase text-accent-paper">
+              <ShieldCheck aria-hidden="true" className="h-4 w-4 text-accent-paper" />
               <span>NDA First Option</span>
             </div>
-            <h2 className="font-display text-xl font-bold text-text">
+            <h2 className="font-display text-xl font-bold text-paper-ink">
               Execute a mutual NDA prior to upload
             </h2>
-            <p className="text-sm leading-relaxed text-steel">
+            <p className="text-sm leading-relaxed text-paper-steel">
               You can submit an RFQ with the &ldquo;Please send an NDA before I share files&rdquo;
               checkbox enabled—without attaching sensitive CAD initially. Once signed, share
               controlled drawings securely.
@@ -63,8 +63,8 @@ export default function ConfidentialityPage() {
           </Card>
         </div>
 
-        <Card variant="raised" className="max-w-4xl space-y-4 p-7 text-sm leading-relaxed text-steel">
-          <h2 className="font-display text-lg font-semibold text-text">
+        <Card variant="paper" className="max-w-4xl space-y-4 p-7 text-sm leading-relaxed text-paper-steel">
+          <h2 className="font-display text-lg font-semibold text-paper-ink">
             Controlled Supplier Distribution &amp; Retention
           </h2>
           <p>
@@ -76,7 +76,7 @@ export default function ConfidentialityPage() {
           <p>
             If an enquiry does not proceed to active production, you may request permanent deletion
             of stored CAD and PDF records via{" "}
-            <Link href="/contact" className="text-accent-2 underline underline-offset-4">
+            <Link href="/contact" className="text-accent-paper underline underline-offset-4">
               Contact
             </Link>
             .

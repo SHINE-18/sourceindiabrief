@@ -147,15 +147,15 @@ export function ProcessVisualiser({
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="relative rounded-[4px] border border-line-strong bg-ink-2 p-6 sm:p-8 space-y-6">
+    <div className="relative rounded-[4px] border border-line-paper bg-paper p-6 sm:p-8 space-y-6">
       <CornerMarks tone="cyan" size="md" />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-paper pb-4">
         <div className="space-y-1">
-          <PartLabel code="PROC-TRACE" label="INTERACTIVE PROCESS LINE" />
-          <h3 className="font-display text-2xl font-bold text-text">{title}</h3>
+          <PartLabel variant="paper" code="PROC-TRACE" label="INTERACTIVE PROCESS LINE" />
+          <h3 className="font-display text-2xl font-bold text-paper-ink">{title}</h3>
         </div>
-        <span className="font-mono text-xs text-accent-2">
+        <span className="font-mono text-xs text-accent-paper">
           Stage {steps[activeIndex]?.stepNumber} / {String(steps.length).padStart(2, "0")}
         </span>
       </div>
@@ -193,11 +193,11 @@ export function ProcessVisualiser({
               className={cn(
                 "rounded-[4px] border p-3.5 text-left transition-colors cursor-pointer",
                 isActive
-                  ? "border-accent bg-ink-3 text-text"
-                  : "border-line bg-ink text-steel hover:border-accent-2/50 hover:text-text"
+                  ? "border-accent bg-paper-2 text-paper-ink"
+                  : "border-line-paper bg-white text-paper-steel hover:border-accent/50 hover:text-paper-ink"
               )}
             >
-              <span className="block font-mono text-[11px] text-accent">
+              <span className="block font-mono text-[11px] text-accent-paper">
                 {stage.stepNumber}
               </span>
               <span className="mt-1 block font-display text-sm font-semibold leading-snug">
@@ -210,19 +210,19 @@ export function ProcessVisualiser({
 
       {/* Active Stage Detail Card */}
       {steps[activeIndex] ? (
-        <div className="grid grid-cols-1 items-center gap-6 rounded-[4px] border border-line-strong bg-ink p-5 sm:grid-cols-12">
-          <div className="sm:col-span-4 rounded-[2px] border border-line bg-ink-2 p-3">
+        <div className="grid grid-cols-1 items-center gap-6 rounded-[4px] border border-line-paper bg-white p-5 sm:grid-cols-12">
+          <div className="sm:col-span-4 rounded-[2px] border border-line-paper bg-ink p-3">
             <StageIllustration stageId={steps[activeIndex].id} />
           </div>
           <div className="sm:col-span-8 space-y-2.5">
-            <span className="font-mono text-xs text-accent-2">
+            <span className="font-mono text-xs text-accent-paper">
               STAGE {steps[activeIndex].stepNumber} · PROCESS CONTROL
             </span>
-            <h4 className="font-display text-xl font-bold text-text">
+            <h4 className="font-display text-xl font-bold text-paper-ink">
               {steps[activeIndex].title}
             </h4>
-            <p className="text-sm leading-relaxed text-steel">{steps[activeIndex].summary}</p>
-            <p className="border-l-2 border-accent pl-3 font-mono text-xs text-text">
+            <p className="text-sm leading-relaxed text-paper-steel">{steps[activeIndex].summary}</p>
+            <p className="border-l-2 border-accent pl-3 font-mono text-xs text-paper-ink">
               Hold Point: {steps[activeIndex].controlPoint}
             </p>
           </div>

@@ -1,115 +1,71 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BrandMark } from "@/components/ui/BrandMark";
 
-export const alt = "SourceInIndia — Engineered Components Sourced from India";
+export const alt = "SourceInIndia. Built to print. Sourced in India.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const gearset = await readFile(join(process.cwd(), "public/images/open-drive-assembly.jpg"));
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        width: "100%",
+        height: "100%",
+        background: "#0f2b46",
+        color: "#f5f4ee",
+        fontFamily: "sans-serif",
+      }}
+    >
+      {/* Next's ImageResponse embeds the local image in the generated PNG. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        alt=""
+        src={`data:image/jpeg;base64,${gearset.toString("base64")}`}
+        width={1200}
+        height={630}
+        style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
+      />
       <div
         style={{
-          width: "100%",
-          height: "100%",
-          backgroundColor: "#0B1220",
+          display: "flex",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          ...size,
           backgroundImage:
-            "linear-gradient(to right, rgba(120,160,220,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,160,220,0.12) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          color: "#E6EDF5",
+            "linear-gradient(90deg, #0f2b46 12%, rgba(15,43,70,0.9) 38%, rgba(15,43,70,0) 85%)",
+        }}
+      />
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
-          fontFamily: "sans-serif",
-          border: "2px solid rgba(79,195,247,0.35)",
+          padding: "44px 54px",
         }}
       >
-        {/* Top bar */}
         <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: "1px solid rgba(120,160,220,0.22)",
-            paddingBottom: "22px",
-          }}
+          style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 28, fontWeight: 700 }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "28px",
-                height: "28px",
-                backgroundColor: "#111A2E",
-                border: "1px solid rgba(79,195,247,0.6)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <div style={{ width: "12px", height: "12px", backgroundColor: "#FF6B1A" }} />
-            </div>
-            <span style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-              SourceInIndia
-            </span>
-          </div>
-          <span
-            style={{
-              fontSize: "16px",
-              color: "#4FC3F7",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            SII-DWG-01 · DRAWING TO DOCK
-          </span>
+          <BrandMark />
+          SourceInIndia
         </div>
-
-        {/* Center headline */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "920px" }}>
-          <span
-            style={{
-              fontSize: "18px",
-              color: "#FF6B1A",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-            }}
-          >
+        <div style={{ display: "flex", flexDirection: "column", fontWeight: 700 }}>
+          <span style={{ color: "#c8a052", fontSize: 18, letterSpacing: 3, marginBottom: 18 }}>
             INDUSTRIAL SOURCING PARTNER
           </span>
-          <div
-            style={{
-              fontSize: "58px",
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: "-0.03em",
-              color: "#E6EDF5",
-            }}
-          >
-            Engineered components from India. Sourced, inspected, shipped.
-          </div>
-          <div style={{ fontSize: "24px", color: "#9FB3C8", lineHeight: 1.4 }}>
-            Castings · CNC Machining · Fabrications · Hydraulics · Wear Parts · Assemblies
-          </div>
+          <span style={{ fontSize: 78, letterSpacing: -4, lineHeight: 1 }}>Engineered parts.</span>
+          <span style={{ fontSize: 78, letterSpacing: -4, lineHeight: 1, color: "#c8a052" }}>
+            Sourced in India.
+          </span>
         </div>
-
-        {/* Bottom rail */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid rgba(120,160,220,0.22)",
-            paddingTop: "20px",
-            fontSize: "16px",
-            color: "#9FB3C8",
-          }}
-        >
-          <span>CONFIDENTIAL DRAWING INTAKE · NDA AVAILABLE</span>
-          <span style={{ color: "#4FC3F7" }}>sourceinindia.com</span>
-        </div>
+        <span style={{ color: "#e2e5dc", fontSize: 22 }}>sourceinindia.com</span>
       </div>
-    ),
-    { ...size }
+    </div>,
+    size
   );
 }
-

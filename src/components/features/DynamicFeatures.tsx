@@ -4,7 +4,7 @@ function BlueprintDynamicSkeleton({ minHeightClass }: { minHeightClass: string }
   return (
     <div
       aria-hidden="true"
-      className={`rounded-[4px] border border-line-strong bg-ink-2 p-6 ${minHeightClass} flex items-center justify-center font-mono text-xs uppercase tracking-[0.12em] text-steel`}
+      className={`rounded-[4px] border border-line-paper bg-paper p-6 ${minHeightClass} flex items-center justify-center font-mono text-xs uppercase tracking-[0.12em] text-paper-steel`}
     >
       Loading interactive blueprint schematic...
     </div>

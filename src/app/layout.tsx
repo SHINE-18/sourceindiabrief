@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { ImageProtectionGuard } from "@/components/blueprint/ImageProtectionGuard";
 import { AnalyticsProvider } from "@/components/features/AnalyticsProvider";
 import { CookieBanner } from "@/components/features/CookieBanner";
@@ -10,24 +10,10 @@ import { ToastViewport } from "@/components/ui/Toast";
 import { siteConfig } from "@/content/site-config";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-variable.ttf",
+  variable: "--font-dm-sans",
+  weight: "100 1000",
   display: "swap",
 });
 
@@ -75,11 +61,8 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col bg-ink text-text antialiased selection:bg-accent selection:text-ink pb-16 md:pb-0">
+    <html lang="en" className={`${dmSans.variable} h-full`}>
+      <body className="surface-paper min-h-full flex flex-col bg-white text-paper-ink antialiased selection:bg-accent selection:text-ink pb-16 md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

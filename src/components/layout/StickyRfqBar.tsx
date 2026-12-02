@@ -18,12 +18,12 @@ export function StickyRfqBar() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-ink/95 px-4 py-2.5 backdrop-blur-md md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line-paper bg-white/95 px-4 py-2.5 backdrop-blur-md md:hidden">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-xs text-steel">
-          <ClipboardList aria-hidden="true" className="h-4 w-4 text-accent-2" />
+        <div className="flex items-center gap-2 font-mono text-xs text-paper-steel">
+          <ClipboardList aria-hidden="true" className="h-4 w-4 text-accent-paper" />
           <span>
-            Basket: <strong className="text-text">{basketCount}</strong>
+            Basket: <strong className="text-paper-ink">{basketCount}</strong>
           </span>
         </div>
         <Link

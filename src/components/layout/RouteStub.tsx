@@ -13,7 +13,7 @@ export function RouteStub({ code, title, description, targetPhase }: RouteStubPr
   return (
     <main id="main-content" className="relative flex-1 overflow-hidden py-16 md:py-24">
       <BlueprintGrid variant="dark" />
-      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6">
+      <div className="relative site-width">
         <div className="max-w-2xl space-y-5 rounded-[4px] border border-line-strong bg-ink-2/90 p-8 sm:p-10">
           <PartLabel code={code} label={targetPhase} />
           <h1 className="font-display text-3xl font-bold text-text sm:text-4xl">{title}</h1>

@@ -21,20 +21,22 @@ export function getButtonClasses({
   className,
 }: Omit<SharedButtonOptions, "children">): string {
   const base =
-    "inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.01em] rounded-[4px] border transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap";
+    "site-button inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.01em] rounded-[3px] border transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap";
 
   const sizeClasses: Record<ButtonSize, string> = {
-    sm: "min-h-9 px-3.5 py-1.5 text-xs uppercase tracking-[0.06em] font-mono",
+    sm: "min-h-11 px-3.5 py-2 text-sm",
     md: "min-h-11 px-5 py-2.5 text-sm",
     lg: "min-h-12 px-6 py-3 text-base",
   };
 
   const variantClasses: Record<ButtonVariant, string> = {
     primary:
-      "bg-accent text-ink border-accent hover:bg-accent-hover hover:border-accent-hover",
+      surface === "paper"
+        ? "bg-ink text-text border-ink hover:bg-ink-3 hover:border-ink-3"
+        : "bg-accent text-ink border-accent hover:bg-accent-hover hover:border-accent-hover",
     secondary:
       surface === "paper"
-        ? "bg-transparent text-accent-2-paper border-accent-2-paper hover:bg-accent-2-paper/10"
+        ? "bg-transparent text-paper-ink border-paper-ink/40 hover:bg-paper-2 hover:border-paper-ink"
         : "bg-transparent text-accent-2 border-accent-2/70 hover:bg-accent-2/12 hover:border-accent-2",
     ghost:
       surface === "paper"

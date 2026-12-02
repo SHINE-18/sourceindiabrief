@@ -4,6 +4,7 @@ import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { CornerMarks } from "@/components/blueprint/CornerMarks";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
+import { HeroBlueprintDrawing } from "@/components/features/HeroBlueprintDrawing";
 import { TrackedDownloadLink } from "@/components/features/TrackedDownloadLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -94,14 +95,13 @@ export default function HowWeWorkPage() {
 
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative overflow-hidden border-b border-line-strong py-16 md:py-24">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-5">
-          <PartLabel code="WORKFLOW-09" label="PROCESS & GOVERNANCE" />
-          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
+      <section className="editorial-opening surface-paper">
+        <BlueprintGrid variant="dark" className="editorial-backdrop backdrop-fabrication" />
+        <div className="editorial-copy space-y-5">
+          <h1 className="max-w-3xl font-display text-4xl font-medium leading-[1.12] tracking-[-0.025em] text-paper-ink sm:text-5xl">
             How We Work
           </h1>
-          <p className="max-w-[65ch] text-base leading-relaxed text-steel sm:text-lg">
+          <p className="max-w-[55ch] text-base leading-relaxed text-paper-steel sm:text-lg">
             Every component order follows a structured nine-stage sequence from drawing audit to
             export release, backed by a five-gate supplier qualification process.
           </p>
@@ -109,33 +109,34 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* Vertical 9-step Timeline */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20">
-        <div className="space-y-3 mb-10">
-          <PartLabel code="TIMELINE" label="09-STEP SOURCING SEQUENCE" />
-          <h2 className="font-display text-3xl font-bold text-text">
+      <section className="site-width scene process-timeline">
+        <div className="space-y-4 lg:sticky lg:top-24">
+          <PartLabel variant="paper" code="TIMELINE" label="09-STEP SOURCING SEQUENCE" />
+          <h2 className="font-display text-3xl font-bold text-paper-ink">
             From Drawing Upload to Dock Delivery
           </h2>
+          <figure><HeroBlueprintDrawing /><figcaption className="mt-2 text-sm text-paper-steel">Example drawing for a drive housing and shaft.</figcaption></figure>
         </div>
 
-        <ol className="relative space-y-4 border-l border-line-strong pl-6 sm:pl-8">
+        <ol className="relative space-y-4 border-l border-line-paper pl-6 sm:pl-8">
           {workflowSteps.map((step) => (
             <li
               key={step.code}
-              className="relative rounded-[4px] border border-line bg-ink-2 p-5 sm:p-6"
+              className="relative rounded-[4px] border border-line-paper bg-paper p-5 sm:p-6"
             >
               <span
                 aria-hidden="true"
-                className="absolute -left-[31px] sm:-left-[39px] top-6 flex h-4 w-4 items-center justify-center rounded-[2px] border border-accent bg-ink"
+                className="absolute -left-[31px] sm:-left-[39px] top-6 flex h-4 w-4 items-center justify-center rounded-[2px] border border-accent bg-white"
               >
                 <span className="h-1.5 w-1.5 bg-accent" />
               </span>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-mono text-xs font-semibold text-accent-2">
+                <span className="font-mono text-xs font-semibold text-accent-paper">
                   STEP {step.code}
                 </span>
-                <h3 className="font-display text-lg font-bold text-text">{step.title}</h3>
+                <h3 className="font-display text-lg font-bold text-paper-ink">{step.title}</h3>
               </div>
-              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-steel">{step.detail}</p>
+              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-paper-steel">{step.detail}</p>
             </li>
           ))}
         </ol>
@@ -144,7 +145,7 @@ export default function HowWeWorkPage() {
       {/* 5-Gate Supplier Qualification Funnel (Drafting Paper) */}
       <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink md:py-20">
         <BlueprintGrid variant="paper" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-8">
+        <div className="relative site-width space-y-8">
           <div className="space-y-2">
             <PartLabel code="QA-FUNNEL" label="SUPPLIER QUALIFICATION" variant="paper" />
             <h2 className="font-display text-3xl font-bold text-paper-ink">
@@ -261,32 +262,32 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* Communication Cadence + CTA */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20 space-y-10">
-        <Card variant="dark" cornerMarks className="p-7 sm:p-9">
+      <section className="site-width py-16 md:py-20 space-y-10">
+        <Card variant="paper" cornerMarks className="p-7 sm:p-9">
           <CornerMarks tone="cyan" size="md" />
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-accent-2">
-            <Clock aria-hidden="true" className="h-4 w-4 text-accent" />
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-accent-paper">
+            <Clock aria-hidden="true" className="h-4 w-4 text-accent-paper" />
             <span>Buyer Communication Cadence</span>
           </div>
-          <h2 className="mt-3 font-display text-2xl font-bold text-text">
+          <h2 className="mt-3 font-display text-2xl font-bold text-paper-ink">
             Predictable reporting at every stage
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cadenceItems.map((c) => (
-              <div key={c.phase} className="rounded-[2px] border border-line bg-ink p-4">
-                <p className="font-mono text-xs text-accent-2">{c.phase}</p>
-                <p className="mt-2 text-sm text-steel">{c.cadence}</p>
+              <div key={c.phase} className="rounded-[2px] border border-line-paper bg-white p-4">
+                <p className="font-mono text-xs text-accent-paper">{c.phase}</p>
+                <p className="mt-2 text-sm text-paper-steel">{c.cadence}</p>
               </div>
             ))}
           </div>
         </Card>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-strong bg-ink-2 p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-paper bg-paper p-8">
           <div>
-            <h2 className="font-display text-2xl font-bold text-text">
+            <h2 className="font-display text-2xl font-bold text-paper-ink">
               Start with Step 01: send a drawing or component list
             </h2>
-            <p className="mt-1 text-sm text-steel">
+            <p className="mt-1 text-sm text-paper-steel">
               NDA available prior to file upload. Files stay strictly confidential.
             </p>
           </div>

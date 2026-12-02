@@ -12,21 +12,21 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative overflow-hidden border-b border-line-strong py-14 md:py-20">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-4">
-          <PartLabel code="LEGAL-02" label="DRAFT FOR LEGAL REVIEW" variant="accent" />
-          <h1 className="font-display text-4xl font-bold text-text">Terms of Use</h1>
-          <p className="max-w-[65ch] text-sm text-steel">
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-14 md:py-20">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width space-y-4">
+          <PartLabel variant="paper" code="LEGAL-02" label="DRAFT FOR LEGAL REVIEW" />
+          <h1 className="font-display text-4xl font-bold text-paper-ink">Terms of Use</h1>
+          <p className="max-w-[65ch] text-sm text-paper-steel">
             Draft terms prepared for legal review before commercial launch.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14">
-        <Card variant="dark" className="max-w-4xl space-y-5 p-7 text-sm leading-relaxed text-steel">
+      <section className="site-width py-14">
+        <Card variant="paper" className="max-w-4xl space-y-5 p-7 text-sm leading-relaxed text-paper-steel">
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">
+            <h2 className="font-display text-lg font-semibold text-paper-ink">
               1. Informational Specifications
             </h2>
             <p className="mt-1.5">
@@ -37,7 +37,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">
+            <h2 className="font-display text-lg font-semibold text-paper-ink">
               2. Non-E-Commerce RFQ Platform
             </h2>
             <p className="mt-1.5">
@@ -47,7 +47,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-text">
+            <h2 className="font-display text-lg font-semibold text-paper-ink">
               3. Intellectual Property
             </h2>
             <p className="mt-1.5">

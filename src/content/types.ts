@@ -60,6 +60,7 @@ export interface CategoryItem {
   code: string;
   title: string;
   summary: string;
+  quotationInputs?: string;
   subProducts: string[];
   processes: string[];
   materials: MaterialSpec[];

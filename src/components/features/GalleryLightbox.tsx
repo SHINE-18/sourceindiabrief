@@ -80,9 +80,9 @@ export function GalleryLightbox({
                 </span>
               </button>
             </div>
-            <figcaption className="flex items-baseline justify-between gap-3 text-xs text-steel">
+            <figcaption className="flex items-baseline justify-between gap-3 text-xs text-paper-steel">
               <span>{item.shotBrief}</span>
-              <span className="font-mono text-[10px] text-accent-2 shrink-0">
+              <span className="font-mono text-[10px] text-accent-paper shrink-0">
                 {item.partCode}
               </span>
             </figcaption>
@@ -95,7 +95,7 @@ export function GalleryLightbox({
           role="dialog"
           aria-modal="true"
           aria-label={`${categoryTitle} gallery lightbox`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 p-4 sm:p-8 backdrop-blur-md"
+          className="fixed inset-0 z-50 text-text flex items-center justify-center bg-ink/95 p-4 sm:p-8 backdrop-blur-md"
         >
           <div className="relative w-full max-w-4xl rounded-[4px] border border-line-strong bg-ink-2 p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">

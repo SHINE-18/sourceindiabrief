@@ -73,20 +73,20 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-[4px] border border-emerald-400/50 bg-ink-2 p-7 space-y-4"
+        className="rounded-[4px] border border-emerald-400/50 bg-paper p-7 space-y-4"
       >
-        <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-[0.1em]">
+        <div className="flex items-center gap-2 text-emerald-700 text-sm font-medium">
           <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
           <span>Message Logged</span>
         </div>
-        <h2 className="font-display text-2xl font-bold text-text">
+        <h2 className="font-display text-2xl font-bold text-paper-ink">
           Thank you—your enquiry has been received
         </h2>
-        <p className="text-sm text-steel">
+        <p className="text-sm text-paper-steel">
           If you also have drawings ready for quoting, you can attach STEP, DWG, or PDF files
           directly through our confidential RFQ Desk.
         </p>
-        <Button variant="secondary" size="sm" onClick={() => setSubmitted(false)}>
+        <Button variant="secondary" surface="paper" size="sm" onClick={() => setSubmitted(false)}>
           Send Another Message
         </Button>
       </div>
@@ -94,22 +94,22 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "w-full min-h-11 rounded-[4px] border bg-ink px-3.5 py-2.5 text-sm text-text placeholder:text-steel/60 transition-colors";
+    "w-full min-h-12 rounded-[4px] border bg-white px-3.5 py-2.5 text-base text-paper-ink placeholder:text-paper-steel transition-colors";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
       {serverError ? (
         <div
           role="alert"
-          className="rounded-[4px] border border-red-400/60 bg-red-950/30 px-4 py-3 text-sm text-red-200"
+          className="rounded-[4px] border border-red-400/60 bg-red-100/30 px-4 py-3 text-sm text-red-800"
         >
           {serverError}
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block font-mono text-xs uppercase text-steel mb-1.5">
+          <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-paper-ink">
             Name *
           </label>
           <input
@@ -118,18 +118,18 @@ export function ContactForm() {
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             {...register("name")}
-            className={cn(inputBase, errors.name ? "border-red-400" : "border-line-strong")}
+            className={cn(inputBase, errors.name ? "border-red-400" : "border-line-paper")}
             placeholder="Your full name"
           />
           {errors.name ? (
-            <p role="alert" className="mt-1 text-xs text-red-400">
+            <p role="alert" className="mt-1 text-xs text-red-700">
               {errors.name.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor="contact-company" className="block font-mono text-xs uppercase text-steel mb-1.5">
+          <label htmlFor="contact-company" className="mb-2 block text-sm font-medium text-paper-ink">
             Company *
           </label>
           <input
@@ -138,18 +138,18 @@ export function ContactForm() {
             autoComplete="organization"
             aria-invalid={Boolean(errors.company)}
             {...register("company")}
-            className={cn(inputBase, errors.company ? "border-red-400" : "border-line-strong")}
+            className={cn(inputBase, errors.company ? "border-red-400" : "border-line-paper")}
             placeholder="Company or plant name"
           />
           {errors.company ? (
-            <p role="alert" className="mt-1 text-xs text-red-400">
+            <p role="alert" className="mt-1 text-xs text-red-700">
               {errors.company.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor="contact-country" className="block font-mono text-xs uppercase text-steel mb-1.5">
+          <label htmlFor="contact-country" className="mb-2 block text-sm font-medium text-paper-ink">
             Country *
           </label>
           <input
@@ -158,18 +158,18 @@ export function ContactForm() {
             autoComplete="country-name"
             aria-invalid={Boolean(errors.country)}
             {...register("country")}
-            className={cn(inputBase, errors.country ? "border-red-400" : "border-line-strong")}
+            className={cn(inputBase, errors.country ? "border-red-400" : "border-line-paper")}
             placeholder="e.g. Australia, USA, Germany"
           />
           {errors.country ? (
-            <p role="alert" className="mt-1 text-xs text-red-400">
+            <p role="alert" className="mt-1 text-xs text-red-700">
               {errors.country.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block font-mono text-xs uppercase text-steel mb-1.5">
+          <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-paper-ink">
             Work Email *
           </label>
           <input
@@ -178,11 +178,11 @@ export function ContactForm() {
             autoComplete="email"
             aria-invalid={Boolean(errors.email)}
             {...register("email")}
-            className={cn(inputBase, errors.email ? "border-red-400" : "border-line-strong")}
+            className={cn(inputBase, errors.email ? "border-red-400" : "border-line-paper")}
             placeholder="you@company.com"
           />
           {errors.email ? (
-            <p role="alert" className="mt-1 text-xs text-red-400">
+            <p role="alert" className="mt-1 text-xs text-red-700">
               {errors.email.message}
             </p>
           ) : null}
@@ -190,7 +190,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block font-mono text-xs uppercase text-steel mb-1.5">
+        <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-paper-ink">
           Message *
         </label>
         <textarea
@@ -198,11 +198,11 @@ export function ContactForm() {
           rows={5}
           aria-invalid={Boolean(errors.message)}
           {...register("message")}
-          className={cn(inputBase, "min-h-32", errors.message ? "border-red-400" : "border-line-strong")}
+          className={cn(inputBase, "min-h-32", errors.message ? "border-red-400" : "border-line-paper")}
           placeholder="Tell us about your component requirements, NDA request, or supplier audit question..."
         />
         {errors.message ? (
-          <p role="alert" className="mt-1 text-xs text-red-400">
+          <p role="alert" className="mt-1 text-xs text-red-700">
             {errors.message.message}
           </p>
         ) : null}

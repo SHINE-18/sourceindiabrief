@@ -54,7 +54,7 @@ export function NewsletterForm({ className }: { className?: string }) {
       <div
         role="status"
         className={cn(
-          "flex items-center gap-2.5 rounded-[4px] border border-emerald-400/50 bg-ink p-4 text-sm text-emerald-300",
+          "flex items-center gap-2.5 rounded-[4px] border border-emerald-400/50 bg-white p-4 text-sm text-emerald-800",
           className
         )}
       >
@@ -81,7 +81,7 @@ export function NewsletterForm({ className }: { className?: string }) {
           }}
           placeholder="procurement@company.com"
           aria-invalid={status === "error"}
-          className="min-h-11 flex-1 rounded-[4px] border border-line-strong bg-ink px-3.5 py-2 text-sm text-text placeholder:text-steel/60"
+          className="min-h-11 flex-1 rounded-[4px] border border-line-paper bg-white px-3.5 py-2 text-sm text-paper-ink placeholder:text-paper-steel"
         />
         <Button type="submit" variant="primary" size="md" disabled={status === "submitting"}>
           <Mail aria-hidden="true" className="h-4 w-4" />
@@ -89,11 +89,11 @@ export function NewsletterForm({ className }: { className?: string }) {
         </Button>
       </div>
       {status === "error" && errorMsg ? (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-red-700">
           {errorMsg}
         </p>
       ) : (
-        <p className="font-mono text-[11px] text-steel">
+        <p className="font-mono text-[11px] text-paper-steel">
           Periodic engineering notes, foundry checklists &amp; raw-alloy market briefings. No spam.
         </p>
       )}

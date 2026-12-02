@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { IMAGE_PROTECTION_ENABLED, IMAGE_WATERMARK_TEXT } from "@/lib/image-protection";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
@@ -75,29 +77,53 @@ const riskControls = [
 export default function WhyIndiaPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative overflow-hidden border-b border-line-strong py-16 md:py-24">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-5">
-          <PartLabel code="WHY-INDIA" label="CAPABILITY & RISK BRIEF" />
-          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
-            Why India works for engineered sourcing—when managed honestly
-          </h1>
-          <p className="max-w-[65ch] text-base leading-relaxed text-steel sm:text-lg">
-            India offers deep foundry, forging, fabrication, and CNC capacity for low-to-medium
-            volume industrial components. Capturing that value requires active engineering control
-            over the risks buyers worry about most.
-          </p>
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-16 md:py-24">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-7">
+            <h1 className="max-w-3xl font-display text-4xl font-medium leading-[1.12] tracking-[-0.025em] text-paper-ink sm:text-5xl">
+              Why India works for engineered sourcing—when managed honestly
+            </h1>
+            <p className="max-w-[55ch] text-base leading-relaxed text-paper-steel sm:text-lg">
+              India offers deep foundry, forging, fabrication, and CNC capacity for low-to-medium
+              volume industrial components. Capturing that value requires active engineering control
+              over the risks buyers worry about most.
+            </p>
+          </div>
+          <figure className="lg:col-span-5 space-y-2">
+            <div
+              className="relative aspect-[16/9] overflow-hidden rounded-[4px] border border-line-paper bg-paper"
+              data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
+            >
+              <Image
+                src="/images/operations/plant.webp"
+                alt="Industrial manufacturing and assembly bay inside a qualified Indian partner facility"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              {IMAGE_PROTECTION_ENABLED ? (
+                <span className="image-watermark-layer" aria-hidden="true">
+                  <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
+                </span>
+              ) : null}
+            </div>
+            <figcaption className="flex justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-paper-steel">
+              <span>Export-ready assembly &amp; machine bay</span>
+              <span className="text-accent-paper">AUDITED FLOOR</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       {/* Core Advantages */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20">
+      <section className="site-width py-16 md:py-20">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {advantages.map((adv) => (
-            <Card key={adv.code} variant="dark" cornerMarks className="p-7">
-              <span className="font-mono text-xs text-accent-2">{adv.code}</span>
-              <h2 className="mt-2 font-display text-xl font-bold text-text">{adv.title}</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-steel">{adv.detail}</p>
+            <Card key={adv.code} variant="paper" cornerMarks className="p-7">
+              <span className="font-mono text-xs text-accent-paper">{adv.code}</span>
+              <h2 className="mt-2 font-display text-xl font-bold text-paper-ink">{adv.title}</h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-paper-steel">{adv.detail}</p>
             </Card>
           ))}
         </div>
@@ -106,7 +132,7 @@ export default function WhyIndiaPage() {
       {/* Honest Risks & Mitigations (Drafting Paper) */}
       <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink md:py-20">
         <BlueprintGrid variant="paper" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-8">
+        <div className="relative site-width space-y-8">
           <div className="space-y-2">
             <PartLabel code="RISK-CONTROL" label="HONEST RISKS & MITIGATIONS" variant="paper" />
             <h2 className="font-display text-3xl font-bold text-paper-ink">
@@ -142,15 +168,15 @@ export default function WhyIndiaPage() {
       </section>
 
       {/* Interactive India Cluster Map */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20 space-y-8">
+      <section className="site-width py-16 md:py-20 space-y-8">
         <DynamicClusterMap />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-strong bg-ink-2 p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-paper bg-paper p-7">
           <div>
-            <h2 className="font-display text-xl font-bold text-text">
+            <h2 className="font-display text-xl font-bold text-paper-ink">
               Want a feasibility &amp; cluster match for your parts?
             </h2>
-            <p className="mt-1 text-sm text-steel">
+            <p className="mt-1 text-sm text-paper-steel">
               Submit your drawing pack and target destination for a structured sourcing review.
             </p>
           </div>

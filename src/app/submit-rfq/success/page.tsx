@@ -42,54 +42,54 @@ export default async function SubmitRfqSuccessPage({
 
   return (
     <main id="main-content" className="relative flex-1 overflow-hidden py-16 md:py-24">
-      <BlueprintGrid variant="dark" />
-      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-10">
-        <Card variant="dark" cornerMarks className="max-w-3xl p-8 sm:p-10 space-y-5">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-emerald-400">
+      <BlueprintGrid variant="paper" />
+      <div className="relative site-width space-y-10">
+        <Card variant="paper" cornerMarks className="max-w-3xl p-8 sm:p-10 space-y-5">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-emerald-700">
             <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
             <span>Enquiry Logged</span>
           </div>
 
-          <h1 className="font-display text-3xl font-bold text-text sm:text-4xl">
+          <h1 className="font-display text-3xl font-bold text-paper-ink sm:text-4xl">
             Your RFQ has been received
           </h1>
 
-          <div className="inline-flex flex-wrap items-center gap-3 rounded-[4px] border border-accent/50 bg-ink px-4 py-3">
-            <PartLabel code="REF" />
-            <span className="font-mono text-base font-semibold text-accent">{reference}</span>
+          <div className="inline-flex flex-wrap items-center gap-3 rounded-[4px] border border-accent/50 bg-white px-4 py-3">
+            <PartLabel variant="paper" code="REF" />
+            <span className="font-mono text-base font-semibold text-accent-paper">{reference}</span>
           </div>
 
           {siteConfig.rfqSlaText ? (
-            <div className="flex items-center gap-2 font-mono text-xs text-accent-2">
+            <div className="flex items-center gap-2 font-mono text-xs text-accent-paper">
               <Clock aria-hidden="true" className="h-4 w-4" />
               <span>{siteConfig.rfqSlaText}</span>
             </div>
           ) : null}
 
-          <p className="text-sm leading-relaxed text-steel sm:text-base">
+          <p className="text-sm leading-relaxed text-paper-steel sm:text-base">
             A confirmation copy with your reference number has been dispatched to your work email.
             Keep this reference handy if you send revised drawings.
           </p>
         </Card>
 
         <div className="space-y-4">
-          <h2 className="font-display text-2xl font-bold text-text">What happens next</h2>
+          <h2 className="font-display text-2xl font-bold text-paper-ink">What happens next</h2>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {nextSteps.map((step) => (
-              <Card key={step.code} variant="dark" cornerMarks className="p-6">
-                <span className="font-mono text-xs text-accent-2">{step.code}</span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-text">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-steel">{step.detail}</p>
+              <Card key={step.code} variant="paper" cornerMarks className="p-6">
+                <span className="font-mono text-xs text-accent-paper">{step.code}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold text-paper-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-paper-steel">{step.detail}</p>
               </Card>
             ))}
           </div>
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/how-we-work" variant="secondary" size="lg">
+          <ButtonLink href="/how-we-work" variant="secondary" surface="paper" size="lg">
             Review Our 9-Step Workflow
           </ButtonLink>
-          <ButtonLink href="/what-we-source" variant="ghost" size="lg">
+          <ButtonLink href="/what-we-source" variant="ghost" surface="paper" size="lg">
             Browse More Categories
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </ButtonLink>

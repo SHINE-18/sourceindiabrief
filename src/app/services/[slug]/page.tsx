@@ -79,40 +79,40 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="relative overflow-hidden border-b border-line-strong py-16 md:py-24">
-        <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-5">
-          <nav aria-label="Breadcrumb" className="font-mono text-xs text-steel">
+      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-16 md:py-24">
+        <BlueprintGrid variant="paper" />
+        <div className="relative site-width space-y-5">
+          <nav aria-label="Breadcrumb" className="font-mono text-xs text-paper-steel">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-accent-2">
+                <Link href="/" className="hover:text-accent-paper">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/services" className="hover:text-accent-2">
+                <Link href="/services" className="hover:text-accent-paper">
                   Services
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-accent-2">{svc.title}</li>
+              <li className="text-accent-paper">{svc.title}</li>
             </ol>
           </nav>
 
-          <PartLabel code={svc.code} label="SERVICE SPECIFICATION" />
-          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
+          <PartLabel variant="paper" code={svc.code} label="SERVICE SPECIFICATION" />
+          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-paper-ink sm:text-5xl">
             {svc.title}
           </h1>
-          <p className="max-w-[65ch] text-base leading-relaxed text-steel sm:text-lg">
+          <p className="max-w-[65ch] text-base leading-relaxed text-paper-steel sm:text-lg">
             {svc.summary}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <ButtonLink href="/submit-rfq" variant="primary" size="lg">
+            <ButtonLink href="/submit-rfq" variant="primary" surface="paper" size="lg" className="max-w-full whitespace-normal">
               Submit RFQ
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href="/how-we-work" variant="secondary" size="lg">
+            <ButtonLink href="/how-we-work" variant="secondary" surface="paper" size="lg">
               See Full Workflow
             </ButtonLink>
           </div>
@@ -120,16 +120,16 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Included & Deliverables */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20">
+      <section className="site-width py-16 md:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <Card variant="dark" cornerMarks className="lg:col-span-6 p-7">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-2">
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-accent" />
+          <Card variant="paper" cornerMarks className="lg:col-span-6 p-7">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-paper">
+              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-accent-paper" />
               <span>What Is Included</span>
             </div>
-            <ul className="mt-5 space-y-3 text-sm sm:text-base text-text">
+            <ul className="mt-5 space-y-3 text-sm sm:text-base text-paper-ink">
               {svc.included.map((item) => (
-                <li key={item} className="flex items-start gap-3 border-b border-line pb-3 last:border-0 last:pb-0">
+                <li key={item} className="flex items-start gap-3 border-b border-line-paper pb-3 last:border-0 last:pb-0">
                   <span className="h-1.5 w-1.5 bg-accent mt-2 shrink-0" />
                   <span>{item}</span>
                 </li>
@@ -138,27 +138,27 @@ export default async function ServiceDetailPage({
           </Card>
 
           <div className="lg:col-span-6 space-y-6">
-            <Card variant="raised" cornerMarks className="p-7">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-2">
-                <FileText aria-hidden="true" className="h-4 w-4 text-accent-2" />
+            <Card variant="paper" cornerMarks className="p-7">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-paper">
+                <FileText aria-hidden="true" className="h-4 w-4 text-accent-paper" />
                 <span>Concrete Deliverables</span>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-steel">
+              <ul className="mt-4 space-y-2.5 text-sm text-paper-steel">
                 {svc.deliverables.map((deliv) => (
                   <li key={deliv} className="flex items-start gap-2.5">
-                    <span className="font-mono text-accent-2">→</span>
-                    <span className="text-text">{deliv}</span>
+                    <span className="font-mono text-accent-paper">→</span>
+                    <span className="text-paper-ink">{deliv}</span>
                   </li>
                 ))}
               </ul>
             </Card>
 
-            <Card variant="dark" className="p-7">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent">
+            <Card variant="paper" className="p-7">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-paper">
                 <Users aria-hidden="true" className="h-4 w-4" />
                 <span>Who It&apos;s For</span>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-steel">
+              <ul className="mt-4 space-y-2.5 text-sm text-paper-steel">
                 {svc.whoItIsFor.map((persona) => (
                   <li key={persona} className="border-l-2 border-accent/60 pl-3">
                     {persona}
@@ -173,7 +173,7 @@ export default async function ServiceDetailPage({
       {/* Process Steps on Paper */}
       <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink md:py-20">
         <BlueprintGrid variant="paper" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6 space-y-8">
+        <div className="relative site-width space-y-8">
           <div className="space-y-2">
             <PartLabel code={`${svc.code}-EXEC`} label="EXECUTION STEPS" variant="paper" />
             <h2 className="font-display text-2xl font-bold text-paper-ink sm:text-3xl">
@@ -198,10 +198,10 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* FAQs + CTA */}
-      <section className="mx-auto max-w-[1320px] px-5 sm:px-6 py-16 md:py-20 space-y-12">
+      <section className="site-width py-16 md:py-20 space-y-12">
         <div className="space-y-6">
-          <h2 className="font-display text-2xl font-bold text-text">Service Questions</h2>
-          <Accordion
+          <h2 className="font-display text-2xl font-bold text-paper-ink">Service Questions</h2>
+          <Accordion variant="paper"
             items={svc.faqs.map((faq, idx) => ({
               code: `Q${String(idx + 1).padStart(2, "0")}`,
               question: faq.question,
@@ -210,12 +210,12 @@ export default async function ServiceDetailPage({
           />
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[4px] border border-line-strong bg-ink-2 p-8 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[4px] border border-line-paper bg-paper p-8 lg:flex-row lg:items-center">
           <div>
-            <h2 className="font-display text-2xl font-bold text-text">
+            <h2 className="font-display text-2xl font-bold text-paper-ink">
               Need {svc.title.toLowerCase()} on your next component package?
             </h2>
-            <p className="mt-1.5 text-sm text-steel">
+            <p className="mt-1.5 text-sm text-paper-steel">
               Share your engineering drawings and specification pack to get started.
             </p>
           </div>

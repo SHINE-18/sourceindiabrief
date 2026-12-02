@@ -20,15 +20,16 @@ export const metadata: Metadata = {
 };
 
 const tokens = [
-  { name: "--ink", value: "#0B1220", role: "Primary dark canvas", swatch: "bg-ink" },
-  { name: "--ink-2", value: "#111A2E", role: "Dark surface / cards", swatch: "bg-ink-2" },
-  { name: "--ink-3", value: "#1A2540", role: "Raised surface", swatch: "bg-ink-3" },
-  { name: "--paper", value: "#F4F1EA", role: "Drafting paper surface", swatch: "bg-paper" },
-  { name: "--paper-ink", value: "#101828", role: "Ink on paper", swatch: "bg-paper-ink" },
-  { name: "--text", value: "#E6EDF5", role: "Primary text on dark", swatch: "bg-text" },
-  { name: "--steel", value: "#9FB3C8", role: "Secondary text on dark", swatch: "bg-steel" },
-  { name: "--accent", value: "#FF6B1A", role: "Molten orange CTAs", swatch: "bg-accent" },
-  { name: "--accent-2", value: "#4FC3F7", role: "Blueprint cyan lines & links", swatch: "bg-accent-2" },
+  { name: "--ink", value: "#0F2B46", role: "Primary dark canvas", swatch: "bg-ink" },
+  { name: "--ink-2", value: "#163652", role: "Dark surface / cards", swatch: "bg-ink-2" },
+  { name: "--ink-3", value: "#20435F", role: "Raised surface", swatch: "bg-ink-3" },
+  { name: "--paper", value: "#F8F8F5", role: "Drafting paper surface", swatch: "bg-paper" },
+  { name: "--paper-ink", value: "#0F2B46", role: "Ink on paper", swatch: "bg-paper-ink" },
+  { name: "--accent-paper", value: "#805E25", role: "Brass text on light surfaces", swatch: "bg-accent-paper" },
+  { name: "--text", value: "#FBFAF6", role: "Primary text on dark", swatch: "bg-text" },
+  { name: "--steel", value: "#C0CED8", role: "Secondary text on dark", swatch: "bg-steel" },
+  { name: "--accent", value: "#C8A052", role: "Brass quotation actions", swatch: "bg-accent" },
+  { name: "--accent-2", value: "#E2C790", role: "Gold inspection details", swatch: "bg-accent-2" },
 ];
 
 export default function DesignSystemPage() {
@@ -37,11 +38,11 @@ export default function DesignSystemPage() {
   }
 
   return (
-    <main id="main-content" className="relative flex-1">
+    <main id="main-content" className="relative flex-1 bg-ink text-text">
       {/* Dark Drafting Header */}
       <section className="relative overflow-hidden border-b border-line-strong py-16 md:py-24">
         <BlueprintGrid variant="dark" />
-        <div className="relative mx-auto max-w-[1320px] px-6">
+        <div className="relative site-width">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
             <Logo variant="dark" />
             <PartLabel code="SII-DS-001" label="DEV SPECIMEN SHEET" />
@@ -63,7 +64,7 @@ export default function DesignSystemPage() {
       </section>
 
       {/* Color Tokens */}
-      <section className="mx-auto max-w-[1320px] px-6 py-16">
+      <section className="site-width py-16">
         <div className="mb-8 flex items-center justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold text-text">01 · Color Tokens</h2>
           <PartLabel code="PALETTE-AA" />
@@ -90,7 +91,7 @@ export default function DesignSystemPage() {
       <SectionCut />
 
       {/* Typography & Controls on Dark */}
-      <section className="mx-auto max-w-[1320px] px-6 py-16">
+      <section className="site-width py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <h2 className="font-display text-2xl font-semibold text-text">
@@ -98,14 +99,14 @@ export default function DesignSystemPage() {
             </h2>
             <div className="space-y-3 border-l-2 border-accent pl-4">
               <p className="font-display text-3xl font-bold text-text">
-                Space Grotesk 600/700 — Display Heading
+                DM Sans 600/700 — Display Heading
               </p>
               <p className="font-sans text-base text-steel">
-                Inter 400/500 — Body copy at 1.6 line-height, constrained between 60ch and 75ch for
+                DM Sans 400/500 — Body copy at 1.6 line-height, constrained between 60ch and 75ch for
                 technical procurement reading clarity.
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-2">
-                JetBrains Mono — SII-CF-001 · ASTM A536 · ±0.05 MM
+                System monospace — SII-CF-001 · ASTM A536 · ±0.05 MM
               </p>
             </div>
 
@@ -155,12 +156,12 @@ export default function DesignSystemPage() {
       {/* Drafting Paper Light Surface */}
       <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink">
         <BlueprintGrid variant="paper" />
-        <div className="relative mx-auto max-w-[1320px] px-6 space-y-12">
+        <div className="relative site-width space-y-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <Logo variant="paper" />
               <h2 className="mt-4 font-display text-3xl font-bold text-paper-ink">
-                04 · Drafting Paper Surface (#F4F1EA)
+                04 · Drafting Paper Surface (#F8F8F5)
               </h2>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -278,4 +279,3 @@ export default function DesignSystemPage() {
     </main>
   );
 }
-

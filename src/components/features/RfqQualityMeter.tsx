@@ -29,18 +29,18 @@ export function RfqQualityMeter({
   const percent = Math.round((completed / checks.length) * 100);
 
   return (
-    <Card variant="raised" cornerMarks className="p-6 space-y-5">
+    <Card variant="paper" className="p-6 space-y-5">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-2">
-          <Gauge aria-hidden="true" className="h-4 w-4 text-accent" />
-          <span>RFQ Completeness</span>
+        <div className="flex items-center gap-2 text-base font-semibold text-paper-ink">
+          <Gauge aria-hidden="true" className="h-4 w-4 text-accent-paper" />
+          <span>RFQ completeness</span>
         </div>
-        <span className="font-mono text-xs font-semibold text-text">{percent}%</span>
+        <span className="text-sm tabular-nums font-semibold text-paper-ink">{percent}%</span>
       </div>
 
       <div
         aria-hidden="true"
-        className="h-1.5 w-full overflow-hidden rounded-[2px] bg-ink border border-line"
+        className="h-1.5 w-full overflow-hidden rounded-[2px] bg-white border border-line-paper"
       >
         <div
           className="h-full bg-accent transition-all duration-200"
@@ -48,32 +48,28 @@ export function RfqQualityMeter({
         />
       </div>
 
-      <p className="text-xs font-medium text-accent-2">Complete RFQs are quoted faster</p>
-
-      <ul className="space-y-2.5 text-xs">
+      <ul className="space-y-3 text-sm">
         {checks.map((item) => (
           <li
             key={item.label}
             className={cn(
               "flex items-center gap-2.5",
-              item.done ? "text-text" : "text-steel"
+              item.done ? "text-paper-ink" : "text-paper-steel"
             )}
           >
             {item.done ? (
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-700" />
             ) : (
-              <Circle aria-hidden="true" className="h-4 w-4 shrink-0 text-steel/50" />
+              <Circle aria-hidden="true" className="h-4 w-4 shrink-0 text-paper-steel/50" />
             )}
             <span>{item.label}</span>
           </li>
         ))}
       </ul>
 
-      <p className="border-t border-line pt-3 text-[11px] leading-relaxed text-steel">
-        This meter is informational only—you can still submit if a field or drawing is pending
-        confirmation.
+      <p className="border-t border-line-paper pt-4 text-sm leading-relaxed text-paper-steel">
+        You can submit while drawings or specifications are pending confirmation.
       </p>
     </Card>
   );
 }
-

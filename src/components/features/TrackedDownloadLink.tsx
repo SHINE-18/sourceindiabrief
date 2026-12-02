@@ -25,7 +25,7 @@ export function TrackedDownloadLink({
           : "border-paper-ink bg-transparent text-paper-ink hover:bg-paper-2"
       )}
     >
-      <Download aria-hidden="true" className={cn("h-4 w-4", variant === "solid" ? "text-accent" : "text-accent-paper")} />
+      <Download aria-hidden="true" className={cn("h-4 w-4", variant === "solid" ? "text-accent-2" : "text-accent-paper")} />
       <span>{label}</span>
     </a>
   );

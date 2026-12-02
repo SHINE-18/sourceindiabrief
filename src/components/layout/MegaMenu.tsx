@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { categories } from "@/content/categories";
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
+import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
 import type { NavLinkItem } from "@/content/site-config";
 
 export type MegaMenuKey = NonNullable<NavLinkItem["hasMegaMenu"]>;
@@ -15,119 +17,54 @@ interface MegaMenuProps {
 }
 
 export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
-  if (activeMenu === "what-we-source") {
-    return (
-      <div className="mx-auto max-w-[1320px] px-6 py-7">
-        <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-2">
-            Sourcing Directory · 08 Component Families
-          </span>
-          <Link
-            href="/what-we-source"
-            onClick={onClose}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-          >
-            All Categories <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/what-we-source/${cat.slug}`}
-              onClick={onClose}
-              className="group rounded-[4px] border border-line bg-ink-2/60 p-3.5 transition-colors hover:border-accent-2/60 hover:bg-ink-3/80"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] text-accent-2">{cat.code}</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 text-steel transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                />
-              </div>
-              <p className="mt-1.5 font-display text-sm font-semibold text-text group-hover:text-accent">
-                {cat.title}
-              </p>
-              <p className="mt-1 line-clamp-2 text-xs text-steel">{cat.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (activeMenu === "services") {
-    return (
-      <div className="mx-auto max-w-[1320px] px-6 py-7">
-        <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-2">
-            Sourcing &amp; Quality Services · 04 Disciplines
-          </span>
-          <Link
-            href="/services"
-            onClick={onClose}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-          >
-            Services Overview <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((svc) => (
-            <Link
-              key={svc.slug}
-              href={`/services/${svc.slug}`}
-              onClick={onClose}
-              className="group rounded-[4px] border border-line bg-ink-2/60 p-4 transition-colors hover:border-accent-2/60 hover:bg-ink-3/80"
-            >
-              <span className="font-mono text-[11px] text-accent-2">{svc.code}</span>
-              <p className="mt-1.5 font-display text-base font-semibold text-text group-hover:text-accent">
-                {svc.title}
-              </p>
-              <p className="mt-1.5 text-xs text-steel">{svc.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  const directory = {
+    "what-we-source": {
+      title: "What we source",
+      href: "/what-we-source",
+      link: "All categories",
+      items: categories,
+    },
+    services: {
+      title: "Services",
+      href: "/services",
+      link: "Services overview",
+      items: services,
+    },
+    industries: {
+      title: "Industries",
+      href: "/industries",
+      link: "Industries overview",
+      items: industries,
+    },
+  }[activeMenu];
 
   return (
-    <div className="mx-auto max-w-[1320px] px-6 py-7">
-      <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-2">
-          Heavy Industries Served · 06 Sectors
-        </span>
-        <Link
-          href="/industries"
-          onClick={onClose}
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-        >
-          Industries Overview <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+    <div className="site-width menu-directory">
+      <div className="menu-intro">
+        <h2 id="directory-title">{directory.title}</h2>
+        <Link className="menu-overview" href={directory.href} onClick={onClose}>
+          {directory.link} <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {industries.map((ind) => (
-          <Link
-            key={ind.slug}
-            href={`/industries/${ind.slug}`}
-            onClick={onClose}
-            className="group rounded-[4px] border border-line bg-ink-2/60 p-3.5 transition-colors hover:border-accent-2/60 hover:bg-ink-3/80"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-accent-2">{ind.code}</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-steel group-hover:text-accent"
-              />
-            </div>
-            <p className="mt-1.5 font-display text-sm font-semibold text-text group-hover:text-accent">
-              {ind.title}
-            </p>
-            <p className="mt-1 text-xs text-steel">{ind.summary}</p>
-          </Link>
+      <ul className="menu-entries" data-directory={activeMenu} aria-labelledby="directory-title">
+        {directory.items.map((item) => (
+          <li key={item.slug}>
+            <Link className="menu-entry" href={`${directory.href}/${item.slug}`} onClick={onClose}>
+              {"images" in item && (
+                <Image
+                  className="menu-thumb"
+                  src={item.images.hero.src}
+                  width={64}
+                  height={64}
+                  alt=""
+                  data-protected-image={IMAGE_PROTECTION_ENABLED || undefined}
+                />
+              )}
+              <span>{item.title}</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
-

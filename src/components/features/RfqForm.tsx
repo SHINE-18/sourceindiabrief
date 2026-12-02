@@ -445,20 +445,20 @@ export function RfqForm() {
   };
 
   const inputBase =
-    "w-full min-h-11 rounded-[4px] border bg-ink px-3.5 py-2.5 text-sm text-text placeholder:text-steel/60 transition-colors";
+    "w-full min-h-12 rounded-[4px] border bg-white px-3.5 py-2.5 text-base text-paper-ink placeholder:text-paper-steel transition-colors";
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Main Form Column */}
       <div className="lg:col-span-8">
-        <Card variant="dark" cornerMarks className="p-6 sm:p-8">
+        <Card variant="paper" className="bg-white p-4 sm:p-8 lg:p-10">
           {/* 3-Step Progress Bar */}
           <div aria-label="RFQ submission steps" className="mb-8">
             <div className="grid grid-cols-3 gap-2">
               {[
-                { num: 1, label: "01 · About You" },
-                { num: 2, label: "02 · Requirement" },
-                { num: 3, label: "03 · Files & Confirm" },
+                { num: 1, label: "1. About you" },
+                { num: 2, label: "2. Requirement" },
+                { num: 3, label: "3. Files & review" },
               ].map((s) => {
                 const isActive = step === s.num;
                 const isDone = step > s.num;
@@ -471,12 +471,12 @@ export function RfqForm() {
                     }}
                     disabled={s.num > step}
                     className={cn(
-                      "border-b-2 pb-2.5 text-left font-mono text-xs uppercase tracking-[0.08em] transition-colors",
+                      "min-h-11 border-b-2 pb-2 text-left text-sm leading-snug transition-colors",
                       isActive
-                        ? "border-accent text-text font-semibold"
+                        ? "border-accent text-paper-ink font-semibold"
                         : isDone
-                          ? "border-accent-2 text-accent-2 cursor-pointer"
-                          : "border-line text-steel/60 cursor-not-allowed"
+                          ? "border-accent text-accent-paper cursor-pointer"
+                          : "border-line-paper text-paper-steel cursor-not-allowed"
                     )}
                   >
                     {s.label}
@@ -487,12 +487,43 @@ export function RfqForm() {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            {form.categories.length > 0 ? (
+              <div
+                id="rfq-selected-families"
+                className="flex flex-wrap items-center gap-2 rounded-[4px] border border-line-paper bg-white px-3.5 py-2.5"
+              >
+                <span className="text-sm font-medium text-paper-steel">
+                  Selected Families:
+                </span>
+                {form.categories.map((slug) => {
+                  const matched = categories.find((c) => c.slug === slug);
+                  if (!matched) return null;
+                  return (
+                    <span
+                      key={slug}
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-accent/60 bg-accent/15 px-2.5 py-1 text-sm text-paper-ink"
+                    >
+                      <span>{matched.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => toggleCategory(slug)}
+                        aria-label={`Remove ${matched.title}`}
+                        className="text-accent-paper hover:text-accent-paper cursor-pointer"
+                      >
+                        <X aria-hidden="true" className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  );
+                })}
+              </div>
+            ) : null}
+
             {submitError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-[4px] border border-red-400/60 bg-red-950/40 px-4 py-3 text-sm text-red-200"
+                className="flex items-start gap-2.5 rounded-[4px] border border-red-400/60 bg-red-100/40 px-4 py-3 text-sm text-red-800"
               >
-                <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
+                <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0 mt-0.5 text-red-700" />
                 <span>{submitError}</span>
               </div>
             ) : null}
@@ -501,15 +532,15 @@ export function RfqForm() {
             {step === 1 ? (
               <div className="space-y-5">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-text">About You</h2>
-                  <p className="mt-1 text-sm text-steel">
+                  <h2 className="font-display text-2xl font-bold text-paper-ink">About you</h2>
+                  <p className="mt-1 text-sm text-paper-steel">
                     Progress is automatically saved in this browser so you do not lose edits.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="rfq-name" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-name" className="mb-2 block text-sm font-medium text-paper-ink">
                       Full Name *
                     </label>
                     <input
@@ -519,18 +550,18 @@ export function RfqForm() {
                       value={form.name}
                       onChange={(e) => updateField("name", e.target.value)}
                       aria-invalid={Boolean(fieldErrors.name)}
-                      className={cn(inputBase, fieldErrors.name ? "border-red-400" : "border-line-strong")}
+                      className={cn(inputBase, fieldErrors.name ? "border-red-400" : "border-line-paper")}
                       placeholder="e.g. Sarah Mitchell"
                     />
                     {fieldErrors.name ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.name}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-company" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-company" className="mb-2 block text-sm font-medium text-paper-ink">
                       Company *
                     </label>
                     <input
@@ -540,18 +571,18 @@ export function RfqForm() {
                       value={form.company}
                       onChange={(e) => updateField("company", e.target.value)}
                       aria-invalid={Boolean(fieldErrors.company)}
-                      className={cn(inputBase, fieldErrors.company ? "border-red-400" : "border-line-strong")}
+                      className={cn(inputBase, fieldErrors.company ? "border-red-400" : "border-line-paper")}
                       placeholder="Company or operation name"
                     />
                     {fieldErrors.company ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.company}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-role" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-role" className="mb-2 block text-sm font-medium text-paper-ink">
                       Role / Title
                     </label>
                     <input
@@ -559,13 +590,13 @@ export function RfqForm() {
                       type="text"
                       value={form.role}
                       onChange={(e) => updateField("role", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                       placeholder="e.g. Procurement Manager / Plant Engineer"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-country" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-country" className="mb-2 block text-sm font-medium text-paper-ink">
                       Your Country *
                     </label>
                     <input
@@ -575,18 +606,18 @@ export function RfqForm() {
                       value={form.country}
                       onChange={(e) => updateField("country", e.target.value)}
                       aria-invalid={Boolean(fieldErrors.country)}
-                      className={cn(inputBase, fieldErrors.country ? "border-red-400" : "border-line-strong")}
+                      className={cn(inputBase, fieldErrors.country ? "border-red-400" : "border-line-paper")}
                       placeholder="e.g. Australia, USA, Canada, UAE"
                     />
                     {fieldErrors.country ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.country}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-email" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-email" className="mb-2 block text-sm font-medium text-paper-ink">
                       Work Email *
                     </label>
                     <input
@@ -596,18 +627,18 @@ export function RfqForm() {
                       value={form.email}
                       onChange={(e) => updateField("email", e.target.value)}
                       aria-invalid={Boolean(fieldErrors.email)}
-                      className={cn(inputBase, fieldErrors.email ? "border-red-400" : "border-line-strong")}
+                      className={cn(inputBase, fieldErrors.email ? "border-red-400" : "border-line-paper")}
                       placeholder="name@company.com"
                     />
                     {fieldErrors.email ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.email}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-phone" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-phone" className="mb-2 block text-sm font-medium text-paper-ink">
                       Phone / WhatsApp
                     </label>
                     <input
@@ -616,7 +647,7 @@ export function RfqForm() {
                       autoComplete="tel"
                       value={form.phone}
                       onChange={(e) => updateField("phone", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                       placeholder="Optional direct number"
                     />
                   </div>
@@ -635,10 +666,10 @@ export function RfqForm() {
             {step === 2 ? (
               <div className="space-y-6">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-text">
+                  <h2 className="font-display text-2xl font-bold text-paper-ink">
                     Component Requirement
                   </h2>
-                  <p className="mt-1 text-sm text-steel">
+                  <p className="mt-1 text-sm text-paper-steel">
                     Select relevant manufacturing families and describe quantities, metallurgy, and
                     delivery destination.
                   </p>
@@ -646,22 +677,22 @@ export function RfqForm() {
 
                 {/* Basket pre-filled editable list */}
                 {basketDraft.length > 0 ? (
-                  <div className="rounded-[4px] border border-accent-2/40 bg-ink p-4 space-y-2.5">
-                    <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent-2">
+                  <div className="rounded-[4px] border border-accent/40 bg-white p-4 space-y-2.5">
+                    <p className="text-sm font-medium text-accent-paper">
                       Items from RFQ Basket ({basketDraft.length})
                     </p>
                     <ul className="flex flex-wrap gap-2">
                       {basketDraft.map((item) => (
                         <li
                           key={item.id}
-                          className="inline-flex items-center gap-2 rounded-[2px] border border-line-strong bg-ink-2 px-3 py-1.5 text-xs text-text"
+                          className="inline-flex items-center gap-2 rounded-[2px] border border-line-paper bg-paper px-3 py-1.5 text-xs text-paper-ink"
                         >
                           <span>{item.label}</span>
                           <button
                             type="button"
                             onClick={() => handleRemoveBasketItem(item.id)}
                             aria-label={`Remove ${item.label} from basket`}
-                            className="text-steel hover:text-accent cursor-pointer"
+                            className="text-paper-steel hover:text-accent-paper cursor-pointer"
                           >
                             <X aria-hidden="true" className="h-3.5 w-3.5" />
                           </button>
@@ -673,8 +704,8 @@ export function RfqForm() {
 
                 {/* Categories multi-select (8 options) */}
                 <div>
-                  <span className="block font-mono text-xs uppercase text-steel mb-2">
-                    Component Categories * (select all applicable)
+                  <span className="mb-2 block text-sm font-medium text-paper-ink">
+                    Component families * (select all that apply)
                   </span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {categories.map((cat) => {
@@ -685,31 +716,31 @@ export function RfqForm() {
                           className={cn(
                             "flex items-center gap-3 rounded-[4px] border px-3.5 py-2.5 text-sm cursor-pointer transition-colors",
                             checked
-                              ? "border-accent bg-accent/12 text-text"
-                              : "border-line-strong bg-ink text-steel hover:border-accent-2/50"
+                              ? "border-accent bg-accent/12 text-paper-ink"
+                              : "border-line-paper bg-white text-paper-steel hover:border-accent/50"
                           )}
                         >
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleCategory(cat.slug)}
-                            className="h-4 w-4 accent-[#FF6B1A]"
+                            className="h-4 w-4 accent-accent-paper"
                           />
-                          <span className="font-mono text-[11px] text-accent-2">{cat.code}</span>
-                          <span className="truncate">{cat.title}</span>
+                          <span className="shrink-0 font-mono text-xs text-accent-paper">{cat.code}</span>
+                          <span className="min-w-0 leading-snug">{cat.title}</span>
                         </label>
                       );
                     })}
                   </div>
                   {fieldErrors.categories ? (
-                    <p role="alert" className="mt-1.5 text-xs text-red-400">
+                    <p role="alert" className="mt-1.5 text-xs text-red-700">
                       {fieldErrors.categories}
                     </p>
                   ) : null}
                 </div>
 
                 <div>
-                  <label htmlFor="rfq-desc" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                  <label htmlFor="rfq-desc" className="mb-2 block text-sm font-medium text-paper-ink">
                     Part / Assembly Description *
                   </label>
                   <textarea
@@ -721,20 +752,20 @@ export function RfqForm() {
                     className={cn(
                       inputBase,
                       "min-h-28",
-                      fieldErrors.description ? "border-red-400" : "border-line-strong"
+                      fieldErrors.description ? "border-red-400" : "border-line-paper"
                     )}
                     placeholder="Part name, rough dimensions/weight, mating tolerances, or whether sample/pattern exists..."
                   />
                   {fieldErrors.description ? (
-                    <p role="alert" className="mt-1 text-xs text-red-400">
+                    <p role="alert" className="mt-1 text-xs text-red-700">
                       {fieldErrors.description}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="rfq-material" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-material" className="mb-2 block text-sm font-medium text-paper-ink">
                       Material Grade
                     </label>
                     <input
@@ -742,13 +773,13 @@ export function RfqForm() {
                       type="text"
                       value={form.material}
                       onChange={(e) => updateField("material", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                       placeholder="e.g. ASTM A536 65-45-12, 42CrMo4, SS316L"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-standards" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-standards" className="mb-2 block text-sm font-medium text-paper-ink">
                       Standards / Testing Required
                     </label>
                     <input
@@ -756,13 +787,13 @@ export function RfqForm() {
                       type="text"
                       value={form.standards}
                       onChange={(e) => updateField("standards", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                       placeholder="e.g. EN 10204 3.1, UT NDT, CMM FAI"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-qty-first" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-qty-first" className="mb-2 block text-sm font-medium text-paper-ink">
                       First-Order Quantity *
                     </label>
                     <input
@@ -773,19 +804,19 @@ export function RfqForm() {
                       aria-invalid={Boolean(fieldErrors.qty_first)}
                       className={cn(
                         inputBase,
-                        fieldErrors.qty_first ? "border-red-400" : "border-line-strong"
+                        fieldErrors.qty_first ? "border-red-400" : "border-line-paper"
                       )}
                       placeholder="e.g. 50 pcs / 2 sets"
                     />
                     {fieldErrors.qty_first ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.qty_first}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-qty-annual" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-qty-annual" className="mb-2 block text-sm font-medium text-paper-ink">
                       Estimated Annual Quantity
                     </label>
                     <input
@@ -793,13 +824,13 @@ export function RfqForm() {
                       type="text"
                       value={form.qty_annual}
                       onChange={(e) => updateField("qty_annual", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                       placeholder="e.g. 400 pcs / year"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-dest" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-dest" className="mb-2 block text-sm font-medium text-paper-ink">
                       Destination Country / Port *
                     </label>
                     <input
@@ -810,19 +841,19 @@ export function RfqForm() {
                       aria-invalid={Boolean(fieldErrors.dest_country)}
                       className={cn(
                         inputBase,
-                        fieldErrors.dest_country ? "border-red-400" : "border-line-strong"
+                        fieldErrors.dest_country ? "border-red-400" : "border-line-paper"
                       )}
                       placeholder="e.g. Perth, Australia (FOB or CIF)"
                     />
                     {fieldErrors.dest_country ? (
-                      <p role="alert" className="mt-1 text-xs text-red-400">
+                      <p role="alert" className="mt-1 text-xs text-red-700">
                         {fieldErrors.dest_country}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-date" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                    <label htmlFor="rfq-date" className="mb-2 block text-sm font-medium text-paper-ink">
                       Required-By Date
                     </label>
                     <input
@@ -830,13 +861,13 @@ export function RfqForm() {
                       type="date"
                       value={form.required_by}
                       onChange={(e) => updateField("required_by", e.target.value)}
-                      className={cn(inputBase, "border-line-strong")}
+                      className={cn(inputBase, "border-line-paper")}
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
-                  <Button type="button" variant="ghost" onClick={() => setStep(1)}>
+                  <Button type="button" variant="ghost" surface="paper" onClick={() => setStep(1)}>
                     <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                     Back
                   </Button>
@@ -852,10 +883,10 @@ export function RfqForm() {
             {step === 3 ? (
               <div className="space-y-6">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-text">
+                  <h2 className="font-display text-2xl font-bold text-paper-ink">
                     Drawings, NDA &amp; Confirmation
                   </h2>
-                  <p className="mt-1 text-sm text-steel">
+                  <p className="mt-1 text-sm text-paper-steel">
                     Attach drawings directly or request a mutual NDA prior to file transfer.
                   </p>
                 </div>
@@ -865,13 +896,13 @@ export function RfqForm() {
                   <div className="md:col-span-7">
                     <label
                       htmlFor="rfq-file-input"
-                      className="flex min-h-40 flex-col items-center justify-center rounded-[4px] border border-dashed border-accent-2/60 bg-ink p-5 text-center transition-colors hover:border-accent cursor-pointer"
+                      className="flex min-h-40 flex-col items-center justify-center rounded-[4px] border border-dashed border-accent/60 bg-white p-5 text-center transition-colors hover:border-accent cursor-pointer"
                     >
-                      <FileUp aria-hidden="true" className="h-7 w-7 text-accent-2" />
-                      <span className="mt-2 font-display text-sm font-semibold text-text">
+                      <FileUp aria-hidden="true" className="h-7 w-7 text-accent-paper" />
+                      <span className="mt-2 font-display text-sm font-semibold text-paper-ink">
                         Select CAD &amp; PDF drawings
                       </span>
-                      <span className="mt-1 font-mono text-[11px] text-steel">
+                      <span className="mt-1 text-sm text-paper-steel">
                         PDF, DWG, DXF, STEP, STP, IGES, IGS, ZIP, PNG, JPG · Max 50 MB each · 10
                         files / 100 MB total
                       </span>
@@ -887,12 +918,12 @@ export function RfqForm() {
                     </label>
                   </div>
 
-                  <div className="md:col-span-5 rounded-[4px] border border-line-strong bg-ink-3 p-4 flex flex-col justify-center">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-accent">
+                  <div className="md:col-span-5 rounded-[4px] border border-line-paper bg-paper-2 p-4 flex flex-col justify-center">
+                    <div className="flex items-center gap-2 text-sm font-medium text-accent-paper">
                       <Lock aria-hidden="true" className="h-4 w-4 shrink-0" />
                       <span>Confidential Vault</span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-text">
+                    <p className="mt-2 text-xs leading-relaxed text-paper-ink">
                       Files are stored privately and encrypted. Only the sourcing team can access
                       them. NDA available on request.
                     </p>
@@ -900,7 +931,7 @@ export function RfqForm() {
                 </div>
 
                 {fileError ? (
-                  <p role="alert" className="text-xs text-red-400">
+                  <p role="alert" className="text-xs text-red-700">
                     {fileError}
                   </p>
                 ) : null}
@@ -911,12 +942,12 @@ export function RfqForm() {
                     {uploads.map((u) => (
                       <li
                         key={u.localId}
-                        className="rounded-[4px] border border-line-strong bg-ink p-3 text-xs"
+                        className="rounded-[4px] border border-line-paper bg-white p-3 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <p className="truncate font-mono text-text">{u.name}</p>
-                            <p className="text-[11px] text-steel">
+                            <p className="truncate font-mono text-paper-ink">{u.name}</p>
+                            <p className="text-[11px] text-paper-steel">
                               {formatFileSize(u.size)} ·{" "}
                               {u.status === "done"
                                 ? "Ready"
@@ -927,14 +958,14 @@ export function RfqForm() {
                           </div>
                           <div className="flex items-center gap-1.5">
                             {u.status === "done" ? (
-                              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-emerald-400" />
+                              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                             ) : null}
                             {u.status === "error" ? (
                               <button
                                 type="button"
                                 onClick={() => void processSingleUpload(u)}
                                 aria-label={`Retry uploading ${u.name}`}
-                                className="rounded-[2px] border border-accent-2/60 p-1.5 text-accent-2 hover:bg-accent-2/10 cursor-pointer"
+                                className="rounded-[2px] border border-accent/60 p-1.5 text-accent-paper hover:bg-accent-2/10 cursor-pointer"
                               >
                                 <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
                               </button>
@@ -945,13 +976,13 @@ export function RfqForm() {
                                 setUploads((prev) => prev.filter((item) => item.localId !== u.localId))
                               }
                               aria-label={`Remove ${u.name}`}
-                              className="rounded-[2px] border border-line p-1.5 text-steel hover:text-red-400 cursor-pointer"
+                              className="rounded-[2px] border border-line-paper p-1.5 text-paper-steel hover:text-red-700 cursor-pointer"
                             >
                               <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         </div>
-                        <div className="mt-2 h-1 w-full overflow-hidden rounded-[1px] bg-ink-3">
+                        <div className="mt-2 h-1 w-full overflow-hidden rounded-[1px] bg-paper-2">
                           <div
                             className={cn(
                               "h-full transition-all duration-150",
@@ -970,7 +1001,7 @@ export function RfqForm() {
                 ) : null}
 
                 <div>
-                  <label htmlFor="rfq-notes" className="block font-mono text-xs uppercase text-steel mb-1.5">
+                  <label htmlFor="rfq-notes" className="mb-2 block text-sm font-medium text-paper-ink">
                     Additional Notes / Packaging / Incoterms
                   </label>
                   <textarea
@@ -978,30 +1009,30 @@ export function RfqForm() {
                     rows={3}
                     value={form.notes}
                     onChange={(e) => updateField("notes", e.target.value)}
-                    className={cn(inputBase, "min-h-24 border-line-strong")}
+                    className={cn(inputBase, "min-h-24 border-line-paper")}
                     placeholder="Preferred Incoterms, export packing notes, or target price benchmark context..."
                   />
                 </div>
 
                 {/* NDA + Consent */}
-                <div className="space-y-3 border-t border-line pt-4">
-                  <label className="flex items-start gap-3 text-sm text-text cursor-pointer">
+                <div className="space-y-3 border-t border-line-paper pt-4">
+                  <label className="flex items-start gap-3 text-sm text-paper-ink cursor-pointer">
                     <input
                       type="checkbox"
                       checked={form.nda_requested}
                       onChange={(e) => updateField("nda_requested", e.target.checked)}
-                      className="mt-1 h-4 w-4 accent-[#FF6B1A]"
+                      className="mt-1 h-4 w-4 accent-accent-paper"
                     />
                     <span>Please send an NDA before I share files</span>
                   </label>
 
                   <div>
-                    <label className="flex items-start gap-3 text-sm text-text cursor-pointer">
+                    <label className="flex items-start gap-3 text-sm text-paper-ink cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.consent}
                         onChange={(e) => updateField("consent", e.target.checked)}
-                        className="mt-1 h-4 w-4 accent-[#FF6B1A]"
+                        className="mt-1 h-4 w-4 accent-accent-paper"
                       />
                       <span>
                         I consent to SourceInIndia processing my enquiry details and attached
@@ -1009,7 +1040,7 @@ export function RfqForm() {
                       </span>
                     </label>
                     {fieldErrors.consent ? (
-                      <p role="alert" className="mt-1 pl-7 text-xs text-red-400">
+                      <p role="alert" className="mt-1 pl-7 text-xs text-red-700">
                         {fieldErrors.consent}
                       </p>
                     ) : null}
@@ -1019,7 +1050,7 @@ export function RfqForm() {
                 <TurnstileWidget onTokenChange={setTurnstileToken} />
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <Button type="button" variant="ghost" onClick={() => setStep(2)}>
+                  <Button type="button" variant="ghost" surface="paper" onClick={() => setStep(2)}>
                     <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                     Back
                   </Button>

@@ -18,14 +18,14 @@ export default function ErrorPage({
 
   return (
     <main id="main-content" className="relative flex-1 overflow-hidden py-24 md:py-32">
-      <BlueprintGrid variant="dark" />
-      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-6">
-        <div className="max-w-2xl space-y-5 rounded-[4px] border border-line-strong bg-ink-2/90 p-8 sm:p-12">
-          <PartLabel code="ERR-500" label="RUNTIME FAULT" variant="accent" />
-          <h1 className="font-display text-4xl font-bold text-text">
+      <BlueprintGrid variant="paper" />
+      <div className="relative site-width">
+        <div className="max-w-2xl space-y-5 rounded-[4px] border border-line-paper bg-paper/90 p-8 sm:p-12">
+          <PartLabel code="ERR-500" label="RUNTIME FAULT" variant="paper" />
+          <h1 className="font-display text-4xl font-bold text-paper-ink">
             Something went wrong loading this page
           </h1>
-          <p className="text-base text-steel">
+          <p className="text-base text-paper-steel">
             An unexpected application error occurred. You can retry loading this sheet or return
             to the main sourcing directory.
           </p>
@@ -33,7 +33,7 @@ export default function ErrorPage({
             <Button variant="primary" onClick={reset}>
               Retry Sheet
             </Button>
-            <ButtonLink href="/" variant="secondary">
+            <ButtonLink href="/" variant="secondary" surface="paper">
               Return Home
             </ButtonLink>
           </div>

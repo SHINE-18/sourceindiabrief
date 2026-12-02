@@ -63,22 +63,20 @@ export function Header() {
         ref={headerRef}
         onMouseLeave={() => setActiveMega(null)}
         className={cn(
-          "sticky top-0 z-40 w-full border-b transition-all duration-150",
-          scrolled
-            ? "border-line-strong bg-ink/95 backdrop-blur-md shadow-sm"
-            : "border-line bg-ink/90 backdrop-blur-sm"
+          "site-header surface-paper sticky top-0 z-40 w-full border-b transition-colors duration-200",
+          scrolled && "shadow-sm"
         )}
       >
         <div
           className={cn(
-            "mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-6 transition-all duration-150",
-            scrolled ? "h-16" : "h-20"
+            "site-width flex items-center justify-between gap-4 max-[375px]:gap-2 transition-[height] duration-300",
+            scrolled ? "h-16" : "h-[72px]"
           )}
         >
-          <Logo size={scrolled ? "sm" : "md"} />
+          <Logo variant="paper" />
 
           {/* Desktop Navigation — exact Section 5 order */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden min-[1200px]:flex items-center gap-1 whitespace-nowrap">
             {primaryNavItems.map((item) => {
               if (item.isCta) {
                 return null;
@@ -101,13 +99,14 @@ export function Header() {
                     <button
                       type="button"
                       aria-expanded={isOpen}
+                      aria-current={isActive ? "page" : undefined}
                       aria-haspopup="true"
                       onClick={() => setActiveMega(isOpen ? null : menuKey)}
                       className={cn(
                         "inline-flex min-h-10 items-center gap-1 rounded-[4px] px-3 py-2 text-sm font-medium transition-colors cursor-pointer",
                         isActive || isOpen
-                          ? "text-accent-2 bg-ink-2"
-                          : "text-steel hover:text-text hover:bg-ink-2/60"
+                          ? "text-accent-paper bg-paper"
+                          : "text-paper-steel hover:text-paper-ink hover:bg-paper/60"
                       )}
                     >
                       <span>{item.label}</span>
@@ -115,7 +114,7 @@ export function Header() {
                         aria-hidden="true"
                         className={cn(
                           "h-3.5 w-3.5 transition-transform duration-150",
-                          isOpen && "rotate-180 text-accent"
+                          isOpen && "rotate-180 text-accent-paper"
                         )}
                       />
                     </button>
@@ -127,11 +126,12 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-10 items-center rounded-[4px] px-3 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "text-accent-2 bg-ink-2"
-                      : "text-steel hover:text-text hover:bg-ink-2/60"
+                      ? "text-accent-paper bg-paper"
+                      : "text-paper-steel hover:text-paper-ink hover:bg-paper/60"
                   )}
                 >
                   {item.label}
@@ -141,18 +141,17 @@ export function Header() {
           </nav>
 
           {/* Desktop Right: Basket count badge + Submit RFQ CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden min-[1200px]:flex items-center gap-2.5">
             <Link
               href="/submit-rfq"
               aria-label={`RFQ basket with ${basketCount} ${basketCount === 1 ? "item" : "items"}`}
-              className="inline-flex min-h-10 items-center gap-2 rounded-[4px] border border-line-strong bg-ink-2 px-3 py-1.5 font-mono text-xs text-steel transition-colors hover:border-accent-2 hover:text-text"
+              className="inline-flex min-h-10 items-center gap-2 rounded-[4px] border border-line-paper bg-paper px-3 py-1.5 font-mono text-xs text-paper-steel transition-colors hover:border-accent hover:text-paper-ink"
             >
-              <ClipboardList aria-hidden="true" className="h-3.5 w-3.5 text-accent-2" />
-              <span>RFQ</span>
+              <ClipboardList aria-hidden="true" className="h-3.5 w-3.5 text-accent-paper" />
               <span
                 className={cn(
                   "inline-flex min-w-5 items-center justify-center rounded-[2px] px-1.5 py-0.5 text-[11px] font-semibold",
-                  basketCount > 0 ? "bg-accent text-ink" : "bg-ink-3 text-steel"
+                  basketCount > 0 ? "bg-accent text-ink" : "bg-paper-2 text-paper-steel"
                 )}
               >
                 {basketCount}
@@ -165,13 +164,13 @@ export function Header() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 min-[1200px]:hidden">
             <Link
               href="/submit-rfq"
               aria-label={`RFQ basket with ${basketCount} items`}
-              className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-line-strong bg-ink-2 px-2.5 font-mono text-xs text-text"
+              className="inline-flex h-11 items-center gap-1.5 rounded-[4px] border border-line-paper bg-paper px-2.5 font-mono text-xs text-paper-ink"
             >
-              <ClipboardList aria-hidden="true" className="h-4 w-4 text-accent-2" />
+              <ClipboardList aria-hidden="true" className="h-4 w-4 text-accent-paper" />
               <span>{basketCount}</span>
             </Link>
             <button
@@ -179,7 +178,7 @@ export function Header() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-line-strong bg-ink-2 text-text hover:border-accent-2 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-line-paper bg-paper text-paper-ink hover:border-accent cursor-pointer"
             >
               <Menu aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -188,7 +187,7 @@ export function Header() {
 
         {/* Desktop Mega Menu Panel */}
         {activeMega ? (
-          <div className="hidden lg:block border-t border-line-strong bg-ink/98 shadow-2xl">
+          <div className="nav-panel absolute inset-x-0 top-full hidden min-[1200px]:block border-t border-line-paper">
             <MegaMenu activeMenu={activeMega} onClose={() => setActiveMega(null)} />
           </div>
         ) : null}
@@ -198,4 +197,3 @@ export function Header() {
     </>
   );
 }
-
