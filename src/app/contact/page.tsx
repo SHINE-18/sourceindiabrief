@@ -22,8 +22,8 @@ export default function ContactPage() {
     <main id="main-content" className="flex-1">
       <PageOpening
         label="Contact"
-        title="Talk to our sourcing team."
-        summary="Ask about supplier audits, engineering requirements or a mutual NDA before sharing drawings. For a priced quotation, send your specification through the RFQ desk."
+        title="What do you need to build or source?"
+        summary="Tell us about your application, quantities and timeline. We’ll help identify the next step. For a priced quotation, send your specification through the RFQ desk."
         image="/images/operations/plant.webp"
         imageAlt="Machine bays inside a manufacturing hall"
       />

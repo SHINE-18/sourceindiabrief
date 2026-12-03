@@ -99,7 +99,7 @@ export default function HowWeWorkPage() {
       <PageOpening
         label="How we work"
         title="Drawing to dispatch."
-        summary="Every component order follows a nine-stage sequence from drawing audit to export release, backed by a five-gate supplier qualification process."
+        summary="Our process has five phases: discover, engineer, qualify, produce and improve. The workflow below shows the nine steps from drawing review to export release. We use inspection and delivery feedback to improve repeat orders."
         image="/images/operations/welding.webp"
         imageAlt="Welder working on a steel frame"
       />

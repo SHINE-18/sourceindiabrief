@@ -14,8 +14,8 @@ export default function ServicesOverviewPage() {
     <main id="main-content">
       <PageOpening
         label="Services"
-        title="Behind the purchase order."
-        summary="From the first drawing review to export release, explore the work our sourcing team handles at each stage."
+        title="Engineering and sourcing capabilities."
+        summary="We turn specifications into manufacturing briefs, qualify Indian suppliers and coordinate production. Procurement tracks cost and delivery, while quality assurance checks the finished parts against your requirements."
         image="/images/operations/machining.webp"
         imageAlt="Cutting tool finishing a stepped steel shaft"
       />

@@ -10,7 +10,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Engineered components from India. Sourced, inspected, shipped.",
   domain: "https://sourceinindia.com",
   contact: {
-    email: null, // TODO_CONFIRM
+    email: "hello@sourceinindia.com",
     phone: null, // TODO_CONFIRM
     whatsapp: null, // TODO_CONFIRM
     address: null, // TODO_CONFIRM

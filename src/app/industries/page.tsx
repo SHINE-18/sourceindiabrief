@@ -15,7 +15,7 @@ export default function IndustriesOverviewPage() {
       <PageOpening
         label="Industries"
         title="Where the parts work."
-        summary="Explore equipment, wear patterns and drawing-controlled components across six industrial applications."
+        summary="We source industrial equipment and components for construction and the built environment. For energy and infrastructure projects, automotive and mobility programmes, or specialist requirements, share the application, duty and drawings with our team."
         image="/images/operations/plant.webp"
         imageAlt="Industrial manufacturing hall with an overhead crane"
       />

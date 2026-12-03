@@ -18,7 +18,6 @@ const instrumentSans = localFont({
 });
 
 export const metadata: Metadata = {
-  icons: { icon: "/images/brand-mark.png" },
   metadataBase: new URL(siteConfig.domain),
   title: {
     default: "SourceInIndia | Engineered Components Sourced from India",

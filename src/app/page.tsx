@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
+import { HeroSlideshow } from "@/components/features/HeroSlideshow";
 import { RfqForm } from "@/components/features/RfqForm";
 import { categories } from "@/content/categories";
 import { industries } from "@/content/industries";
@@ -12,11 +15,11 @@ import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
 import "@/styles/home.css";
 
 const steps = [
-  ["Define", "Confirm the application, quantity, drawing revision and delivery point."],
-  ["Clarify", "Resolve questions about materials, fits and inspection before suppliers quote."],
-  ["Qualify", "Review the shop’s equipment, process capability and trial requirements."],
-  ["Coordinate", "Track production, inspection records and dispatch against the order."],
-  ["Review", "Use delivery and inspection feedback to plan repeat supply."],
+  ["Discover", "Understand the application, budget, quantities and delivery requirements."],
+  ["Engineer", "Review materials, tolerances and how the part will be made before suppliers quote."],
+  ["Qualify", "Assess the shop’s equipment and process capability, then select a manufacturing partner."],
+  ["Produce", "Coordinate production, quality checks and delivery against the order."],
+  ["Improve", "Use inspection results and delivery feedback to improve the next order."],
 ];
 
 export default function HomePage() {
@@ -26,6 +29,15 @@ export default function HomePage() {
     : sourcingNotes;
   return (
     <main id="main-content" className="workshop">
+      <section className="welder-opening" id="top" aria-labelledby="hero-heading">
+        <HeroSlideshow />
+        <div className="welder-brand"><Logo /></div>
+        <div className="welder-copy">
+          <h1 id="hero-heading">India’s strength.<br />Your advantage.</h1>
+          <p>We help international buyers source engineered parts and complete assemblies from India. Our team reviews your requirements, selects manufacturing partners and coordinates production and inspection.</p>
+          <a className="button button-brass" href="#rfq">Request a quote <ArrowUpRight size={19} aria-hidden="true" /></a>
+        </div>
+      </section>
       <CapabilityIndex
         families={categories.map(
           ({ slug, title, summary, quotationInputs, applications, images }) => ({
@@ -160,7 +172,7 @@ export default function HomePage() {
               <h2 id="process-title">Drawing to dispatch.</h2>
             </div>
             <Link className="line-link" href="/how-we-work">
-              Full nine-stage process
+              See the detailed workflow
             </Link>
           </header>
           <ol className="route-steps">

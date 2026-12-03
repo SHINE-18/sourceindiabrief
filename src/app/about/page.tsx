@@ -23,9 +23,9 @@ const teamMembers: TeamMemberSlot[] = [];
 const principles = [
   {
     icon: Compass,
-    title: "Drawing-first discipline",
+    title: "Engineering-led sourcing",
     detail:
-      "Every RFQ starts with engineering specifications, material standards, and GD&T datums—never vague catalogue guesswork.",
+      "We review your drawing, material grade and critical tolerances with the supplier before requesting a quotation.",
   },
   {
     icon: ShieldCheck,
@@ -46,8 +46,8 @@ export default function AboutPage() {
     <main id="main-content" className="flex-1">
       <PageOpening
         label="About Source In India"
-        title="Your team on the ground."
-        summary="We connect overseas OEMs, plant operators and aftermarket distributors with Indian foundries, machine shops, fabricators and assembly builders."
+        title="Your manufacturing partner in India."
+        summary="We connect international buyers with Indian manufacturing partners. Our engineers translate requirements into supplier briefs, and our procurement team follows each order from qualification through delivery and repeat supply."
         image="/images/operations/plant.webp"
         imageAlt="Manufacturing hall with overhead cranes and production bays"
       />

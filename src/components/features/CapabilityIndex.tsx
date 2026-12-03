@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, useRef, useState, type KeyboardEvent } from "react";
-import { ManufacturingHero } from "./ManufacturingHero";
+import { AssemblyExplorer } from "./AssemblyExplorer";
 import { AddToRfqButton } from "./AddToRfqButton";
 import type { CategoryItem, CategorySlug, IndustryItem } from "@/content/types";
 import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
@@ -43,7 +43,7 @@ export function CapabilityIndex({
 
   return (
     <>
-      <ManufacturingHero
+      <AssemblyExplorer
         onFamily={(slug) => {
           setIndustry("");
           setSelected(slug);
