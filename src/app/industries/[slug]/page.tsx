@@ -1,3 +1,4 @@
+import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ import { AddToRfqButton } from "@/components/features/AddToRfqButton";
 import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { getCategoryBySlug } from "@/content/categories";
+import { categories, getCategoryBySlug } from "@/content/categories";
 import { getIndustryBySlug, industries } from "@/content/industries";
 import { siteConfig } from "@/content/site-config";
 
@@ -66,6 +67,8 @@ export default async function IndustryDetailPage({
     ],
   };
 
+  const familyImage = (getCategoryBySlug(ind.categoriesSupplied[0]) ?? categories[0]).images.hero;
+
   return (
     <main id="main-content" className="flex-1">
       <script
@@ -73,45 +76,17 @@ export default async function IndustryDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-16 md:py-24">
-        <BlueprintGrid variant="paper" />
-        <div className="relative site-width space-y-5">
-          <nav aria-label="Breadcrumb" className="font-mono text-xs text-paper-steel">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-accent-paper">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/industries" className="hover:text-accent-paper">
-                  Industries
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-accent-paper">{ind.title}</li>
-            </ol>
-          </nav>
-
-          <PartLabel variant="paper" code={ind.code} label="INDUSTRY SCOPE" />
-          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-paper-ink sm:text-5xl">
-            {ind.title}
-          </h1>
-          <p className="max-w-[65ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-            {ind.summary}
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <ButtonLink href="/submit-rfq" variant="primary" surface="paper" size="lg" className="max-w-full whitespace-normal">
-              Submit {ind.title} RFQ
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </ButtonLink>
-            <ButtonLink href="/what-we-source" variant="secondary" surface="paper" size="lg">
-              Browse Component Families
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <PageOpening
+        label={ind.code}
+        title={ind.title}
+        summary={ind.summary}
+        image={familyImage.src}
+        imageAlt={familyImage.alt}
+        parent={{ href: "/industries", title: "Industries" }}
+      >
+        <Link href="/submit-rfq">Submit RFQ</Link>
+        <Link href="/what-we-source">Browse component families</Link>
+      </PageOpening>
 
       {/* Typical Equipment + Parts + Failure Modes */}
       <section className="site-width py-16 md:py-20">

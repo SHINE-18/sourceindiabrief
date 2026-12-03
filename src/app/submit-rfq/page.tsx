@@ -11,9 +11,10 @@ export const metadata: Metadata = {
 export default function SubmitRfqPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-12 md:py-16">
+      <section className="rfq-opening paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-12 md:py-16">
         <div className="relative site-width intake-header">
           <div className="space-y-4">
+            <p className="opening-label">RFQ desk</p>
             <h1 className="max-w-3xl font-display text-4xl font-medium tracking-tight text-paper-ink sm:text-5xl">
               Request a quotation
             </h1>

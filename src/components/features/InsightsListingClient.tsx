@@ -6,6 +6,7 @@ import { ArrowRight, Clock, Search } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Tag } from "@/components/ui/Tag";
 import type { InsightCategory, InsightPost } from "@/content/types";
+import { sourcingNotes } from "@/content/sourcing-notes";
 import { cn } from "@/lib/cn";
 
 const filterOptions: Array<"All" | InsightCategory> = [
@@ -33,18 +34,13 @@ export function InsightsListingClient({ posts }: { posts: InsightPost[] }) {
 
   if (posts.length === 0) {
     return (
-      <Card variant="paper" cornerMarks className="p-8 sm:p-10 space-y-3">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-paper">
-          Editorial Queue
-        </p>
-        <h2 className="font-display text-2xl font-bold text-paper-ink">
-          Engineering &amp; sourcing notes are being finalized for publication
-        </h2>
-        <p className="max-w-[60ch] text-sm text-paper-steel">
-          Subscribe below to be notified as technical guides on castings, wear alloys, foundry
-          audits, and Incoterms are published—or submit a drawing directly through our RFQ Desk.
-        </p>
-      </Card>
+      <div className="service-files brief-library">
+        {sourcingNotes.map((note) => (
+          <article className="service-file" key={note.href}>
+            <h2>{note.title}</h2><div><p>{note.excerpt}</p><Link href={note.href}>{note.link}</Link></div>
+          </article>
+        ))}
+      </div>
     );
   }
 

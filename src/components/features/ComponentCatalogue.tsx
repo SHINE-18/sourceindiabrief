@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { AddToRfqButton } from "@/components/features/AddToRfqButton";
 import { SmartImage } from "@/components/blueprint/SmartImage";
@@ -35,14 +36,23 @@ export function ComponentCatalogue() {
               const href = `/what-we-source/${cat.slug}`;
               return (
                 <article className="family-card" key={cat.slug}>
-                  <Link href={href} className="family-cover" aria-label={`Explore ${cat.title}`}>
-                    <SmartImage
-                      {...cat.images.hero}
-                      categorySlug={cat.slug}
-                      showCornerMarks={false}
-                      sizes="(max-width: 600px) 92vw, (max-width: 960px) 45vw, 30vw"
-                    />
-                  </Link>
+                  <ViewTransition
+                    name={`specimen-${cat.slug}`}
+                    default="none"
+                    share="specimen-transfer"
+                  >
+                    <Link href={href} className="family-cover" aria-label={`Explore ${cat.title}`}>
+                      <SmartImage
+                        {...cat.images.hero}
+                        src={`/images/categories/${cat.slug}/preview.webp`}
+                        width={720}
+                        height={480}
+                        categorySlug={cat.slug}
+                        showCornerMarks={false}
+                        sizes="(max-width: 600px) 92vw, (max-width: 960px) 45vw, 30vw"
+                      />
+                    </Link>
+                  </ViewTransition>
                   <small>{cat.code}</small>
                   <h3>
                     <Link href={href}>{cat.title}</Link>

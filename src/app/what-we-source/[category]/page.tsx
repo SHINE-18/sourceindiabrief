@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckSquare, FileCheck2, ShieldAlert } from "lucide-react";
+import { CheckSquare, FileCheck2, ShieldAlert } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { CornerMarks } from "@/components/blueprint/CornerMarks";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
 import { SectionCut } from "@/components/blueprint/SectionCut";
-import { SmartImage } from "@/components/blueprint/SmartImage";
+import { FamilySpecimen } from "@/components/features/FamilySpecimen";
 import { AddToRfqButton } from "@/components/features/AddToRfqButton";
 import { CategoryStickyBar } from "@/components/features/CategoryStickyBar";
 import { DynamicProcessVisualiser } from "@/components/features/DynamicFeatures";
@@ -123,72 +123,27 @@ export default async function CategoryDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* 1. HERO */}
-      <section
-        id="category-hero-sentinel"
-        className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-14 md:py-20"
-      >
-        <BlueprintGrid variant="paper" />
-        <div className="relative site-width">
-          <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs text-paper-steel">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-accent-paper">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/what-we-source" className="hover:text-accent-paper">
-                  What We Source
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-accent-paper">{cat.title}</li>
-            </ol>
-          </nav>
-
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-6">
-              <PartLabel variant="paper" code={cat.code} label="CATEGORY SPECIFICATION" />
-              <h1 className="font-display text-4xl font-bold tracking-tight text-paper-ink sm:text-5xl">
-                {cat.title}
-              </h1>
-              <p className="max-w-[60ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-                {cat.summary}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <ButtonLink href={`/submit-rfq?category=${cat.slug}`} variant="primary" surface="paper" size="lg" className="max-w-full whitespace-normal">
-                  Submit RFQ for {cat.title}
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </ButtonLink>
-                <AddToRfqButton
-                  variant="paper"
-                  id={`cat-${cat.slug}`}
-                  type="category"
-                  label={cat.title}
-                  categorySlug={cat.slug}
-                  size="md"
-                />
+      <section id="category-hero-sentinel" className="family-opening">
+        <div className="site-width">
+          <Link href="/what-we-source" className="family-back">Back to component index</Link>
+          <header className="family-heading">
+            <div>
+              <p className="opening-label">What we source · {cat.code}</p>
+              <h1>{cat.title}</h1>
+            </div>
+            <div>
+              <p>{cat.summary}</p>
+              <div className="family-quote">
+                <ButtonLink href={`/submit-rfq?category=${cat.slug}`}>Request a quotation</ButtonLink>
+                <AddToRfqButton variant="paper" id={`cat-${cat.slug}`} type="category" label={cat.title} categorySlug={cat.slug} />
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <SmartImage
-                src={cat.images.hero.src}
-                alt={cat.images.hero.alt}
-                width={cat.images.hero.width}
-                height={cat.images.hero.height}
-                aspectRatio="3/2"
-                partCode={cat.images.hero.partCode}
-                categorySlug={cat.slug}
-                shotBrief={cat.images.hero.shotBrief}
-                priority
-                showSectionCut
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-          </div>
+          </header>
+          <FamilySpecimen slug={cat.slug} image={cat.images.hero} detail={cat.images.detail} />
+          {cat.slug === "castings-forgings" && <aside className="casting-story-link">
+            <div><p className="opening-label">Illustrative process study</p><h2>How a bearing housing is made.</h2></div>
+            <Link href="/shop-floor#housing-route">Follow the housing from drawing to dispatch</Link>
+          </aside>}
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, Lock } from "lucide-react";
@@ -19,19 +20,13 @@ export default function WhatWeSourcePage() {
   return (
     <main id="main-content" className="flex-1">
       <div className="paper-scene surface-paper">
-        <section className="site-width archive-header">
-          <Link href="/">Home</Link>
-          <div>
-            <h1>
-              Component
-              <br className="hidden sm:block" /> <em className="editorial-word">catalogue</em>
-            </h1>
-            <p>
-              Eight manufacturing families for custom parts and assemblies. Review specifications or
-              add a family to your RFQ basket.
-            </p>
-          </div>
-        </section>
+        <PageOpening
+          label="What we source"
+          title="Component catalogue."
+          summary="Eight manufacturing families for custom parts and assemblies. Review the specifications or add a family to your RFQ basket."
+          image="/images/hero/drive-assembly.webp"
+          imageAlt="Open industrial drive gear and bearing housing"
+        />
         <div className="site-width archive-body">
           <ComponentCatalogue />
         </div>

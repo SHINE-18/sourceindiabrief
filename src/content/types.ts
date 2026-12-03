@@ -71,6 +71,7 @@ export interface CategoryItem {
   moq: string | null;
   images: {
     hero: ImageAsset;
+    detail: { title: string; note: string; position: string };
     gallery: ImageAsset[];
   };
   faqs: CategoryFaq[];

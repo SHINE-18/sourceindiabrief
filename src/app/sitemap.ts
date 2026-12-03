@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/what-we-source",
     "/services",
+    "/shop-floor",
+    "/machine-explorer",
     "/industries",
     "/why-india",
     "/how-we-work",
@@ -70,4 +72,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return entries;
 }
-

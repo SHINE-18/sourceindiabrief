@@ -1,3 +1,4 @@
+import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
 import { ArrowRight, Clock } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
@@ -95,19 +96,13 @@ export default function HowWeWorkPage() {
 
   return (
     <main id="main-content" className="flex-1">
-      <section className="editorial-opening surface-paper">
-        <BlueprintGrid variant="dark" className="editorial-backdrop backdrop-fabrication" />
-        <div className="editorial-copy space-y-5">
-          <h1 className="max-w-3xl font-display text-4xl font-medium leading-[1.12] tracking-[-0.025em] text-paper-ink sm:text-5xl">
-            How We Work
-          </h1>
-          <p className="max-w-[55ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-            Every component order follows a structured nine-stage sequence from drawing audit to
-            export release, backed by a five-gate supplier qualification process.
-          </p>
-        </div>
-      </section>
-
+      <PageOpening
+        label="How we work"
+        title="Drawing to dispatch."
+        summary="Every component order follows a nine-stage sequence from drawing audit to export release, backed by a five-gate supplier qualification process."
+        image="/images/operations/welding.webp"
+        imageAlt="Welder working on a steel frame"
+      />
       {/* Vertical 9-step Timeline */}
       <section className="site-width scene process-timeline">
         <div className="space-y-4 lg:sticky lg:top-24">

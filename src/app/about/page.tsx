@@ -1,6 +1,6 @@
+import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
 import { ArrowRight, Compass, Lock, ShieldCheck } from "lucide-react";
-import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -44,20 +44,13 @@ const principles = [
 export default function AboutPage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="editorial-opening surface-paper">
-        <BlueprintGrid variant="dark" className="editorial-backdrop backdrop-equipment" />
-        <div className="editorial-copy space-y-5">
-          <h1 className="max-w-3xl font-display text-4xl font-medium leading-[1.12] tracking-[-0.025em] text-paper-ink sm:text-5xl">
-            Built for engineers and buyers sourcing real hardware from India
-          </h1>
-          <p className="max-w-[55ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-            SourceInIndia bridges overseas OEMs, plant operators, and aftermarket distributors with
-            qualified Indian foundries, machine shops, fabricators, and assembly builders—acting as
-            your technical eyes and accountability partner on the ground.
-          </p>
-        </div>
-      </section>
-
+      <PageOpening
+        label="About Source In India"
+        title="Your team on the ground."
+        summary="We connect overseas OEMs, plant operators and aftermarket distributors with Indian foundries, machine shops, fabricators and assembly builders."
+        image="/images/operations/plant.webp"
+        imageAlt="Manufacturing hall with overhead cranes and production bays"
+      />
       <section className="site-width py-16 md:py-20 space-y-14">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {principles.map((p) => {

@@ -1,7 +1,8 @@
+import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, FileText, Users } from "lucide-react";
+import { CheckCircle2, FileText, Users } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
@@ -10,6 +11,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getServiceBySlug, services } from "@/content/services";
 import { siteConfig } from "@/content/site-config";
+
+const servicePhotos = {
+  procurement: { src: "/images/operations/plant.webp", alt: "Industrial production hall and overhead crane" },
+  "engineering-support": { src: "/images/open-drive-assembly.jpg", alt: "Open drive assembly showing gear interfaces" },
+  "inspection-quality": { src: "/images/helical-gearset.jpg", alt: "Ground helical gear teeth in detail" },
+  "supplier-development": { src: "/images/operations/welding.webp", alt: "Welder joining steel members on the shop floor" },
+};
 
 export function generateStaticParams() {
   return services.map((svc) => ({ slug: svc.slug }));
@@ -79,45 +87,17 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-16 md:py-24">
-        <BlueprintGrid variant="paper" />
-        <div className="relative site-width space-y-5">
-          <nav aria-label="Breadcrumb" className="font-mono text-xs text-paper-steel">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-accent-paper">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/services" className="hover:text-accent-paper">
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-accent-paper">{svc.title}</li>
-            </ol>
-          </nav>
-
-          <PartLabel variant="paper" code={svc.code} label="SERVICE SPECIFICATION" />
-          <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-paper-ink sm:text-5xl">
-            {svc.title}
-          </h1>
-          <p className="max-w-[65ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-            {svc.summary}
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <ButtonLink href="/submit-rfq" variant="primary" surface="paper" size="lg" className="max-w-full whitespace-normal">
-              Submit RFQ
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </ButtonLink>
-            <ButtonLink href="/how-we-work" variant="secondary" surface="paper" size="lg">
-              See Full Workflow
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <PageOpening
+        label={svc.code}
+        title={svc.title}
+        summary={svc.summary}
+        image={servicePhotos[svc.slug].src}
+        imageAlt={servicePhotos[svc.slug].alt}
+        parent={{ href: "/services", title: "Services" }}
+      >
+        <Link href="/submit-rfq">Submit RFQ</Link>
+        <Link href="/how-we-work">See the full workflow</Link>
+      </PageOpening>
 
       {/* Included & Deliverables */}
       <section className="site-width py-16 md:py-20">

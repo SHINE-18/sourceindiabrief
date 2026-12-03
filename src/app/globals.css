@@ -3,26 +3,37 @@
 @import "../styles/catalogue.css";
 
 :root {
-  --ink: #0f2b46;
-  --ink-2: #163652;
-  --ink-3: #20435f;
-  --paper: #f8f8f5;
-  --paper-2: #f0efe9;
-  --white: #ffffff;
+  --ink: #191c19;
+  --graphite: #242823;
+  --chalk: #f5f4ed;
+  --mist: #e5e8e0;
+  --subtle: #505951;
+  --rule: #c4c9bd;
+  --dark-rule: #4b5149;
+  --brass: #efb957;
+  --ink-2: var(--graphite);
+  --ink-3: #343a32;
+  --paper: #fbfaf5;
+  --paper-2: var(--mist);
+  --white: #fffefa;
   --paper-ink: var(--ink);
-  --paper-steel: #475968;
-  --line: rgb(203 216 229 / 18%);
-  --line-strong: rgb(203 216 229 / 36%);
-  --line-paper: rgb(15 43 70 / 19%);
-  --steel: #c0ced8;
-  --text: #fbfaf6;
-  --accent: #c8a052;
-  --accent-hover: #e0bd78;
-  --accent-2: #e2c790;
-  --accent-paper: #805e25;
+  --paper-steel: var(--subtle);
+  --line: #4b5149;
+  --line-strong: #778073;
+  --line-paper: var(--rule);
+  --steel: #c9cfc3;
+  --text: var(--chalk);
+  --accent: var(--brass);
+  --accent-hover: #ffd182;
+  --accent-2: #ffda97;
+  --accent-paper: #755315;
   --accent-2-paper: var(--accent-paper);
-  --site-max: 82rem;
-  --site-inset: clamp(1.25rem, 4vw, 4.25rem);
+  --site-max: 92rem;
+  --site-inset: clamp(20px, 5vw, 96px);
+  --gutter: var(--site-inset);
+  --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+  --sans: var(--font-instrument-sans), "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2,.72,.2,1);
   --page-gutter: max(var(--site-inset), calc((100cqw - var(--site-max)) / 2));
   --danger: #f87171;
   --success: #34d399;
@@ -51,8 +62,8 @@
   --color-accent-paper: var(--accent-paper);
   --color-accent-2-paper: var(--accent-2-paper);
 
-  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 

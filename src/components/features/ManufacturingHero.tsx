@@ -1,177 +1,232 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Crosshair } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
+import { Pause, Play, X } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import type { CategorySlug } from "@/content/types";
 import { IMAGE_PROTECTION_ENABLED, IMAGE_WATERMARK_TEXT } from "@/lib/image-protection";
 
-type InspectionPoint = {
-  code: string;
-  name: string;
-  family: string;
-  spec: string;
-  slug: CategorySlug;
-  x: number;
-  y: number;
-};
-
-const points: InspectionPoint[] = [
+const parts = [
   {
-    code: "A",
-    name: "Helical gearset",
-    family: "Power transmission",
-    spec: "Case-carburised & profile-ground flanks",
+    mark: "A",
+    pin: "gear",
+    name: "Drive gear",
+    family: "Power Transmission",
     slug: "power-transmission",
-    x: 64,
-    y: 25,
+    note: "The teeth transmit torque to the mating gear. Tooth profile and bore fit belong on the drawing.",
   },
   {
-    code: "B",
+    mark: "B",
+    pin: "housing",
     name: "Cast housing",
-    family: "Castings & forgings",
-    spec: "SG iron / cast steel · Pattern to machined bores",
+    family: "Castings & Forgings",
     slug: "castings-forgings",
-    x: 54,
-    y: 67,
+    note: "The housing supports the bearing. Specify the casting grade and the faces that need machining.",
   },
   {
-    code: "C",
-    name: "Output shaft",
-    family: "Precision machining",
-    spec: "Alloy bar / forging · Ground journals & splines",
+    mark: "C",
+    pin: "bore",
+    name: "Machined bore",
+    family: "Precision Machining",
     slug: "precision-machining",
-    x: 89,
-    y: 45,
+    note: "The bore locates the bearing. Its diameter, fit and surface finish are critical quotation inputs.",
   },
-];
+] as const;
 
-export function ManufacturingHero() {
+export function ManufacturingHero({ onFamily }: { onFamily: (slug: CategorySlug) => void }) {
   const [active, setActive] = useState(0);
-  const point = points[active];
+  const [paused, setPaused] = useState(false);
+  const [inspecting, setInspecting] = useState(false);
+  const marker = useRef<HTMLButtonElement | null>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const part = parts[active];
 
-  function step(direction: number) {
-    setActive((current) => (current + direction + points.length) % points.length);
+  useEffect(() => {
+    const film = video.current;
+    if (!film) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    function syncPlayback() {
+      if (!film) return;
+      if (motion.matches || inspecting || paused || !visible || document.hidden) {
+        film.pause();
+      } else {
+        if (!film.hasAttribute("src")) film.src = "/images/hero/drive-assembly.mp4";
+        void film.play().catch(() => {});
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(film);
+    motion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      film.pause();
+    };
+  }, [paused, inspecting]);
+
+  function closeInspection() {
+    setInspecting(false);
+    marker.current?.focus({ preventScroll: true });
   }
 
   return (
-    <section className="manufacturing-hero" aria-labelledby="home-title">
-      <div className="hero-message surface-paper">
-        <p className="eyebrow">
-          <span className="datum" />
-          Industrial sourcing &amp; engineering
-        </p>
-        <h1 id="home-title">
-          <span className="type-mask">
-            <span>Built to print.</span>
-          </span>{" "}
-          <em className="type-mask">
-            <span>Sourced in India.</span>
-          </em>
-        </h1>
-        <p className="hero-intro">
-          A sourcing partner on the ground in India for custom castings, machined parts and
-          industrial assemblies.
-        </p>
-        <div className="hero-actions">
-          <ButtonLink href="/submit-rfq" surface="paper" size="lg">
-            Start an RFQ <ArrowRight size={17} aria-hidden="true" />
-          </ButtonLink>
-          <Link href="/what-we-source" className="text-link">
-            Explore components <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+    <section
+      className="assembly"
+      data-inspecting={inspecting || undefined}
+      id="top"
+      aria-labelledby="hero-heading"
+    >
+      <div className="hero-stage">
+        <div
+          className="assembly-image"
+          data-protected-image={IMAGE_PROTECTION_ENABLED || undefined}
+        >
+          <div className="assembly-plane">
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/images/hero/drive-assembly-small.webp" />
+              <Image
+                className="assembly-photo"
+                src="/images/hero/drive-assembly.webp"
+                width={1672}
+                height={941}
+                alt="Steel drive gear and cast bearing housing on the factory floor"
+                fetchPriority="high"
+                loading="eager"
+              />
+            </picture>
+            <video
+              ref={video}
+              className="assembly-video"
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+            />
+            <div role="group" aria-label="Inspect a part of the drive assembly">
+              {parts.map((item, i) => (
+                <button
+                  key={item.slug}
+                  type="button"
+                  className={`part-pin ${item.pin}-pin`}
+                  aria-label={`Inspect the ${item.name.toLowerCase()}`}
+                  aria-pressed={i === active}
+                  aria-controls="part-note"
+                  onClick={(event) => {
+                    marker.current = event.currentTarget;
+                    setActive(i);
+                    setInspecting(true);
+                  }}
+                >
+                  <span className="pin-id">{item.mark}</span>
+                  <span className="pin-label">{item.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          {IMAGE_PROTECTION_ENABLED && (
+            <span className="photo-credit" aria-hidden="true">
+              {IMAGE_WATERMARK_TEXT}
+            </span>
+          )}
+        </div>
+        <div className="brand-position">
+          <Logo />
+        </div>
+        <div className="hero-copy">
+          <p className="eyebrow">Industrial sourcing partner</p>
+          <h1 id="hero-heading">
+            Your drawing.
+            <br />
+            Made in India.
+          </h1>
+          <p className="hero-intro">
+            Castings, machined parts and complete equipment, sourced to your specifications. One
+            team from supplier qualification to inspection.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-brass" href="#rfq">
+              Submit RFQ
+            </a>
+            <a className="line-link" href="#source">
+              Explore components
+            </a>
+          </div>
+        </div>
+        <div className="inspection-hint">
+          <span>
+            {inspecting
+              ? "Inspecting the " + part.name.toLowerCase()
+              : "Select a marker to inspect the assembly"}
+          </span>
+          <button
+            type="button"
+            aria-label={paused || inspecting ? "Play assembly film" : "Pause assembly film"}
+            onClick={() => {
+              if (inspecting) {
+                setInspecting(false);
+                setPaused(false);
+              } else setPaused(!paused);
+            }}
+          >
+            {paused || inspecting ? <Play size={15} /> : <Pause size={15} />}
+          </button>
         </div>
       </div>
-      <div className="assembly-stage">
-        <div
-          className="assembly-photo"
-          data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
-        >
-          <div className="assembly-plate">
-            <Image
-              src="/images/open-drive-assembly.jpg"
-              alt="Open industrial gearbox with meshing steel gears, a cast housing and a splined output shaft"
-              fill
-              sizes="(max-width: 820px) 100vw, 65vw"
-              preload
-            />
-            {points.map((part, i) => (
-              <div
-                className={`part-location location-${i}`}
-                data-selected={active === i}
-                key={part.slug}
-                style={{ left: `${part.x}%`, top: `${part.y}%` }}
-              >
-                <button
-                  type="button"
-                  className="part-pin"
-                  onClick={() => setActive(i)}
-                  aria-pressed={active === i}
-                  aria-label={`Inspect ${part.code}: ${part.name} (${part.family})`}
-                  aria-controls="assembly-readout"
-                >
-                  <span className="part-pin-core" aria-hidden="true">
-                    {part.code}
-                  </span>
-                </button>
-                {active === i && (
-                  <span className="part-annotation" aria-hidden="true">
-                    <b>{part.code}</b> {part.name}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-          <span className="assembly-name">
-            <Crosshair size={14} aria-hidden="true" /> Industrial gearbox
-          </span>
-          {IMAGE_PROTECTION_ENABLED ? (
-            <span className="image-watermark-layer hero-watermark" aria-hidden="true">
-              <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
+      <div className="readout">
+        <div className="readout-inner wrap" id="part-note" aria-live="polite" aria-atomic="true">
+          {inspecting && (
+            <figure
+              className={`inspection-photo plate-${part.pin}`}
+              key={part.pin}
+              aria-label={`Close-up of the ${part.name.toLowerCase()}`}
+            >
+              <Image
+                src="/images/hero/drive-assembly.webp"
+                alt={`Enlarged ${part.name.toLowerCase()} from the drive assembly`}
+                width={1672}
+                height={941}
+              />
+            </figure>
+          )}
+          <div className="readout-part">
+            <span className="part-letter" aria-hidden="true">
+              {part.mark}
             </span>
-          ) : null}
-        </div>
-        <div
-          className="specimen-picker"
-          role="group"
-          aria-label="Inspect gearbox components"
-          style={{
-            "--inspection-index": active,
-            "--inspection-count": points.length,
-          } as CSSProperties}
-        >
-          <div
-            id="assembly-readout"
-            className="specimen-detail"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <Link key={point.slug} href={`/what-we-source/${point.slug}`}>
-              <small>
-                {point.code} · {point.family}
-              </small>
-              <strong>{point.name}</strong>
-              <span className="specimen-spec">{point.spec}</span>
-            </Link>
+            <div>
+              <span className="micro">Assembly detail</span>
+              <strong>{part.name}</strong>
+            </div>
           </div>
-          <Link
-            className="quote-part"
-            href={`/submit-rfq?category=${point.slug}`}
-            aria-label={`Quote this family: ${point.family}`}
-          >
-            Quote this family <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-          <div className="specimen-controls">
-            <button type="button" aria-label="Previous component" onClick={() => step(-1)}>
-              <ChevronLeft size={17} />
-            </button>
-            <span aria-hidden="true">0{active + 1} / 03</span>
-            <button type="button" aria-label="Next component" onClick={() => step(1)}>
-              <ChevronRight size={17} />
-            </button>
+          <p key={part.slug}>{part.note}</p>
+          <div className="inspection-links">
+            <a className="line-link" href="#source" onClick={() => onFamily(part.slug)}>
+              {part.family}
+            </a>
+            {inspecting && (
+              <Link className="line-link" href={`/what-we-source/${part.slug}`}>
+                View family specifications
+              </Link>
+            )}
           </div>
+          {inspecting && (
+            <button
+              type="button"
+              className="close-inspection"
+              onClick={closeInspection}
+              aria-label="Close inspection"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
       </div>
     </section>

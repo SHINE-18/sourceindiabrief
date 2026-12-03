@@ -119,7 +119,7 @@ function uploadFileWithProgress(
   });
 }
 
-export function RfqForm() {
+export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
   const router = useRouter();
   const pushToast = useToastStore((s) => s.push);
 
@@ -138,10 +138,12 @@ export function RfqForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
+  const submitted = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Hydrate autosaved draft + ?category= query param + Zustand basket
   useEffect(() => {
+    if (submitted.current) return;
     let nextDraft = { ...initialDraft };
     try {
       const saved = window.localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -174,7 +176,7 @@ export function RfqForm() {
 
   // Autosave text fields (never storing File objects)
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || submitted.current) return;
     try {
       const { consent: _omitConsent, ...safeToPersist } = form;
       void _omitConsent;
@@ -362,15 +364,25 @@ export function RfqForm() {
     return Object.keys(errors).length === 0;
   };
 
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const changeStep = (next: 1 | 2 | 3) => {
+    setStep(next);
+    requestAnimationFrame(() => {
+      stepsRef.current?.focus({ preventScroll: true });
+      stepsRef.current?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    });
+  };
+
   const goNext = () => {
     if (step === 1 && validateStep1()) {
       trackAnalyticsEvent("rfq_step_complete", { step: 1 });
-      setStep(2);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      changeStep(2);
     } else if (step === 2 && validateStep2()) {
       trackAnalyticsEvent("rfq_step_complete", { step: 2 });
-      setStep(3);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      changeStep(3);
     }
   };
 
@@ -424,6 +436,8 @@ export function RfqForm() {
         return;
       }
 
+      // Clearing the basket triggers its subscribers before navigation completes.
+      submitted.current = true;
       try {
         window.localStorage.removeItem(DRAFT_STORAGE_KEY);
       } catch {}
@@ -448,12 +462,12 @@ export function RfqForm() {
     "w-full min-h-12 rounded-[4px] border bg-white px-3.5 py-2.5 text-base text-paper-ink placeholder:text-paper-steel transition-colors";
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div data-step={step} className={embedded ? "embedded-rfq" : "grid grid-cols-1 gap-8 lg:grid-cols-12"}>
       {/* Main Form Column */}
       <div className="lg:col-span-8">
         <Card variant="paper" className="bg-white p-4 sm:p-8 lg:p-10">
           {/* 3-Step Progress Bar */}
-          <div aria-label="RFQ submission steps" className="mb-8">
+          <div ref={stepsRef} tabIndex={-1} role="group" aria-label="RFQ submission steps" className="mb-8 scroll-mt-24">
             <div className="grid grid-cols-3 gap-2">
               {[
                 { num: 1, label: "1. About you" },
@@ -467,7 +481,7 @@ export function RfqForm() {
                     key={s.num}
                     type="button"
                     onClick={() => {
-                      if (s.num < step) setStep(s.num as 1 | 2 | 3);
+                      if (s.num < step) changeStep(s.num as 1 | 2 | 3);
                     }}
                     disabled={s.num > step}
                     className={cn(
@@ -867,7 +881,7 @@ export function RfqForm() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
-                  <Button type="button" variant="ghost" surface="paper" onClick={() => setStep(1)}>
+                  <Button type="button" variant="ghost" surface="paper" onClick={() => changeStep(1)}>
                     <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                     Back
                   </Button>
@@ -1050,7 +1064,7 @@ export function RfqForm() {
                 <TurnstileWidget onTokenChange={setTurnstileToken} />
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <Button type="button" variant="ghost" surface="paper" onClick={() => setStep(2)}>
+                  <Button type="button" variant="ghost" surface="paper" onClick={() => changeStep(2)}>
                     <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                     Back
                   </Button>
@@ -1066,7 +1080,7 @@ export function RfqForm() {
       </div>
 
       {/* Right Rail: Quality Meter */}
-      <aside className="lg:col-span-4 space-y-6">
+      {!embedded && <aside className="lg:col-span-4 space-y-6">
         <div className="lg:sticky lg:top-24 space-y-6">
           <RfqQualityMeter
             hasDrawingOrNda={uploads.some((u) => u.status === "done") || form.nda_requested}
@@ -1076,7 +1090,7 @@ export function RfqForm() {
             hasDeadline={form.required_by.trim().length > 0}
           />
         </div>
-      </aside>
+      </aside>}
     </div>
   );
 }

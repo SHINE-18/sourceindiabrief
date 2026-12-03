@@ -1,509 +1,221 @@
 import Image from "next/image";
 import Link from "next/link";
-import "@/styles/home.css";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Cog,
-  FileCheck2,
-  Flame,
-  HardHat,
-  Layers,
-  Lock,
-  Pickaxe,
-  Recycle,
-  ScanLine,
-  ShieldCheck,
-} from "lucide-react";
-import { ManufacturingHero } from "@/components/features/ManufacturingHero";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
-import { SmartImage } from "@/components/blueprint/SmartImage";
+import { RfqForm } from "@/components/features/RfqForm";
 import { categories } from "@/content/categories";
-import { DynamicMachineExplorer } from "@/components/features/DynamicFeatures";
-import { ButtonLink } from "@/components/ui/Button";
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
-import { siteConfig } from "@/content/site-config";
-import type { CategorySlug, IndustrySlug } from "@/content/types";
-import { IMAGE_PROTECTION_ENABLED, IMAGE_WATERMARK_TEXT } from "@/lib/image-protection";
+import { sourcingNotes } from "@/content/sourcing-notes";
+import { shopFloorOperations } from "@/content/shop-floor";
 import { getAllInsights } from "@/lib/insights";
+import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
+import "@/styles/home.css";
 
-const safeguardIcons = [FileCheck2, ShieldCheck, ScanLine, Lock];
-
-const industryIcons: Record<IndustrySlug, typeof Pickaxe> = {
-  mining: Pickaxe,
-  construction: HardHat,
-  asphalt: Flame,
-  concrete: Layers,
-  "industrial-processing": Cog,
-  recycling: Recycle,
-};
-
-const howItWorksSummary = [
-  {
-    code: "STEP 01",
-    title: "Submit drawing",
-    detail:
-      "Share CAD, PDF drawings, material grade, annual volume, and destination requirements under strict confidentiality.",
-  },
-  {
-    code: "STEP 02",
-    title: "Feasibility & supplier match",
-    detail:
-      "We verify process route, foundry or CNC capacity, and shortlist qualified Indian plants aligned to your tolerances.",
-  },
-  {
-    code: "STEP 03",
-    title: "Quote, samples, production",
-    detail:
-      "Line-item quotation with tooling clarity, followed by first-article samples and documented production batch runs.",
-  },
-  {
-    code: "STEP 04",
-    title: "Inspection & shipping",
-    detail:
-      "Dimensional, NDT, and material certs verified pre-shipment before seaworthy crating and export documentation.",
-  },
-];
-
-// DRAFT_COPY — verified non-numeric points
-const whyIndiaHighlights = [
-  {
-    code: "IND-CAP",
-    title: "Depth across foundry & machining clusters",
-    description:
-      "Specialised regional ecosystems for ferrous castings, closed-die forgings, heavy plate fabrication, and multi-axis CNC finishing.",
-  },
-  {
-    code: "IND-ENG",
-    title: "Build-to-print engineering capability",
-    description:
-      "Export-oriented plants familiar with ASTM, EN, DIN, and ISO drawing conventions, metallurgical testing, and CMM inspection.",
-  },
-  {
-    code: "IND-RISK",
-    title: "Managed risk on the ground",
-    description:
-      "Direct plant audits, clear escalation lines, milestone witness checks, and IP-controlled drawing distribution solve remote sourcing gaps.",
-  },
-];
-
-interface ShopFloorOperation {
-  code: string;
-  title: string;
-  subtitle: string;
-  imageSrc: string;
-  imageAlt: string;
-  summary: string;
-  categorySlug: CategorySlug;
-  routeChecks: string[];
-}
-
-const shopFloorOperations: ShopFloorOperation[] = [
-  {
-    code: "OPS-01 · CASTING & FORGING",
-    title: "Foundry & Pour Control",
-    subtitle: "Green sand · Resin no-bake · Shell mould · Closed-die forging",
-    imageSrc: "/images/operations/foundry.webp",
-    imageAlt:
-      "Rough iron and alloy steel industrial castings staged on an audited Indian foundry yard",
-    summary:
-      "Metallurgy controlled per melt ladle across grey iron, SG ductile iron, high-chrome iron, and manganese or alloy steel.",
-    categorySlug: "castings-forgings",
-    routeChecks: [
-      "Pattern & gating allowance sign-off before first pour",
-      "Spectrometer (OES) heat-batch chemistry & EN 10204 3.1 certs",
-      "Normalising, quench/temper verify + UT / MPI non-destructive checks",
-    ],
-  },
-  {
-    code: "OPS-02 · PRECISION MACHINING",
-    title: "CNC Turning, Milling & Bores",
-    subtitle: "Multi-axis centres · Deep-hole drilling · Cylindrical grinding",
-    imageSrc: "/images/operations/machining.webp",
-    imageAlt: "Precision bore and outer-diameter gauging on a machined industrial steel shaft",
-    summary:
-      "Tight-tolerance bar stock, forged blanks, and proof-machined castings inspected against your GD&T datums before shipment.",
-    categorySlug: "precision-machining",
-    routeChecks: [
-      "First-Article Inspection (FAI) across critical GD&T callouts",
-      "CMM concentricity, true-position, and Ra surface finish readings",
-      "Go/no-go spline, thread & bearing-journal verification",
-    ],
-  },
-  {
-    code: "OPS-03 · FABRICATION & SKIDS",
-    title: "Heavy Weldments & Frames",
-    subtitle: "CNC plate profiling · Qualified welds · Post-weld line boring",
-    imageSrc: "/images/operations/welding.webp",
-    imageAlt: "Heavy welded structural steel machine frame staged inside an Indian fabrication bay",
-    summary:
-      "Structural frames, conveyor trusses, chutes, and modular skids built to WPS procedures with stress relief and export coating.",
-    categorySlug: "engineered-fabrications",
-    routeChecks: [
-      "Qualified WPS / welder records and weld NDT (DPT / MPI / UT)",
-      "Vibratory or furnace stress relief prior to datum line-boring",
-      "Sa 2.5 abrasive blast prep and wet-film / DFT paint audit",
-    ],
-  },
+const steps = [
+  ["Define", "Confirm the application, quantity, drawing revision and delivery point."],
+  ["Clarify", "Resolve questions about materials, fits and inspection before suppliers quote."],
+  ["Qualify", "Review the shop’s equipment, process capability and trial requirements."],
+  ["Coordinate", "Track production, inspection records and dispatch against the order."],
+  ["Review", "Use delivery and inspection feedback to plan repeat supply."],
 ];
 
 export default function HomePage() {
-  const { trust, fallbackProcessClaims } = siteConfig;
-  const trustStats = [
-    trust.yearsExperience ? { label: "Years Experience", value: trust.yearsExperience } : null,
-    trust.qualifiedSuppliers
-      ? { label: "Qualified Plants", value: trust.qualifiedSuppliers }
-      : null,
-    trust.countriesServed ? { label: "Export Markets", value: trust.countriesServed } : null,
-    ...trust.certifications.map((cert) => ({ label: "Compliance", value: cert })),
-  ].filter(Boolean) as Array<{ label: string; value: string }>;
-
-  const publishedInsights = getAllInsights(false).slice(0, 3);
-
+  const posts = getAllInsights().slice(0, 3);
+  const notes = posts.length
+    ? posts.map((p) => ({ ...p, href: `/insights/${p.slug}`, link: "Read article" }))
+    : sourcingNotes;
   return (
-    <main id="main-content" className="home">
-      <ManufacturingHero />
-      <section className="safeguards" aria-label="Core sourcing safeguards">
-        <ul className="site-width">
-          {trustStats.length
-            ? trustStats.map((stat) => (
-                <li key={stat.label + stat.value}>
-                  <b>{stat.value}</b> {stat.label}
-                </li>
-              ))
-            : fallbackProcessClaims.map((claim, index) => {
-                const Icon = safeguardIcons[index] ?? ShieldCheck;
-                return (
-                  <li key={claim}>
-                    <Icon size={21} aria-hidden="true" />
-                    {claim}
-                  </li>
-                );
-              })}
-        </ul>
-      </section>
+    <main id="main-content" className="workshop">
+      <CapabilityIndex
+        families={categories.map(
+          ({ slug, title, summary, quotationInputs, applications, images }) => ({
+            slug,
+            title,
+            summary,
+            quotationInputs,
+            applications,
+            photo: `/images/categories/${slug}/preview.webp`,
+            caption: images.hero.shotBrief,
+          })
+        )}
+        sectors={industries.map(({ slug, title }) => ({ slug, title }))}
+      />
 
-      <section id="components" className="capability-scene surface-paper">
-        <div className="site-width scene">
-          <div className="scene-heading">
-            <div>
-              <h2>
-                What we <em className="editorial-word">source.</em>
-              </h2>
-              <p>Eight component families, built to your drawings and specifications.</p>
-            </div>
-            <ButtonLink href="/what-we-source" variant="secondary" surface="paper">
-              View full catalogue
-            </ButtonLink>
-          </div>
-          <CapabilityIndex
-            families={categories.map(({ slug, code, title, summary, quotationInputs, images }) => ({
-              slug,
-              code,
-              title,
-              summary,
-              quotationInputs,
-              image: (
-                <SmartImage
-                  {...images.hero}
-                  categorySlug={slug}
-                  showCornerMarks={false}
-                  sizes="(max-width: 820px) 90vw, 49vw"
-                />
-              ),
-            }))}
-          />
-        </div>
-      </section>
-
-      <section id="operations" className="operations-scene surface-paper">
-        <div className="site-width scene">
-          <div className="scene-heading">
-            <div>
-              <h2>
-                On the shop floor
-              </h2>
-              <p>
-                Direct shop-floor control across Indian foundries, multi-axis CNC bays, and heavy
-                fabrication yards.
-              </p>
-            </div>
-            <ButtonLink href="/services/inspection-quality" variant="ghost" surface="paper">
-              Inspect QA protocol
-            </ButtonLink>
-          </div>
-
-          <div className="inspection-strip">
-            <div
-              className="inspection-photo"
-              data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
-            >
-              <Image
-                src="/images/helical-gearset.jpg"
-                alt="Close inspection of ground helical gearset teeth in alloy steel"
-                fill
-                sizes="(max-width: 1050px) 100vw, 58vw"
-              />
-              {IMAGE_PROTECTION_ENABLED ? (
-                <span className="image-watermark-layer" aria-hidden="true">
-                  <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
-                </span>
-              ) : null}
-            </div>
-            <div className="inspection-meta">
-              <small>CLOSE INSPECTION · SII-PT-01</small>
-              <h3>Ground helical flanks, checked tooth by tooth</h3>
-              <p>
-                Every sub-assembly breaks down into verifiable tolerances—case depth, HRC hardness,
-                profile lead error, and blue-contact tooth bearing verified before crating.
-              </p>
-              <div className="inspection-actions">
-                <ButtonLink href="/submit-rfq?category=power-transmission" size="sm">
-                  Quote power transmission
-                </ButtonLink>
-                <ButtonLink href="/what-we-source/power-transmission" variant="ghost" surface="paper" size="sm">
-                  See gear &amp; shaft specs
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-
-          <div className="operations-grid">
-            {shopFloorOperations.map((op) => (
-              <article key={op.code} className="operation-card surface-paper">
-                <div
-                  className="operation-photo"
-                  data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
-                >
-                  <Image
-                    src={op.imageSrc}
-                    alt={op.imageAlt}
-                    fill
-                    sizes="(max-width: 740px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                  />
-                  {IMAGE_PROTECTION_ENABLED ? (
-                    <span className="image-watermark-layer" aria-hidden="true">
-                      <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
-                    </span>
-                  ) : null}
-                </div>
-                <div className="operation-body">
-                  <small>{op.code}</small>
-                  <h3>{op.title}</h3>
-                  <p>{op.summary}</p>
-                  <details className="operation-details">
-                    <summary>Process &amp; inspection controls</summary>
-                    <ul>
-                      {op.routeChecks.map((check) => (
-                        <li key={check}>• {check}</li>
-                      ))}
-                    </ul>
-                  </details>
-                  <div className="operation-links">
-                    <Link href={`/what-we-source/${op.categorySlug}`}>View component specs</Link>
-                    <Link href={`/submit-rfq?category=${op.categorySlug}`}>Quote family →</Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="paper-scene surface-paper">
-        <div className="site-width scene">
-          <div className="scene-heading">
-            <div>
-              <h2>
-                Sourcing services
-              </h2>
-              <p>What our team executes on the ground between RFQ receipt and arrival at dock.</p>
-            </div>
-            <ButtonLink href="/services" variant="secondary" surface="paper">
-              All service scopes
-            </ButtonLink>
-          </div>
-
-          <div className="services-track-grid">
-            {services.map((svc) => (
-              <article key={svc.slug} className="service-track">
-                <div>
-                  <h3>{svc.title}</h3>
-                  <p>{svc.summary}</p>
-                </div>
-                <details>
-                  <summary>Included work</summary>
-                  <ul className="service-work-list">
-                    {svc.included.slice(0, 3).map((item) => (
-                      <li key={item}>
-                        <CheckCircle2 size={16} aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-                <div className="service-track-footer">
-                  <Link href={`/services/${svc.slug}`}>
-                    <span>See {svc.title.toLowerCase()} scope</span>
-                    <ArrowRight size={14} aria-hidden="true" />
+      <section className="shop-floor" id="manufacturing" aria-labelledby="shop-title">
+        <div className="wrap">
+          <header className="section-head">
+            <h2 id="shop-title">On the shop floor.</h2>
+            <p>
+              Explore the processes behind a finished component.{" "}
+              <Link className="line-link" href="/shop-floor">
+                See process checks
+              </Link>
+            </p>
+          </header>
+          <div className="operation-gallery">
+            {shopFloorOperations.map((op, i) => (
+              <details className="operation" name="operations" open={i === 0} key={op.code}>
+                <summary data-protected-image={IMAGE_PROTECTION_ENABLED || undefined}>
+                  <Image src={op.imageSrc} alt={op.imageAlt} width={1024} height={768} />
+                  <span className="operation-title">{op.process}</span>
+                  <span className="operation-toggle" aria-hidden="true" />
+                </summary>
+                <div className="operation-note">
+                  <p>{op.routeChecks[0]}</p>
+                  <Link href={`/what-we-source/${op.categorySlug}`}>
+                    Explore {op.process.toLowerCase()}
                   </Link>
                 </div>
-              </article>
+              </details>
             ))}
           </div>
-
-          <div className="compact-workflow">
-            <div className="scene-heading" style={{ marginBottom: "1.25rem" }}>
-              <div>
-                <h3 className="milestone-title">
-                  Four milestones from drawing to dock
-                </h3>
-              </div>
-              <ButtonLink href="/how-we-work" variant="secondary" surface="paper" size="sm">
-                Full 9-step process
-              </ButtonLink>
-            </div>
-            <ol className="workflow-list">
-              {howItWorksSummary.map((step) => (
-                <li key={step.code}>
-                  <small>{step.code}</small>
-                  <h3>{step.title}</h3>
-                  <p>{step.detail}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
         </div>
       </section>
 
-      <section className="site-width scene">
-        <DynamicMachineExplorer />
-      </section>
-
-      <section className="paper-scene surface-paper">
-        <div className="site-width scene">
-          <div className="scene-heading">
-            <h2>
-              Industries we supply<span>.</span>
+      <section className="services section-pad" id="services" aria-labelledby="services-title">
+        <div className="wrap service-spread">
+          <header>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-title">
+              Behind the
+              <br />
+              purchase order.
             </h2>
-            <ButtonLink href="/industries" variant="secondary" surface="paper">
-              Explore all industries
-            </ButtonLink>
+            <Link className="section-link line-link" href="/services">
+              All services
+            </Link>
+          </header>
+          <dl className="services-ledger">
+            {services.map((s) => (
+              <div key={s.slug}>
+                <dt>
+                  <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                </dt>
+                <dd>{s.summary}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section
+        className="applications section-pad"
+        id="industries"
+        aria-labelledby="industries-title"
+      >
+        <div className="wrap">
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">Industries</p>
+              <h2 id="industries-title">Where the parts work.</h2>
+            </div>
+            <p>Select an application to explore its equipment and component families.</p>
+          </header>
+          <div className="industry-list">
+            {industries.map((ind) => (
+              <Link href={`/industries/${ind.slug}`} key={ind.slug}>
+                <strong>{ind.title}</strong>
+                <span>{ind.summary}</span>
+              </Link>
+            ))}
           </div>
-          <div className="sector-grid">
-            {industries.map((industry) => {
-              const Icon = industryIcons[industry.slug];
-              return (
-                <Link key={industry.slug} href={`/industries/${industry.slug}`}>
-                  <Icon aria-hidden="true" size={25} strokeWidth={1.5} />
-                  <div>
-                    <h3>{industry.title}</h3>
-                    <p>{industry.summary}</p>
-                  </div>
+          <Link className="section-link line-link" href="/machine-explorer">
+            Inspect a machine assembly
+          </Link>
+        </div>
+      </section>
+      <section className="india" id="why-india" aria-labelledby="india-title">
+        <figure
+          className="india-image"
+          data-protected-image={IMAGE_PROTECTION_ENABLED || undefined}
+        >
+          <Image
+            src="/images/operations/plant.webp"
+            alt="Manufacturing hall with machine tools and overhead cranes"
+            width={1536}
+            height={864}
+          />
+        </figure>
+        <div className="india-copy">
+          <p className="eyebrow">Why India</p>
+          <h2 id="india-title">
+            From foundry
+            <br />
+            to finishing shop.
+          </h2>
+          <p>
+            India’s foundries, machine shops and fabricators give buyers several ways to make the
+            same part. We use your drawing, volumes and inspection needs to identify which
+            manufacturing route fits.
+          </p>
+          <Link className="line-link" href="/why-india">
+            Explore manufacturing in India
+          </Link>
+        </div>
+      </section>
+      <section className="route section-pad" id="process" aria-labelledby="process-title">
+        <div className="wrap">
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">How we work</p>
+              <h2 id="process-title">Drawing to dispatch.</h2>
+            </div>
+            <Link className="line-link" href="/how-we-work">
+              Full nine-stage process
+            </Link>
+          </header>
+          <ol className="route-steps">
+            {steps.map(([title, copy], i) => (
+              <li key={title}>
+                <span className="step-number" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="insights section-pad" id="insights" aria-labelledby="notes-title">
+        <div className="wrap notes-spread">
+          <header>
+            <p className="eyebrow">Insights</p>
+            <h2 id="notes-title">Sourcing notes.</h2>
+            <Link className="section-link line-link" href="/insights">
+              Insights library
+            </Link>
+          </header>
+          <div className="notes">
+            {notes.map((note, i) => (
+              <details key={note.href} name="guides" open={i === 0}>
+                <summary>{note.title}</summary>
+                <p>{note.excerpt}</p>
+                <Link className="line-link" href={note.href}>
+                  {note.link}
                 </Link>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </section>
-
-      <section className="regional-scene surface-paper">
-        <div className="site-width scene">
-          <div className="scene-heading">
-            <h2>
-              Why India<span>?</span>
+      <section className="rfq section-pad" id="rfq" aria-labelledby="rfq-title">
+        <div className="wrap rfq-spread">
+          <header>
+            <p className="eyebrow">Request for quotation</p>
+            <h2 id="rfq-title">
+              Send your
+              <br />
+              requirement.
             </h2>
-            <ButtonLink href="/why-india" variant="ghost" surface="paper">
-              Explore manufacturing clusters
-            </ButtonLink>
-          </div>
-          <div className="why-india-layout">
-            <figure className="plant-showcase">
-              <div
-                className="plant-photo"
-                data-protected-image={IMAGE_PROTECTION_ENABLED ? "true" : undefined}
-              >
-                <Image
-                  src="/images/operations/plant.webp"
-                  alt="Overhead crane bay inside an export-oriented Indian machinery manufacturing plant"
-                  fill
-                  sizes="(max-width: 1050px) 100vw, 44vw"
-                />
-                {IMAGE_PROTECTION_ENABLED ? (
-                  <span className="image-watermark-layer" aria-hidden="true">
-                    <span className="image-watermark-badge">{IMAGE_WATERMARK_TEXT}</span>
-                  </span>
-                ) : null}
-              </div>
-              <figcaption className="plant-caption">
-                <strong>EXPORT CLUSTER PLANT</strong>
-                <span>Machining, assembly &amp; container load-out</span>
-              </figcaption>
-            </figure>
-            <div className="regional-grid">
-              {whyIndiaHighlights.map((item) => (
-                <article key={item.code}>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {publishedInsights.length > 0 && (
-        <section className="paper-scene surface-paper">
-          <div className="site-width scene">
-            <p className="eyebrow">
-              <span className="datum" />
-              Engineering &amp; procurement
-            </p>
-            <div className="scene-heading">
-              <h2>
-                Latest insights<span>.</span>
-              </h2>
-              <ButtonLink href="/insights" variant="secondary" surface="paper">
-                All articles
-              </ButtonLink>
-            </div>
-            <div className="regional-grid">
-              {publishedInsights.map((post) => (
-                <article key={post.slug}>
-                  <small>
-                    {post.category} · {post.readingTimeMinutes} min read
-                  </small>
-                  <h3>
-                    <Link href={`/insights/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p>{post.excerpt}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="rfq-band surface-paper">
-        <div className="site-width scene">
-          <div>
-            <p className="eyebrow">
-              <Lock size={15} aria-hidden="true" />
-              Confidential drawing intake
-            </p>
-            <h2>Have a <em className="editorial-word">drawing?</em></h2>
             <p>
-              Upload CAD or PDF drawings for an isolated engineering review and itemized quotation
-              pack—or request a mutual NDA before sharing any proprietary files.
+              Start with a drawing, a replacement part or an assembly brief. Attach files in the
+              final step or request an NDA before sharing them.
             </p>
-          </div>
-          <div className="rfq-band-actions">
-            <ButtonLink href="/submit-rfq" size="lg">
-              Submit an RFQ <ArrowRight size={18} aria-hidden="true" />
-            </ButtonLink>
-            <Link href="/confidentiality">How we handle drawings &amp; NDA</Link>
-          </div>
+            <Link className="line-link" href="/confidentiality">
+              How we handle drawings
+            </Link>
+          </header>
+          <RfqForm embedded />
         </div>
       </section>
     </main>

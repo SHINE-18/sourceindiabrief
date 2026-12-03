@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Calendar, Mail, MapPin, Phone } from "lucide-react";
+import { PageOpening } from "@/components/layout/PageOpening";
 import { ContactForm } from "@/components/features/ContactForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,19 +20,13 @@ export default function ContactPage() {
 
   return (
     <main id="main-content" className="flex-1">
-      <section className="paper-opening surface-paper relative overflow-hidden border-b border-line-paper py-16 md:py-24">
-        <div className="relative site-width space-y-5">
-          <h1 className="max-w-3xl font-display text-4xl font-medium tracking-tight text-paper-ink sm:text-5xl">
-            Contact us
-          </h1>
-          <p className="max-w-[56ch] text-base leading-relaxed text-paper-steel sm:text-lg">
-            Use this form for general questions, pre-RFQ NDA requests, or supplier audit scopes. If
-            you already have drawings ready to quote, submit them directly via the encrypted RFQ
-            Desk.
-          </p>
-        </div>
-      </section>
-
+      <PageOpening
+        label="Contact"
+        title="Talk to our sourcing team."
+        summary="Ask about supplier audits, engineering requirements or a mutual NDA before sharing drawings. For a priced quotation, send your specification through the RFQ desk."
+        image="/images/operations/plant.webp"
+        imageAlt="Machine bays inside a manufacturing hall"
+      />
       <section className="site-width py-16 md:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">

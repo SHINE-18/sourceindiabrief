@@ -5,19 +5,20 @@ import { AnalyticsProvider } from "@/components/features/AnalyticsProvider";
 import { CookieBanner } from "@/components/features/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { StickyRfqBar } from "@/components/layout/StickyRfqBar";
 import { ToastViewport } from "@/components/ui/Toast";
 import { siteConfig } from "@/content/site-config";
 import "./globals.css";
+import "@/styles/site-shell.css";
 
-const dmSans = localFont({
-  src: "./fonts/dm-sans-variable.ttf",
-  variable: "--font-dm-sans",
-  weight: "100 1000",
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans-latin.woff2",
+  variable: "--font-instrument-sans",
+  weight: "400 700",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  icons: { icon: "/images/brand-mark.png" },
   metadataBase: new URL(siteConfig.domain),
   title: {
     default: "SourceInIndia | Engineered Components Sourced from India",
@@ -61,8 +62,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${dmSans.variable} h-full`}>
-      <body className="surface-paper min-h-full flex flex-col bg-white text-paper-ink antialiased selection:bg-accent selection:text-ink pb-16 md:pb-0">
+    <html lang="en" className={`${instrumentSans.variable} h-full`}>
+      <body className="surface-paper min-h-full flex flex-col bg-paper text-paper-ink antialiased selection:bg-accent selection:text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -75,8 +76,7 @@ export default function RootLayout({
         <Header />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
-        <StickyRfqBar />
-        <CookieBanner />
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN?.trim() && <CookieBanner />}
         <ToastViewport />
       </body>
     </html>
