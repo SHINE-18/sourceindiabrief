@@ -100,8 +100,8 @@ export default function HowWeWorkPage() {
         label="How we work"
         title="Drawing to dispatch."
         summary="Our process has five phases: discover, engineer, qualify, produce and improve. The workflow below shows the nine steps from drawing review to export release. We use inspection and delivery feedback to improve repeat orders."
-        image="/images/operations/welding.webp"
-        imageAlt="Welder working on a steel frame"
+        image="/images/editorial/how-we-work.webp"
+        imageAlt="Technician inspecting a flange with a coordinate measuring machine"
       />
       {/* Vertical 9-step Timeline */}
       <section className="site-width scene process-timeline">

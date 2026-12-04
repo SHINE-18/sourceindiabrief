@@ -80,8 +80,8 @@ export default function WhyIndiaPage() {
         label="Why India"
         title="From foundry to finishing shop."
         summary="India offers foundry, forging, fabrication and CNC capacity for low-to-medium volume industrial components. Explore the manufacturing clusters and how our team manages quality, logistics and drawing control."
-        image="/images/operations/plant.webp"
-        imageAlt="Industrial machine and assembly hall"
+        image="/images/editorial/why-india.webp"
+        imageAlt="Forklift carrying a timber crate beside a shipping container"
       />
       {/* Core Advantages */}
       <section className="site-width py-16 md:py-20">

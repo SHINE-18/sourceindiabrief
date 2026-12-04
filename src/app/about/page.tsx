@@ -48,8 +48,8 @@ export default function AboutPage() {
         label="About Source In India"
         title="Your manufacturing partner in India."
         summary="We connect international buyers with Indian manufacturing partners. Our engineers translate requirements into supplier briefs, and our procurement team follows each order from qualification through delivery and repeat supply."
-        image="/images/operations/plant.webp"
-        imageAlt="Manufacturing hall with overhead cranes and production bays"
+        image="/images/editorial/about.webp"
+        imageAlt="Two engineers examining a machined housing at a workshop bench"
       />
       <section className="site-width py-16 md:py-20 space-y-14">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

@@ -24,7 +24,7 @@ export default function WhatWeSourcePage() {
           label="What we source"
           title="Component catalogue."
           summary="Eight manufacturing families for custom parts and assemblies. Review the specifications or add a family to your RFQ basket."
-          image="/images/hero/drive-assembly.webp"
+          image="/images/open-drive-assembly.jpg"
           imageAlt="Open industrial drive gear and bearing housing"
         />
         <div className="site-width archive-body">

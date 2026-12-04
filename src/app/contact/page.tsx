@@ -24,8 +24,8 @@ export default function ContactPage() {
         label="Contact"
         title="What do you need to build or source?"
         summary="Tell us about your application, quantities and timeline. We’ll help identify the next step. For a priced quotation, send your specification through the RFQ desk."
-        image="/images/operations/plant.webp"
-        imageAlt="Machine bays inside a manufacturing hall"
+        image="/images/editorial/contact.webp"
+        imageAlt="Machined flange beside an engineering drawing and pencil"
       />
       <section className="site-width py-16 md:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
