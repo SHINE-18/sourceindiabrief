@@ -18,25 +18,21 @@ const directory = [
   { href: "/contact", label: "Contact" },
 ];
 
-const plant = "/images/operations/plant.webp";
-const previews: Record<string, string> = {
-  "/what-we-source": "/images/categories/castings-forgings/preview.webp",
-  "/shop-floor": "/images/operations/welding.webp",
-  "/how-we-work": "/images/operations/machining.webp",
-  "/services": "/images/operations/machining.webp",
-  "/machine-explorer": "/images/categories/power-transmission/preview.webp",
-};
-const photographs = [...new Set([plant, ...Object.values(previews)])];
+const overview = "/images/menu/overview.webp";
+const previews = new Map(directory.map(({ href }) => [
+  href, href === "/" ? overview : `/images/menu${href}.webp`,
+] as const));
+const photographs = Array.from(previews.values());
 
 export function Header() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [preview, setPreview] = useState(plant);
+  const [preview, setPreview] = useState<string>(overview);
   const count = useBasketCount();
 
   function openDirectory() {
-    setPreview(previews["/" + pathname.split("/")[1]] ?? plant);
+    setPreview(previews.get("/" + pathname.split("/")[1]) ?? overview);
     dialog.current?.showModal();
     if (dialog.current) dialog.current.scrollTop = 0;
     setOpen(true);
@@ -125,9 +121,9 @@ export function Header() {
                   key={href}
                   href={href}
                   onPointerMove={(event) => {
-                    if (event.pointerType === "mouse") setPreview(previews[href] ?? plant);
+                    if (event.pointerType === "mouse") setPreview(previews.get(href) ?? overview);
                   }}
-                  onFocus={() => setPreview(previews[href] ?? plant)}
+                  onFocus={() => setPreview(previews.get(href) ?? overview)}
                   aria-current={
                     pathname === href
                       ? "page"
