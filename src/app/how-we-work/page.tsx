@@ -97,9 +97,9 @@ export default function HowWeWorkPage() {
   return (
     <main id="main-content" className="flex-1">
       <PageOpening
-        label="How we work"
-        title="Drawing to dispatch."
-        summary="Our process has five phases: discover, engineer, qualify, produce and improve. The workflow below shows the nine steps from drawing review to export release. We use inspection and delivery feedback to improve repeat orders."
+        label="Our process"
+        title="A disciplined path from requirement to reliable supply."
+        summary="We make international sourcing clear, structured and accountable."
         image="/images/editorial/how-we-work.webp"
         imageAlt="Technician inspecting a flange with a coordinate measuring machine"
       />

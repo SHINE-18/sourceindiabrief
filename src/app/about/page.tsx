@@ -46,8 +46,8 @@ export default function AboutPage() {
     <main id="main-content" className="flex-1">
       <PageOpening
         label="About Source In India"
-        title="Your manufacturing partner in India."
-        summary="We connect international buyers with Indian manufacturing partners. Our engineers translate requirements into supplier briefs, and our procurement team follows each order from qualification through delivery and repeat supply."
+        title="Connecting global ambition with Indian manufacturing strength."
+        summary="We help global businesses source with confidence through engineering expertise, carefully selected manufacturing partners and disciplined procurement."
         image="/images/editorial/about.webp"
         imageAlt="Two engineers examining a machined housing at a workshop bench"
       />
@@ -86,10 +86,10 @@ export default function AboutPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-paper bg-paper p-8">
           <div>
             <h2 className="font-display text-2xl font-bold text-paper-ink">
-              Discuss a component package or supplier audit
+              India’s Strength. Your Advantage.
             </h2>
             <p className="mt-1 text-sm text-paper-steel">
-              Send drawings directly through our RFQ Desk or initiate a general enquiry.
+              Let’s build something stronger together.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

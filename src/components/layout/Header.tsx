@@ -10,19 +10,16 @@ import { primaryNavItems } from "@/content/site-config";
 import { useBasketCount } from "@/lib/rfq/basket-store";
 
 const directory = [
-  { href: "/", label: "Overview" },
-  ...primaryNavItems.filter((item) => !item.isCta),
+  ...primaryNavItems,
   { href: "/shop-floor", label: "Shop floor" },
-  { href: "/machine-explorer", label: "Machine explorer" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
 const overview = "/images/menu/overview.webp";
 const previews = new Map(directory.map(({ href }) => [
-  href, href === "/" ? overview : `/images/menu${href}.webp`,
+  href, href === "/" || href === "/submit-rfq" ? overview : `/images/menu${href}.webp`,
 ] as const));
-const photographs = Array.from(previews.values());
+const photographs = Array.from(new Set(previews.values()));
 
 export function Header() {
   const pathname = usePathname();
@@ -133,9 +130,12 @@ export function Header() {
                   }
                   onNavigate={() => dialog.current?.close()}
                 >
-                  <span className="menu-reel">
+                  <span>
+                    <span className="menu-reel">
                     <span>{label}</span>
                     <span aria-hidden="true">{label}</span>
+                  </span>
+                    {href === "/submit-rfq" && count > 0 && <span aria-label={`${count} items in your RFQ basket`}> ({count})</span>}
                   </span>
                   <span className="directory-arrow" aria-hidden="true">
                     <span>
@@ -146,19 +146,7 @@ export function Header() {
                 </Link>
               ))}
             </nav>
-            <Link
-              className="directory-rfq"
-              href="/submit-rfq"
-              onNavigate={() => dialog.current?.close()}
-            >
-              <span className="menu-reel">
-                <span>Request a quote</span>
-                <span aria-hidden="true">Request a quote</span>
-              </span>
-              {count > 0 && (
-                <span aria-label={`${count} items in your RFQ basket`}> ({count})</span>
-              )}
-            </Link>
+
           </div>
         </div>
       </dialog>

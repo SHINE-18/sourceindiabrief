@@ -210,7 +210,7 @@ export function ContactForm() {
 
       <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
         <Send aria-hidden="true" className="h-4 w-4" />
-        <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+        <span>{isSubmitting ? "Sending..." : "Send enquiry"}</span>
       </Button>
     </form>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageOpening } from "@/components/layout/PageOpening";
+import { CapabilitiesList } from "@/components/features/CapabilitiesList";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -13,13 +14,14 @@ export default function ServicesOverviewPage() {
   return (
     <main id="main-content">
       <PageOpening
-        label="Services"
-        title="Engineering and sourcing capabilities."
-        summary="We turn specifications into manufacturing briefs, qualify Indian suppliers and coordinate production. Procurement tracks cost and delivery, while quality assurance checks the finished parts against your requirements."
+        label="Capabilities"
+        title="From engineering intent to dependable industrial supply."
+        summary="We combine technical understanding, supplier access and procurement discipline to make complex sourcing simpler."
         image="/images/operations/machining.webp"
         imageAlt="Cutting tool finishing a stepped steel shaft"
       />
       <div className="site-width service-files">
+        <CapabilitiesList />
         {services.map((svc) => (
           <article className="service-file" key={svc.slug}>
             <div>

@@ -37,17 +37,18 @@ export const siteConfig: SiteConfig = {
 export interface NavLinkItem {
   label: string;
   href: string;
+  description?: string;
   hasMegaMenu?: "what-we-source" | "services" | "industries";
   isCta?: boolean;
 }
 
 export const primaryNavItems: NavLinkItem[] = [
-  { label: "What We Source", href: "/what-we-source", hasMegaMenu: "what-we-source" },
-  { label: "Services", href: "/services", hasMegaMenu: "services" },
-  { label: "Industries", href: "/industries", hasMegaMenu: "industries" },
-  { label: "Why India", href: "/why-india" },
-  { label: "How We Work", href: "/how-we-work" },
-  { label: "Insights", href: "/insights" },
-  { label: "Submit RFQ", href: "/submit-rfq", isCta: true },
+  { label: "What We Source", description: "Product categories and manufacturing processes", href: "/what-we-source", hasMegaMenu: "what-we-source" },
+  { label: "Services", description: "Procurement, engineering, inspection and supplier development", href: "/services", hasMegaMenu: "services" },
+  { label: "Industries", description: "Mining, construction, asphalt, concrete, industrial processing and recycling", href: "/industries", hasMegaMenu: "industries" },
+  { label: "Why India", description: "Manufacturing advantages and procurement opportunities", href: "/why-india" },
+  { label: "How We Work", description: "Supplier qualification and procurement methodology", href: "/how-we-work" },
+  { label: "Insights", description: "Technical articles, sourcing guides and market intelligence", href: "/insights" },
+  { label: "Submit RFQ", description: "Confidential drawing and requirement submission", href: "/submit-rfq", isCta: true },
 ];
 

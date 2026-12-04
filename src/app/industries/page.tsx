@@ -14,8 +14,8 @@ export default function IndustriesOverviewPage() {
     <main id="main-content">
       <PageOpening
         label="Industries"
-        title="Where the parts work."
-        summary="We source industrial equipment and components for construction and the built environment. For energy and infrastructure projects, automotive and mobility programmes, or specialist requirements, share the application, duty and drawings with our team."
+        title="Industrial capability for demanding sectors."
+        summary="We support global businesses that value technical precision, dependable supply and long-term manufacturing relationships."
         image="/images/editorial/industries.webp"
         imageAlt="Conveyor belts above a crushed stone stockpile"
       />

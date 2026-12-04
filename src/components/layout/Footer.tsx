@@ -1,24 +1,26 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/content/site-config";
+import { capabilities } from "@/components/features/CapabilitiesList";
+import { primaryNavItems, siteConfig } from "@/content/site-config";
 import { IMAGE_COPYRIGHT_NOTICE } from "@/lib/image-protection";
 
 const groups = [
   {
+    label: "Main navigation",
+    links: primaryNavItems.map(({ label, href }) => [label, href]),
+  },
+  {
     label: "Capabilities",
-    links: [
-      ["What we source", "/what-we-source"],
-      ["Services", "/services"],
-      ["Shop floor", "/shop-floor"],
-      ["Industries", "/industries"],
-    ],
+    links: capabilities.map(({ title }) => [
+      title,
+      `/services#${title.toLowerCase().replaceAll(" ", "-")}`,
+    ]),
   },
   {
     label: "Company",
     links: [
       ["About", "/about"],
-      ["Why India", "/why-india"],
-      ["How we work", "/how-we-work"],
+      ["Shop floor", "/shop-floor"],
       ["Contact", "/contact"],
     ],
   },

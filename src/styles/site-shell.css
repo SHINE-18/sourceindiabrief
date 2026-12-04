@@ -293,7 +293,7 @@ body:has(.site-directory[open]) {
 .footer-directory {
   position: relative;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
   gap: 2rem;
   padding-block: clamp(2.2rem, 4.8vw, 5rem);
   border-top: 1px solid var(--dark-rule);
@@ -304,7 +304,17 @@ body:has(.site-directory[open]) {
   inset: 0 0 auto;
   height: 6px;
   background: repeating-linear-gradient(90deg, #848a76 0 1px, transparent 1px 16px);
+  background-size: 16px 100%;
   opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-directory::before {
+    animation: footer-ticks 0.8s linear infinite;
+  }
+}
+@keyframes footer-ticks {
+  from { background-position-x: 0; }
+  to { background-position-x: 16px; }
 }
 .footer-directory nav h2 {
   font: 0.78rem/1.5 var(--mono);
@@ -429,9 +439,11 @@ body:has(.site-directory[open]) {
 }
 .opening-label::before {
   content: "";
-  flex: 0 0 20px;
-  height: 2px;
-  background: var(--brass);
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--ink) url("/images/brand-mark.png") center / 19px 19px no-repeat;
 }
 .opening-content h1,
 .paper-opening h1 {

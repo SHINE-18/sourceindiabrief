@@ -11,11 +11,15 @@
   cursor: pointer;
 }
 .workshop .wrap {
-  width: min(1472px, calc(100% - 2 * var(--gutter)));
+  width: min(1560px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
+.workshop {
+  --section-start: clamp(48px, 5vw, 80px);
+  --section-end: clamp(40px, 4vw, 64px);
+}
 .workshop .section-pad {
-  padding-block: clamp(64px, 7.5vw, 118px);
+  padding-block: var(--section-start) var(--section-end);
 }
 .workshop h1:not(.embedded-rfq *),
 .workshop h2:not(.embedded-rfq *),
@@ -52,9 +56,11 @@
 }
 .workshop .eyebrow::before {
   content: "";
-  width: 20px;
-  height: 2px;
-  background: currentColor;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--ink) url("/images/brand-mark.png") center / 19px 19px no-repeat;
 }
 .workshop .section-head {
   display: flex;
@@ -106,13 +112,13 @@
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(565px, 84svh, 900px);
-  background: #1a1d1a;
+  min-height: 100svh;
+  background: #141715;
   color: var(--chalk);
 }
 .welder-photo {
   position: absolute;
-  inset: 0 0 0 37%;
+  inset: 0;
   z-index: 1;
   overflow: hidden;
 }
@@ -147,8 +153,8 @@
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #1a1d1a, rgba(26, 29, 26, 0.67) 12%, transparent 41%),
-    linear-gradient(180deg, #0f141060, transparent 21%);
+    linear-gradient(90deg, rgba(16, 19, 17, 0.92) 0%, rgba(16, 19, 17, 0.72) 34%, rgba(16, 19, 17, 0.24) 62%, transparent 88%),
+    linear-gradient(180deg, rgba(12, 16, 13, 0.55) 0%, transparent 24%);
 }
 .hero-slide-controls {
   position: absolute;
@@ -206,25 +212,25 @@
 }
 .welder-brand,
 .welder-copy {
-  margin-left: max(var(--gutter), calc((100% - 1472px) / 2));
+  margin-left: max(var(--gutter), calc((100% - 1560px) / 2));
   position: relative;
   z-index: 3;
 }
 .welder-brand {
   position: absolute;
-  top: clamp(20px, 2.4vw, 39px);
+  top: clamp(22px, 2.6vw, 42px);
 }
 .welder-copy {
-  max-width: min(48%, 750px);
-  padding: 7.5rem 0 4.5rem;
+  max-width: min(50%, 790px);
+  padding: 8.5rem 0 5.5rem;
   pointer-events: none;
 }
 .welder-copy a {
   pointer-events: auto;
 }
 .workshop .welder-copy h1:not(.embedded-rfq *) {
-  font-size: clamp(3.3rem, 6.35vw, 7.4rem);
-  line-height: 0.99;
+  font-size: clamp(3.6rem, 6.8vw, 8.1rem);
+  line-height: 0.98;
   letter-spacing: -0.063em;
   font-weight: 500;
 }
@@ -689,7 +695,6 @@
   }
 }
 .workshop .shop-floor {
-  padding: clamp(56px, 6vw, 92px) 0;
   color: var(--chalk);
   background: var(--ink);
 }
@@ -796,6 +801,22 @@
 .workshop .services {
   background: var(--paper);
 }
+.workshop .service-spread > header {
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.workshop .service-spread > header > p {
+  max-width: 35ch;
+  margin: 0;
+  color: var(--subtle);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.5;
+}
+.workshop .service-spread .section-link {
+  margin-top: 2px;
+}
 .workshop .service-spread,
 .workshop .notes-spread,
 .workshop .rfq-spread {
@@ -805,7 +826,7 @@
 }
 .workshop .services-ledger > div {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 20px;
   border-top: 1px solid var(--rule);
   padding-block: 22px;
@@ -876,7 +897,7 @@
 }
 .workshop .india-copy {
   width: min(520px, 46%);
-  margin: 55px var(--gutter);
+  margin: var(--section-start) var(--gutter) var(--section-end);
   padding: clamp(22px, 2.6vw, 43px);
   background: var(--chalk);
 }
@@ -1072,9 +1093,6 @@
 }
 
 @media (max-width: 700px) {
-  .workshop .section-pad {
-    padding-block: 56px;
-  }
   .workshop h2:not(.embedded-rfq *) {
     font-size: clamp(2.8rem, 9vw, 3.75rem);
   }
@@ -1172,9 +1190,6 @@
   .workshop .specimen-copy dd {
     margin: 0;
   }
-  .workshop .shop-floor {
-    padding: 48px 0;
-  }
   .workshop .operation-gallery {
     display: block;
   }
@@ -1250,7 +1265,7 @@
     color: var(--chalk);
     width: auto;
     margin: 0;
-    padding: 32px var(--gutter) 40px;
+    padding: var(--section-start) var(--gutter) var(--section-end);
   }
   .workshop .india-copy > p:not(.eyebrow) {
     color: #d1d7cb;
@@ -1423,12 +1438,6 @@
     animation: copy-in 0.24s var(--ease);
   }
   @supports (animation-timeline: view()) {
-    .workshop .section-head,
-    .workshop .india-copy {
-      animation: copy-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
     .workshop .route-steps::before {
       animation: trace linear both;
       animation-timeline: view();
@@ -1584,4 +1593,137 @@
     right: 6px;
     background: var(--ink);
   }
+}
+
+/* Scroll-reveal entrance (progressive enhancement; never hides under reduced motion) */
+.workshop [data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: opacity, transform;
+}
+.workshop [data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 0.75, 0.22, 1) var(--reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 0.75, 0.22, 1) var(--reveal-delay, 0ms);
+}
+.workshop [data-reveal="pending"]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .workshop .sector-card > img {
+    transition: filter 0.3s ease;
+  }
+  .workshop .sector-card:hover > img {
+    filter: brightness(1.08);
+  }
+  .workshop .capabilities-list li svg {
+    transition: transform 0.25s ease;
+  }
+  .workshop .capabilities-list li:hover svg {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workshop [data-reveal="pending"],
+  .workshop [data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+.workshop .sector-cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.workshop .sector-card {
+  grid-column: span 2;
+  background: #f7f7f6;
+  color: #0b2340;
+}
+.workshop .sector-card:nth-child(n+4) { grid-column: span 3; }
+.workshop .sector-card > img {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 13vw, 182px);
+  object-fit: cover;
+}
+.workshop .sector-card-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+}
+.workshop .sector-card-copy svg {
+  flex: none;
+  width: 46px;
+  height: 36px;
+  padding-right: 12px;
+  border-right: 1px solid currentColor;
+  color: #bd811c;
+}
+.workshop .sector-card-copy h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
+.workshop .sector-card-copy p { margin: 8px 0 0; line-height: 1.4; }
+@media (max-width: 760px) {
+  .workshop .sector-cards { grid-template-columns: 1fr; }
+  .workshop .sector-cards .sector-card { grid-column: auto; }
+  .workshop .sector-card > img { height: auto; aspect-ratio: 3 / 1; }
+}
+
+.workshop .service-spread.capability-overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: clamp(30px, 4vw, 64px);
+  align-items: start;
+}
+.workshop .capabilities-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px) clamp(14px, 1.6vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workshop .capabilities-list li {
+  border-inline-start: 0;
+  border-top: 1px solid var(--rule);
+  padding: clamp(16px, 1.6vw, 25px) 0 0;
+}
+.workshop .capabilities-list svg {
+  display: block;
+  color: #ac7424;
+  width: clamp(38px, 3vw, 48px);
+  height: auto;
+  margin-bottom: 18px;
+}
+.workshop .capabilities-list strong {
+  display: block;
+  font-size: clamp(1.12rem, 1.6vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.workshop .capabilities-list p {
+  margin: 10px 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .workshop .service-spread.capability-overview { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .workshop .capabilities-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.workshop .specimen-quotation {
+  margin-top: 12px;
+  padding-block: 10px;
+  border-block: 1px solid var(--rule);
+}
+.workshop .specimen-quotation p {
+  margin-top: 8px;
+  color: var(--subtle);
 }

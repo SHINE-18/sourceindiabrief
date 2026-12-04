@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, useRef, useState, type KeyboardEvent } from "react";
-import { AssemblyExplorer } from "./AssemblyExplorer";
 import { AddToRfqButton } from "./AddToRfqButton";
 import type { CategoryItem, CategorySlug, IndustryItem } from "@/content/types";
 import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
@@ -43,12 +42,6 @@ export function CapabilityIndex({
 
   return (
     <>
-      <AssemblyExplorer
-        onFamily={(slug) => {
-          setIndustry("");
-          setSelected(slug);
-        }}
-      />
       <section
         className="catalog catalog-ready section-pad"
         id="source"
@@ -155,14 +148,13 @@ export function CapabilityIndex({
                 </ViewTransition>
                 <div className="specimen-copy">
                   <h3 id="family-title">{family.title}</h3>
-                  <p>{family.summary}</p>
-                  <dl>
-                    <dt>For quotation</dt>
-                    <dd>{family.quotationInputs}</dd>
-                  </dl>
+                  <details className="specimen-quotation">
+                    <summary>For quotation</summary>
+                    <p>{family.quotationInputs}</p>
+                  </details>
                   <div className="specimen-links">
                     <Link className="line-link" href={`/submit-rfq?category=${family.slug}`}>
-                      Request a quote for this family
+                      Request a quote
                     </Link>
                     <Link className="line-link" href={`/what-we-source/${family.slug}`}>
                       Explore this family

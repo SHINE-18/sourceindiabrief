@@ -22,8 +22,8 @@ export default function ContactPage() {
     <main id="main-content" className="flex-1">
       <PageOpening
         label="Contact"
-        title="What do you need to build or source?"
-        summary="Tell us about your application, quantities and timeline. We’ll help identify the next step. For a priced quotation, send your specification through the RFQ desk."
+        title="Let’s discuss what you need to build, source or manufacture."
+        summary="Tell us about your requirements, timelines and ambitions. We’ll help you identify the clearest path forward."
         image="/images/editorial/contact.webp"
         imageAlt="Machined flange beside an engineering drawing and pencil"
       />
