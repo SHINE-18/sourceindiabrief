@@ -272,10 +272,10 @@ body:has(.site-directory[open]) {
   background: var(--ink);
   color: var(--chalk);
   border-top: 1px solid var(--dark-rule);
-  padding-top: clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(2rem, 4vw, 4rem);
 }
 .footer-imprint {
-  padding-bottom: clamp(1.6rem, 4vw, 4rem);
+  padding-bottom: clamp(0.5rem, 1vw, 1rem);
 }
 .footer-imprint a {
   display: inline-block;
@@ -295,7 +295,7 @@ body:has(.site-directory[open]) {
   display: grid;
   grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
   gap: 2rem;
-  padding-block: clamp(2.2rem, 4.8vw, 5rem);
+  padding-block: clamp(1.8rem, 3.5vw, 3.5rem);
   border-top: 1px solid var(--dark-rule);
 }
 .footer-directory::before {
