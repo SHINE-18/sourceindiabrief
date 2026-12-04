@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
 import { HeroSlideshow } from "@/components/features/HeroSlideshow";
-import { RfqForm } from "@/components/features/RfqForm";
+
 import { categories } from "@/content/categories";
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
@@ -35,7 +35,7 @@ export default function HomePage() {
         <div className="welder-copy">
           <h1 id="hero-heading">India’s strength.<br />Your advantage.</h1>
           <p>We help international buyers source engineered parts and complete assemblies from India. Our team reviews your requirements, selects manufacturing partners and coordinates production and inspection.</p>
-          <a className="button button-brass" href="#rfq">Request a quote <ArrowUpRight size={19} aria-hidden="true" /></a>
+          <Link className="button button-brass" href="/submit-rfq">Request a quote <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
       </section>
       <CapabilityIndex
@@ -208,26 +208,6 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="rfq section-pad" id="rfq" aria-labelledby="rfq-title">
-        <div className="wrap rfq-spread">
-          <header>
-            <p className="eyebrow">Request for quotation</p>
-            <h2 id="rfq-title">
-              Send your
-              <br />
-              requirement.
-            </h2>
-            <p>
-              Start with a drawing, a replacement part or an assembly brief. Attach files in the
-              final step or request an NDA before sharing them.
-            </p>
-            <Link className="line-link" href="/confidentiality">
-              How we handle drawings
-            </Link>
-          </header>
-          <RfqForm embedded />
         </div>
       </section>
     </main>
