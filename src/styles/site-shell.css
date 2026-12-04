@@ -63,15 +63,19 @@ body:has(.site-directory[open]) {
   grid-template-columns: 0.8fr 1.2fr;
 }
 .directory-photo {
-  position: relative;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: min(100%, 90dvh);
   min-width: 0;
+  background: #242823;
   isolation: isolate;
 }
 .directory-photo img {
   width: 100%;
   height: 100%;
   position: absolute;
-  object-fit: cover;
+  object-fit: contain;
   z-index: -2;
 }
 .directory-photo img {
@@ -84,7 +88,7 @@ body:has(.site-directory[open]) {
 .directory-photo::after {
   content: "";
   position: absolute;
-  inset: 40% 0 0;
+  inset: 82% 0 0;
   z-index: -1;
   background: linear-gradient(transparent, #10140de8);
 }
