@@ -50,6 +50,18 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section className="services section-pad" id="services" aria-labelledby="services-title">
+        <div className="wrap service-spread capability-overview">
+          <header>
+            <div>
+              <p className="eyebrow">Capabilities</p>
+              <h2 id="services-title">Capabilities</h2>
+            </div>
+            <p>From engineering intent to dependable industrial supply.</p>
+          </header>
+          <CapabilitiesList />
+        </div>
+      </section>
       <CapabilityIndex
         families={categories.map(
           ({ slug, title, summary, quotationInputs, applications, images }) => ({
@@ -65,21 +77,6 @@ export default function HomePage() {
         sectors={industries.map(({ slug, title }) => ({ slug, title }))}
       />
 
-      <section className="services section-pad" id="services" aria-labelledby="services-title">
-        <div className="wrap service-spread capability-overview">
-          <header>
-            <div>
-              <p className="eyebrow">Services</p>
-              <h2 id="services-title">Capabilities</h2>
-            </div>
-            <p>From engineering intent to dependable industrial supply.</p>
-            <Link className="section-link line-link" href="/services">
-              Explore our capabilities
-            </Link>
-          </header>
-          <CapabilitiesList />
-        </div>
-      </section>
       <section
         className="applications section-pad"
         id="industries"
@@ -91,7 +88,9 @@ export default function HomePage() {
               <p className="eyebrow">Industries</p>
               <h2 id="industries-title">Industrial capability for demanding sectors.</h2>
             </div>
-            <p>We support global businesses that value technical precision, dependable supply and long-term manufacturing relationships.</p>
+            <p>
+              We support global businesses that value technical precision, dependable supply and long-term manufacturing relationships.
+            </p>
           </header>
           <div className="sector-cards">
             {industryCards.map(({ title, summary, photo, icon: Icon }) => (
@@ -107,9 +106,33 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <Link className="section-link line-link" href="/machine-explorer">
-            Inspect a machine assembly
-          </Link>
+        </div>
+      </section>
+      <section className="industry-applications section-pad" aria-labelledby="applications-title">
+        <div className="wrap">
+          <header className="section-head">
+            <div>
+              <p className="eyebrow">Applications</p>
+              <h2 id="applications-title">Industries we supply.</h2>
+            </div>
+            <p>
+              <Link className="line-link catalogue-link" href="/industries">
+                <span className="menu-reel">
+                  <span>Explore industries</span>
+                  <span aria-hidden="true">Explore industries</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </Link>
+            </p>
+          </header>
+          <div className="application-links">
+            {industries.slice(0, 3).map((industry) => (
+              <article key={industry.slug}>
+                <span className="application-link-heading">{industry.title}</span>
+                <span className="application-link-summary">{industry.summary}</span>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <section className="route section-pad" id="process" aria-labelledby="process-title">
@@ -119,9 +142,6 @@ export default function HomePage() {
               <p className="eyebrow">Our process</p>
               <h2 id="process-title">A disciplined path from requirement to reliable supply.</h2>
             </div>
-            <Link className="line-link" href="/how-we-work">
-              Explore our approach
-            </Link>
           </header>
           <ol className="route-steps">
             {steps.map(([title, copy], i) => (
@@ -134,6 +154,13 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <Link className="section-link line-link catalogue-link" href="/how-we-work">
+            <span className="menu-reel">
+              <span>Explore our approach</span>
+              <span aria-hidden="true">Explore our approach</span>
+            </span>
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </Link>
         </div>
       </section>
       <section className="shop-floor section-pad" id="manufacturing" aria-labelledby="shop-title">
@@ -145,8 +172,9 @@ export default function HomePage() {
             </div>
             <p>
               Explore the processes behind a finished component.{" "}
-              <Link className="line-link" href="/shop-floor">
-                See process checks
+              <Link className="line-link catalogue-link" href="/shop-floor">
+                <span className="menu-reel"><span>See process checks</span><span aria-hidden="true">See process checks</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
               </Link>
             </p>
           </header>
@@ -175,8 +203,9 @@ export default function HomePage() {
           <header>
             <p className="eyebrow">Insights</p>
             <h2 id="notes-title">Sourcing notes.</h2>
-            <Link className="section-link line-link" href="/insights">
-              Insights library
+            <Link className="section-link line-link catalogue-link" href="/insights">
+              <span className="menu-reel"><span>Insights library</span><span aria-hidden="true">Insights library</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
             </Link>
           </header>
           <div className="notes">
@@ -184,8 +213,9 @@ export default function HomePage() {
               <details key={note.href} name="guides" open={i === 0}>
                 <summary>{note.title}</summary>
                 <p>{note.excerpt}</p>
-                <Link className="line-link" href={note.href}>
-                  {note.link}
+                <Link className="line-link catalogue-link" href={note.href}>
+                  <span className="menu-reel"><span>{note.link}</span><span aria-hidden="true">{note.link}</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
                 </Link>
               </details>
             ))}
@@ -214,8 +244,9 @@ export default function HomePage() {
           <p>
             From engineered components to complete assemblies, we help international companies build reliable, competitive and scalable supply chains in India.
           </p>
-          <Link className="line-link" href="/about">
-            About Source In India
+          <Link className="line-link catalogue-link" href="/about">
+            <span className="menu-reel"><span>About Source In India</span><span aria-hidden="true">About Source In India</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
           </Link>
         </div>
       </section>

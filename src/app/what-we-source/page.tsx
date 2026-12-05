@@ -1,14 +1,11 @@
 import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Compass, Lock } from "lucide-react";
 import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
-import { PartLabel } from "@/components/blueprint/PartLabel";
 import { SectionCut } from "@/components/blueprint/SectionCut";
 import { ComponentCatalogue } from "@/components/features/ComponentCatalogue";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
   title: "What We Source — 8 Component Families",
@@ -19,25 +16,27 @@ export const metadata: Metadata = {
 export default function WhatWeSourcePage() {
   return (
     <main id="main-content" className="flex-1">
-      <div className="paper-scene surface-paper">
+      <div className="paper-scene surface-paper catalogue-opening">
         <PageOpening
           label="What we source"
           title="Component catalogue."
           summary="Eight manufacturing families for custom parts and assemblies. Review the specifications or add a family to your RFQ basket."
-          image="/images/open-drive-assembly.jpg"
-          imageAlt="Open industrial drive gear and bearing housing"
+          image="/images/editorial/catalogue-hero.webp"
+          imageAlt="Machined shaft, gear, cast housing and fabricated bracket on a workshop bench"
         />
-        <div className="site-width archive-body">
-          <ComponentCatalogue />
+        <div className="catalogue-sheet">
+          <div className="site-width archive-body">
+            <ComponentCatalogue />
+          </div>
         </div>
       </div>
 
       {/* Routing Helper Banner */}
-      <section className="surface-paper relative border-y border-line-paper bg-paper py-14 text-paper-ink md:py-20">
+      <section className="catalogue-routing py-14 md:py-20">
         <BlueprintGrid variant="paper" />
         <div className="relative site-width">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[4px] border border-line-paper bg-paper-2 p-8 lg:flex-row lg:items-center">
-            <div className="space-y-2">
+          <div className="catalogue-routing-inner">
+            <div className="catalogue-routing-copy space-y-2">
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-accent-paper">
                 <Compass aria-hidden="true" className="h-4 w-4" />
                 <span>Multi-process routing</span>
@@ -50,41 +49,21 @@ export default function WhatWeSourcePage() {
                 5-axis CNC finish machining and heat treatment. Our engineers map the full process
                 route from one drawing set.
               </p>
+              <ButtonLink
+                href="/submit-rfq"
+                variant="primary"
+                surface="paper"
+                size="lg"
+                className="max-w-full whitespace-normal text-center"
+              >
+                Upload Drawing for Routing
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </ButtonLink>
             </div>
-            <ButtonLink
-              href="/submit-rfq"
-              variant="primary"
-              surface="paper"
-              size="lg"
-              className="max-w-full whitespace-normal text-center"
-            >
-              Upload Drawing for Routing
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </ButtonLink>
+            <div className="catalogue-routing-image">
+              <Image src="/images/editorial/drawing-routing.webp" alt="Engineering drawing, machined component and caliper on a workbench" width={1672} height={941} />
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Industries We Supply */}
-      <section className="site-width py-16 md:py-20">
-        <div className="space-y-2">
-          <PartLabel variant="paper" code="SECTORS-06" label="APPLICATIONS" />
-          <h2 className="font-display text-2xl font-bold text-paper-ink sm:text-3xl">
-            Industries we supply
-          </h2>
-        </div>
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.map((ind) => (
-            <Card key={ind.slug} variant="paper" cornerMarks hoverable className="p-5">
-              <span className="font-mono text-xs text-accent-paper">{ind.code}</span>
-              <h3 className="mt-1.5 font-display text-lg font-semibold text-paper-ink">
-                <Link href={`/industries/${ind.slug}`} className="hover:text-accent-paper">
-                  {ind.title}
-                </Link>
-              </h3>
-              <p className="mt-1.5 text-sm text-paper-steel">{ind.summary}</p>
-            </Card>
-          ))}
         </div>
       </section>
 

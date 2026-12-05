@@ -26,7 +26,9 @@ export function ScrollRevealObserver() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.setAttribute("data-reveal", "visible");
-            observer.unobserve(entry.target);
+            if (!entry.target.matches(".route-steps li")) observer.unobserve(entry.target);
+          } else if (entry.target.matches(".route-steps li")) {
+            entry.target.setAttribute("data-reveal", "pending");
           }
         }
       },

@@ -5,7 +5,7 @@ import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
 import { CornerMarks } from "@/components/blueprint/CornerMarks";
 import { DimensionLine } from "@/components/blueprint/DimensionLine";
 import { PartLabel } from "@/components/blueprint/PartLabel";
-import { HeroBlueprintDrawing } from "@/components/features/HeroBlueprintDrawing";
+import Image from "next/image";
 import { TrackedDownloadLink } from "@/components/features/TrackedDownloadLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -110,7 +110,7 @@ export default function HowWeWorkPage() {
           <h2 className="font-display text-3xl font-bold text-paper-ink">
             From Drawing Upload to Dock Delivery
           </h2>
-          <figure><HeroBlueprintDrawing /><figcaption className="mt-2 text-sm text-paper-steel">Example drawing for a drive housing and shaft.</figcaption></figure>
+          <figure><Image src="/images/editorial/process-workbench.webp" alt="Machined housing and shaft beside an engineering drawing and caliper" width={1254} height={1254} sizes="(max-width: 768px) 100vw, 45vw" /><figcaption className="mt-2 text-sm text-paper-steel">Illustrative housing and shaft.</figcaption></figure>
         </div>
 
         <ol className="relative space-y-4 border-l border-line-paper pl-6 sm:pl-8">
@@ -126,7 +126,7 @@ export default function HowWeWorkPage() {
                 <span className="h-1.5 w-1.5 bg-accent" />
               </span>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-mono text-xs font-semibold text-accent-paper">
+                <span className="process-step-label">
                   STEP {step.code}
                 </span>
                 <h3 className="font-display text-lg font-bold text-paper-ink">{step.title}</h3>
@@ -154,81 +154,20 @@ export default function HowWeWorkPage() {
 
           <DimensionLine label="5 PROGRESSIVE QUALIFICATION GATES" variant="paper" />
 
-          {/* Funnel SVG Schematic */}
-          <div className="rounded-[4px] border border-line-paper bg-paper-2 p-6">
-            <svg
-              role="img"
-              aria-label="5-gate supplier qualification funnel: Documents, Audit, Sample, Trial order, Ongoing scorecard"
-              viewBox="0 0 1000 130"
-              className="w-full h-auto hidden md:block mb-4"
-            >
-              {[0, 1, 2, 3, 4].map((i) => {
-                const x = i * 200 + 8;
-                const h = 110 - i * 14;
-                const y = (130 - h) / 2;
-                return (
-                  <g key={i}>
-                    <rect
-                      x={x}
-                      y={y}
-                      width="174"
-                      height={h}
-                      rx="2"
-                      fill="#F4F1EA"
-                      stroke={i === 4 ? "#C2410C" : "#101828"}
-                      strokeOpacity={i === 4 ? 1 : 0.35}
-                      strokeWidth="1.5"
-                    />
-                    <text
-                      x={x + 87}
-                      y={y + h / 2 - 4}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fontFamily="var(--font-mono), monospace"
-                      fill="#C2410C"
-                    >
-                      {qualificationGates[i].gate}
-                    </text>
-                    <text
-                      x={x + 87}
-                      y={y + h / 2 + 16}
-                      textAnchor="middle"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-display), sans-serif"
-                      fill="#101828"
-                    >
-                      {qualificationGates[i].title}
-                    </text>
-                    {i < 4 ? (
-                      <line
-                        x1={x + 174}
-                        y1="65"
-                        x2={x + 200}
-                        y2="65"
-                        stroke="#0369A1"
-                        strokeWidth="1.5"
-                        strokeDasharray="3 2"
-                      />
-                    ) : null}
-                  </g>
-                );
-              })}
-            </svg>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
+          <div className="qualification-panel">
+            <div className="qualification-gates">
               {qualificationGates.map((gate) => (
                 <div
                   key={gate.gate}
-                  className="rounded-[4px] border border-line-paper bg-paper p-4"
+                  className="qualification-gate"
                 >
-                  <span className="font-mono text-xs font-semibold text-accent-paper">
+                  <span className="qualification-gate-label">
                     {gate.gate}
                   </span>
-                  <h3 className="mt-1 font-display text-base font-bold text-paper-ink">
+                  <h3 className="qualification-gate-title">
                     {gate.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-paper-steel">{gate.detail}</p>
+                  <p className="qualification-gate-detail">{gate.detail}</p>
                 </div>
               ))}
             </div>

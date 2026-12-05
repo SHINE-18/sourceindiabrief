@@ -14,7 +14,7 @@ export function CapabilitiesList() {
   return (
     <ul className={`capabilities-list ${styles.list}`} aria-label="Capabilities">
       {capabilities.map(({ title, summary, icon: Icon }) => (
-        <li key={title} id={title.toLowerCase().replaceAll(" ", "-")}>
+        <li key={title} id={`capability-${title.toLowerCase().replaceAll(" ", "-")}`}>
           <Icon aria-hidden="true" size={34} strokeWidth={1.5} />
           <strong>{title}</strong>
           <p>{summary}</p>

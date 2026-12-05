@@ -9,12 +9,12 @@ type Props = {
   slug: CategorySlug;
   image: ImageAsset;
   detail: { title: string; note: string; position: string };
+  products: string[];
 };
 
-export function FamilySpecimen({ slug, image, detail }: Props) {
-  const [closeUp, setCloseUp] = useState(false);
+export function FamilySpecimen({ slug, image, products }: Props) {
   const [drawing, setDrawing] = useState(50);
-  const compare = slug === "castings-forgings" && !closeUp;
+  const compare = slug === "castings-forgings";
   return (
     <div className="specimen-inspector">
       <ViewTransition name={`specimen-${slug}`} share="specimen-transfer" default="none">
@@ -25,12 +25,10 @@ export function FamilySpecimen({ slug, image, detail }: Props) {
           <div className="family-photo-window">
             <Image
               src={image.src}
-              alt={closeUp ? detail.title : image.alt}
+              alt={image.alt}
               width={image.width}
               height={image.height}
               loading="eager"
-              className={closeUp ? "specimen-enlarged" : undefined}
-              style={{ transformOrigin: detail.position }}
             />
             {compare && (
               <>
@@ -65,9 +63,6 @@ export function FamilySpecimen({ slug, image, detail }: Props) {
               </>
             )}
           </div>
-          <figcaption>
-            {closeUp ? detail.title : compare ? "Drawing / finished housing" : image.shotBrief}
-          </figcaption>
           {IMAGE_PROTECTION_ENABLED && (
             <span className="specimen-credit" aria-hidden="true">
               {IMAGE_WATERMARK_TEXT}
@@ -75,26 +70,11 @@ export function FamilySpecimen({ slug, image, detail }: Props) {
           )}
         </figure>
       </ViewTransition>
-      <div className="specimen-toolbar">
-        <div>
-          <span className="specimen-legend">Illustrative component</span>
-          <p aria-live="polite">
-            {closeUp
-              ? detail.note
-              : compare
-                ? "Drag across the housing to compare its drawing with the finished part."
-                : image.alt}
-          </p>
-        </div>
-        <div className="specimen-switch" role="group" aria-label="Component photograph view">
-          <button type="button" aria-pressed={!closeUp} onClick={() => setCloseUp(false)}>
-            {slug === "castings-forgings" ? "Compare drawing" : "Full part"}
-          </button>
-          <button type="button" aria-pressed={closeUp} onClick={() => setCloseUp(true)}>
-            Inspect detail
-          </button>
-        </div>
-      </div>
+      <aside className="specimen-scope">
+        <p className="specimen-scope-label">Component scope</p>
+        <h2>What we source in this family</h2>
+        <ul>{products.map((product, index) => <li key={product}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{product}</span></li>)}</ul>
+      </aside>
     </div>
   );
 }

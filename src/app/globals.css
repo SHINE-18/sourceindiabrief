@@ -154,6 +154,19 @@
     transparent 7px
   );
 }
+@media (prefers-reduced-motion: no-preference) {
+  .section-cut-moving {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(25, 29, 27, 0.42) 0 2px,
+      transparent 2px 9px
+    );
+    animation: section-cut-drift 0.55s linear infinite;
+  }
+}
+@keyframes section-cut-drift {
+  to { background-position: 12.728px 0; }
+}
 
 .blueprint-photo-grade {
   filter: grayscale(16%) contrast(1.06) saturate(0.88) brightness(0.94);
@@ -655,5 +668,112 @@
   }
   .inspection-detail {
     animation: enter-heading 0.35s ease-out;
+  }
+}
+
+/* Stacked book / paper folio pages for RfqForm (stepped bottom + right edges) */
+.rfq-folio-book {
+  position: relative;
+  transition: padding 240ms ease;
+}
+.rfq-folio-book[data-step="1"] {
+  padding-right: 20px;
+  padding-bottom: 58px;
+}
+.rfq-folio-book[data-step="2"] {
+  padding-right: 10px;
+  padding-bottom: 30px;
+}
+.rfq-folio-top {
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(15, 22, 18, 0.06);
+}
+.rfq-folio-sheet {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid #d5d3c8;
+  border-radius: 4px;
+  padding: 0 1.25rem 0.48rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--paper-steel);
+  pointer-events: none;
+}
+.rfq-folio-sheet > span:first-child {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-paper);
+}
+.rfq-sheet-next {
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 29px;
+  background: #f5f4ec;
+  box-shadow: 0 4px 12px rgba(15, 22, 18, 0.045);
+}
+.rfq-sheet-last {
+  z-index: 1;
+  top: 20px;
+  left: 20px;
+  right: 0;
+  bottom: 0;
+  background: #ecebe2;
+  box-shadow: 0 4px 10px rgba(15, 22, 18, 0.04);
+}
+.rfq-folio-book[data-step="2"] .rfq-sheet-last {
+  top: 10px;
+  left: 10px;
+  right: 0;
+  bottom: 0;
+  background: #f5f4ec;
+}
+@keyframes rfq-page-lift {
+  from {
+    opacity: 0.35;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rfq-folio-step {
+    animation: rfq-page-lift 0.38s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+  }
+}
+@media (max-width: 640px) {
+  .rfq-folio-book[data-step="1"] {
+    padding-right: 12px;
+    padding-bottom: 50px;
+  }
+  .rfq-folio-book[data-step="2"] {
+    padding-right: 6px;
+    padding-bottom: 26px;
+  }
+  .rfq-sheet-next {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 25px;
+  }
+  .rfq-sheet-last {
+    top: 12px;
+    left: 12px;
+  }
+  .rfq-folio-book[data-step="2"] .rfq-sheet-last {
+    top: 6px;
+    left: 6px;
+  }
+  .rfq-folio-sheet > span:last-child {
+    display: none;
   }
 }

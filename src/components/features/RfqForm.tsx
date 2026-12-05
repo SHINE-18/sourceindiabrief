@@ -463,9 +463,10 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
 
   return (
     <div data-step={step} className={embedded ? "embedded-rfq" : "grid grid-cols-1 gap-8 lg:grid-cols-12"}>
-      {/* Main Form Column */}
+      {/* Main Form Column (Stacked Folio Book) */}
       <div className="lg:col-span-8">
-        <Card variant="paper" className="bg-white p-4 sm:p-8 lg:p-10">
+        <div className="rfq-folio-book" data-step={step}>
+          <Card variant="paper" className="rfq-folio-top bg-white p-4 sm:p-8 lg:p-10">
           {/* 3-Step Progress Bar */}
           <div ref={stepsRef} tabIndex={-1} role="group" aria-label="RFQ submission steps" className="mb-8 scroll-mt-24">
             <div className="grid grid-cols-3 gap-2">
@@ -544,7 +545,7 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
 
             {/* STEP 1: ABOUT YOU */}
             {step === 1 ? (
-              <div className="space-y-5">
+              <div key="rfq-page-1" className="rfq-folio-step space-y-5">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-paper-ink">About you</h2>
                   <p className="mt-1 text-sm text-paper-steel">
@@ -678,7 +679,7 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
 
             {/* STEP 2: REQUIREMENT */}
             {step === 2 ? (
-              <div className="space-y-6">
+              <div key="rfq-page-2" className="rfq-folio-step space-y-6">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-paper-ink">
                     Component Requirement
@@ -895,7 +896,7 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
 
             {/* STEP 3: FILES & CONFIRM */}
             {step === 3 ? (
-              <div className="space-y-6">
+              <div key="rfq-page-3" className="rfq-folio-step space-y-6">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-paper-ink">
                     Drawings, NDA &amp; Confirmation
@@ -1077,6 +1078,21 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
             ) : null}
           </form>
         </Card>
+          {step < 3 ? (
+            <>
+              {step === 1 ? (
+                <div className="rfq-folio-sheet rfq-sheet-next" aria-hidden="true">
+                  <span>Page 02 · Requirement</span>
+                  <span>Categories, tolerances &amp; quantities</span>
+                </div>
+              ) : null}
+              <div className="rfq-folio-sheet rfq-sheet-last" aria-hidden="true">
+                <span>Page 03 · Files &amp; review</span>
+                <span>CAD drawings, NDA &amp; confirm</span>
+              </div>
+            </>
+          ) : null}
+        </div>
       </div>
 
       {/* Right Rail: Quality Meter */}

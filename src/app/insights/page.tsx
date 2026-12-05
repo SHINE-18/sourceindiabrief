@@ -1,7 +1,5 @@
 import { PageOpening } from "@/components/layout/PageOpening";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Rss } from "lucide-react";
 import { PartLabel } from "@/components/blueprint/PartLabel";
 import { InsightsListingClient } from "@/components/features/InsightsListingClient";
 import { NewsletterForm } from "@/components/features/NewsletterForm";
@@ -23,13 +21,9 @@ export default function InsightsPage() {
         label="Insights"
         title="Sourcing notes."
         summary="Practical technical guidance for procurement managers and design engineers sourcing castings, machined parts, wear components and assemblies from India."
-        image="/images/helical-gearset.jpg"
-        imageAlt="Close inspection of a machined helical gearset"
-      >
-        <Link href="/insights/feed.xml">
-          <Rss size={15} aria-hidden="true" /> RSS feed
-        </Link>
-      </PageOpening>
+        image="/images/editorial/sourcing-notes-hero.webp"
+        imageAlt="Machined component, engineering drawing and caliper on a workshop desk"
+      />
 
       <section className="site-width py-16 md:py-20 space-y-16">
         <InsightsListingClient posts={posts} />

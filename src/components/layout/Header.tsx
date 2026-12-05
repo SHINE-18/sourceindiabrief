@@ -17,7 +17,7 @@ const directory = [
 
 const overview = "/images/menu/overview.webp";
 const previews = new Map(directory.map(({ href }) => [
-  href, href === "/" || href === "/submit-rfq" ? overview : `/images/menu${href}.webp`,
+  href, href === "/" ? overview : href === "/submit-rfq" ? "/images/menu/submit-rfq-v2.webp" : `/images/menu${href}.webp`,
 ] as const));
 const photographs = Array.from(new Set(previews.values()));
 

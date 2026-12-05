@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock, Search } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import { Tag } from "@/components/ui/Tag";
 import type { InsightCategory, InsightPost } from "@/content/types";
 import { sourcingNotes } from "@/content/sourcing-notes";
 import { cn } from "@/lib/cn";
@@ -97,14 +96,7 @@ export function InsightsListingClient({ posts }: { posts: InsightPost[] }) {
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((post) => (
-            <Card key={post.slug} variant="paper" cornerMarks hoverable className="flex flex-col p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Tag variant="paper">{post.category}</Tag>
-                {post.status === "draft" ? (
-                  <Tag variant="paper">DEV DRAFT</Tag>
-                ) : null}
-              </div>
-
+            <Card key={post.slug} variant="paper" cornerMarks hoverable className="insight-card flex flex-col p-6">
               <h2 className="mt-4 font-display text-xl font-bold text-paper-ink leading-snug">
                 <Link href={`/insights/${post.slug}`} className="hover:text-accent-paper transition-colors">
                   {post.title}

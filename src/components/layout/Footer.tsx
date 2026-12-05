@@ -13,7 +13,7 @@ const groups = [
     label: "Capabilities",
     links: capabilities.map(({ title }) => [
       title,
-      `/services#${title.toLowerCase().replaceAll(" ", "-")}`,
+      `/#capability-${title.toLowerCase().replaceAll(" ", "-")}`,
     ]),
   },
   {

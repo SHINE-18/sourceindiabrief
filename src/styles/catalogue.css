@@ -37,6 +37,13 @@
 .archive-body {
   padding-bottom: 4rem;
 }
+.catalogue-routing .blueprint-grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(25, 29, 27, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 29, 27, 0.15) 1px, transparent 1px),
+    linear-gradient(to right, rgba(25, 29, 27, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 29, 27, 0.065) 1px, transparent 1px);
+}
 .archive-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -57,9 +64,29 @@
   gap: clamp(1.5rem, 3vw, 3rem);
 }
 .family-card {
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
+}
+.family-details-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.family-details-link:is(:hover, :focus-visible) {
+  background: var(--brass);
 }
 .family-cover {
   display: block;
@@ -76,10 +103,17 @@
   color: var(--accent-2-paper);
 }
 .family-card h3 {
-  margin-top: 0.25rem;
+  margin-top: 1rem;
   font-size: clamp(1.18rem, 1.75vw, 1.7rem);
   font-weight: 600;
   line-height: 1.25;
+}
+.family-card h3 a {
+  text-decoration: none;
+}
+.family-card h3 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .family-card p {
   margin-block: 0.5rem 0.75rem;

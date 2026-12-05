@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowUpRight, ChevronDown, Check } from "lucide-react";
+import { ViewTransition, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AddToRfqButton } from "./AddToRfqButton";
 import type { CategoryItem, CategorySlug, IndustryItem } from "@/content/types";
 import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
@@ -26,6 +27,17 @@ export function CapabilityIndex({
   );
   const family = matches.find((item) => item.slug === selected) ?? matches[0];
   const tablist = useRef<HTMLDivElement>(null);
+  const filter = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeFilter(event: PointerEvent) {
+      if (filter.current && !filter.current.contains(event.target as Node)) {
+        filter.current.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", closeFilter);
+    return () => document.removeEventListener("pointerdown", closeFilter);
+  }, []);
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const nextIndex = {
@@ -56,27 +68,53 @@ export function CapabilityIndex({
             <p>
               Browse the part families, see what each covers and find the details needed for a
               quotation.{" "}
-              <Link href="/what-we-source" className="line-link">
-                Full catalogue
+              <Link href="/what-we-source" className="line-link catalogue-link">
+                <span className="menu-reel">
+                  <span>Full catalogue</span>
+                  <span aria-hidden="true">Full catalogue</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} />
               </Link>
             </p>
           </header>
           <div className="catalog-spread">
             <div className="family-file">
               <div className="application-filter">
-                <label htmlFor="sector">Industry</label>
-                <select
-                  id="sector"
-                  value={industry}
-                  onChange={(event) => setIndustry(event.target.value)}
+                <span id="sector-label" className="sr-only">Industry</span>
+                <details
+                  className="industry-filter"
+                  ref={filter}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape" && filter.current?.open) {
+                      filter.current.open = false;
+                      filter.current.querySelector("summary")?.focus();
+                    }
+                  }}
                 >
-                  <option value="">All industries</option>
-                  {sectors.map((s) => (
-                    <option key={s.slug} value={s.slug}>
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
+                  <summary aria-labelledby="sector-label sector-value">
+                    <span id="sector-value">{sectors.find((sector) => sector.slug === industry)?.title ?? "All industries"}</span>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <div className="industry-filter-options" role="group" aria-labelledby="sector-label">
+                    {[{ slug: "", title: "All industries" }, ...sectors].map((sector) => (
+                      <button
+                        key={sector.slug}
+                        type="button"
+                        aria-pressed={industry === sector.slug}
+                        onClick={() => {
+                          setIndustry(sector.slug);
+                          if (filter.current) {
+                            filter.current.open = false;
+                            filter.current.querySelector("summary")?.focus();
+                          }
+                        }}
+                      >
+                        {sector.title}
+                        {industry === sector.slug && <Check size={16} aria-hidden="true" />}
+                      </button>
+                    ))}
+                  </div>
+                </details>
                 <span className="micro" role="status">
                   {matches.length} {matches.length === 1 ? "family" : "families"}
                 </span>
@@ -153,11 +191,13 @@ export function CapabilityIndex({
                     <p>{family.quotationInputs}</p>
                   </details>
                   <div className="specimen-links">
-                    <Link className="line-link" href={`/submit-rfq?category=${family.slug}`}>
-                      Request a quote
+                    <Link className="line-link catalogue-link" href={`/submit-rfq?category=${family.slug}`}>
+                      <span className="menu-reel"><span>Request a quote</span><span aria-hidden="true">Request a quote</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
                     </Link>
-                    <Link className="line-link" href={`/what-we-source/${family.slug}`}>
-                      Explore this family
+                    <Link className="line-link catalogue-link" href={`/what-we-source/${family.slug}`}>
+                      <span className="menu-reel"><span>Explore this family</span><span aria-hidden="true">Explore this family</span></span>
+                    <ArrowUpRight aria-hidden="true" size={18} />
                     </Link>
                     <AddToRfqButton
                       id={`cat-${family.slug}`}

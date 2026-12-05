@@ -38,7 +38,7 @@ export function SectionCut({ variant = "strip", className }: SectionCutProps) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none h-2.5 w-full section-cut-hatch border-y border-line",
+        "pointer-events-none h-2.5 w-full section-cut-hatch section-cut-moving border-y border-line",
         className
       )}
     />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageOpening } from "@/components/layout/PageOpening";
-import { CapabilitiesList } from "@/components/features/CapabilitiesList";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -14,20 +13,26 @@ export default function ServicesOverviewPage() {
   return (
     <main id="main-content">
       <PageOpening
-        label="Capabilities"
+        label="Services"
         title="From engineering intent to dependable industrial supply."
         summary="We combine technical understanding, supplier access and procurement discipline to make complex sourcing simpler."
-        image="/images/operations/machining.webp"
-        imageAlt="Cutting tool finishing a stepped steel shaft"
+        image="/images/operations/services-hero.webp"
+        imageAlt="A ruby-tipped CMM probe touching down on a machined steel bearing housing beside a bevel gear and vernier caliper on a granite inspection plate"
       />
-      <div className="site-width service-files">
-        <CapabilitiesList />
-        {services.map((svc) => (
+      <section className="site-width service-files" aria-labelledby="service-scope-heading">
+        <header className="service-files-heading">
+          <h2 id="service-scope-heading" className="opening-label">
+            Our services
+          </h2>
+        </header>
+        {services.map((svc, idx) => (
           <article className="service-file" key={svc.slug}>
             <div>
-              <p className="opening-label">{svc.code}</p>
               <h2>
                 <Link href={`/services/${svc.slug}`}>{svc.title}</Link>
+                <span className="service-number" aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}.
+                </span>
               </h2>
             </div>
             <div>
@@ -41,7 +46,11 @@ export default function ServicesOverviewPage() {
             </div>
           </article>
         ))}
-      </div>
+      </section>
+      <section className="site-width service-contact" aria-label="Contact">
+        <h2>Let’s discuss what you need to build, source or manufacture.</h2>
+        <Link href="/contact">Start a conversation →</Link>
+      </section>
     </main>
   );
 }

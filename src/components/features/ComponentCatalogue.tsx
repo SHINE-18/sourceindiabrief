@@ -53,18 +53,14 @@ export function ComponentCatalogue() {
                       />
                     </Link>
                   </ViewTransition>
-                  <small>{cat.code}</small>
+                  <Link href={href} className="family-details-link" aria-label={`View details for ${cat.title}`}>
+                    View details <span aria-hidden="true">↗</span>
+                  </Link>
                   <h3>
                     <Link href={href}>{cat.title}</Link>
                   </h3>
                   <p>{cat.summary}</p>
-                  {cat.quotationInputs && (
-                    <p className="family-inputs">
-                      <strong>For quotation</strong> {cat.quotationInputs}
-                    </p>
-                  )}
                   <div className="family-actions">
-                    <Link href={href}>Specs</Link>
                     <Link href={`/submit-rfq?category=${cat.slug}`}>Quote</Link>
                     <AddToRfqButton
                       id={`cat-${cat.slug}`}

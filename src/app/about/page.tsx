@@ -43,13 +43,13 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" className="about-page flex-1">
       <PageOpening
         label="About Source In India"
         title="Connecting global ambition with Indian manufacturing strength."
         summary="We help global businesses source with confidence through engineering expertise, carefully selected manufacturing partners and disciplined procurement."
-        image="/images/editorial/about.webp"
-        imageAlt="Two engineers examining a machined housing at a workshop bench"
+        image="/images/editorial/about-factory-gallery.webp"
+        imageAlt="Two people in hard hats overlooking a sunlit factory hall from a gallery"
       />
       <section className="site-width py-16 md:py-20 space-y-14">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
