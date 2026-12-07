@@ -235,8 +235,41 @@ body:has(.site-directory[open]) {
   background: var(--brass);
   color: #211a0e;
 }
+.control-dock {
+  isolation: isolate;
+}
+.control-dock::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px 3px 3px 44%;
+  border-radius: 3px;
+  background: var(--brass);
+  transition: inset 420ms cubic-bezier(.22, 1, .36, 1), border-radius 420ms ease;
+}
+.control-dock .dock-rfq {
+  background: transparent;
+  transition: color 250ms ease;
+}
+.control-dock:has(.index-toggle:is(:hover, :focus-visible))::before {
+  inset: 3px 56% 3px 3px;
+  border-radius: 3px;
+}
+.control-dock:has(.index-toggle:is(:hover, :focus-visible)) .index-toggle {
+  background: transparent;
+  color: #211a0e;
+}
+.control-dock:has(.index-toggle:is(:hover, :focus-visible)) .dock-rfq {
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-dock::before,
+  .control-dock .dock-rfq {
+    transition: none;
+  }
+}
 .dock-rfq:hover {
-  background: var(--accent-hover);
+  background: transparent;
 }
 .dock-rfq span {
   padding-inline: 0.4em;
@@ -265,7 +298,9 @@ body:has(.site-directory[open]) {
 }
 .inner-mast > div {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  width: min(1560px, calc(100% - 2 * var(--gutter)));
+  padding-top: 29px;
   min-height: 96px;
 }
 .workshop-footer {
@@ -827,6 +862,7 @@ body:has(.page-opening) .control-dock {
   }
   .inner-mast > div {
     min-height: 80px;
+    padding-top: 21px;
   }
 }
 @media (max-width: 700px) {
@@ -835,6 +871,7 @@ body:has(.page-opening) .control-dock {
   }
   .inner-mast > div {
     min-height: 64px;
+    padding-top: 16px;
   }
   .control-dock {
     inset: auto 0 0;

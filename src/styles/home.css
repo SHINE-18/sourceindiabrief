@@ -256,7 +256,10 @@
 }
 .welder-brand {
   position: absolute;
-  top: clamp(22px, 2.6vw, 42px);
+  top: 29px;
+}
+@media (min-width: 701px) and (max-width: 820px) {
+  .welder-brand { top: 21px; }
 }
 .welder-copy {
   max-width: min(50%, 790px);
@@ -1766,12 +1769,16 @@
   transform: none;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .workshop .sector-card > img {
-    transition: filter 0.3s ease;
+  .workshop .sector-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 110px at var(--reveal-x, 50%) var(--reveal-y, 50%), transparent 10%, rgba(17, 22, 19, .27) 100%);
+    opacity: 0;
+    transition: opacity .25s ease;
   }
-  .workshop .sector-card:hover > img {
-    filter: brightness(1.08);
-  }
+  .workshop .sector-image:hover::after { opacity: 1; }
   .workshop .capabilities-list li svg {
     transition: transform 0.25s ease;
   }
@@ -1800,7 +1807,8 @@
   color: #0b2340;
 }
 .workshop .sector-card:nth-child(n+4) { grid-column: span 3; }
-.workshop .sector-card > img {
+.workshop .sector-image { position: relative; }
+.workshop .sector-image img {
   display: block;
   width: 100%;
   height: clamp(120px, 13vw, 182px);
@@ -1825,7 +1833,7 @@
 @media (max-width: 760px) {
   .workshop .sector-cards { grid-template-columns: 1fr; }
   .workshop .sector-cards .sector-card { grid-column: auto; }
-  .workshop .sector-card > img { height: auto; aspect-ratio: 3 / 1; }
+  .workshop .sector-image img { height: auto; aspect-ratio: 3 / 1; }
 }
 
 .workshop .service-spread.capability-overview {

@@ -4,6 +4,7 @@ import { ArrowUpRight, Building2, CarFront, Layers, Settings, UtilityPole } from
 import { Logo } from "@/components/ui/Logo";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
 import { HeroSlideshow } from "@/components/features/HeroSlideshow";
+import { IndustryImage } from "@/components/features/IndustryImage";
 import { ScrollRevealObserver } from "@/components/features/ScrollRevealObserver";
 
 import { categories } from "@/content/categories";
@@ -95,7 +96,7 @@ export default function HomePage() {
           <div className="sector-cards">
             {industryCards.map(({ title, summary, photo, icon: Icon }) => (
               <article className="sector-card" key={photo}>
-                <Image src={`/images/industry-cards/${photo}.webp`} alt="" width={560} height={200} />
+                <IndustryImage src={`/images/industry-cards/${photo}.webp`} />
                 <div className="sector-card-copy">
                   <Icon aria-hidden="true" strokeWidth={1.5} />
                   <div>

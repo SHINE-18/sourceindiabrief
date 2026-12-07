@@ -21,11 +21,13 @@ export function Logo({
   onClick,
 }: LogoProps) {
   const inner = (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <Image src="/images/brand-mark.png" alt="" width={40} height={40} className={cn("shrink-0 object-contain", variant === "paper" && "rounded-[3px] bg-ink p-1", size === "sm" ? "h-8 w-8" : "h-10 w-10")} />
+    <span className={cn("brand-logo inline-flex items-center gap-2.5 select-none", className)}>
+      <span className="brand-logo-mark">
+        <Image src="/images/brand-mark.png" alt="" width={40} height={40} className={cn("shrink-0 object-contain", variant === "paper" && "rounded-[3px] bg-ink p-1", size === "sm" ? "h-8 w-8" : "h-10 w-10")} />
+      </span>
       <span
         className={cn(
-          "border-l border-accent/70 pl-2.5 font-sans font-semibold uppercase tracking-[0.12em] leading-tight",
+          "brand-logo-text border-l border-accent/70 pl-2.5 font-sans font-semibold uppercase tracking-[0.12em] leading-tight",
           size === "sm" ? "text-xs" : "text-sm",
           variant === "paper" ? "text-paper-ink" : "text-text"
         )}

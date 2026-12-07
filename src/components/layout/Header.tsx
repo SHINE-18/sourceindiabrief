@@ -19,7 +19,7 @@ const overview = "/images/menu/overview.webp";
 const previews = new Map(directory.map(({ href }) => [
   href, href === "/" ? overview : href === "/submit-rfq" ? "/images/menu/submit-rfq-v2.webp" : `/images/menu${href}.webp`,
 ] as const));
-const photographs = Array.from(new Set(previews.values()));
+const photographs = Array.from(new Set([overview, ...previews.values()]));
 
 export function Header() {
   const pathname = usePathname();
@@ -45,7 +45,7 @@ export function Header() {
         </header>
       )}
       <nav
-        className={`control-dock${pathname === "/" ? " home-menu" : ""}`}
+        className="control-dock"
         aria-label="Site controls"
       >
         <button
@@ -59,12 +59,10 @@ export function Header() {
           <Menu size={20} strokeWidth={1.6} aria-hidden="true" />
           Menu
         </button>
-        {pathname !== "/" && (
-          <Link href="/submit-rfq" className="dock-rfq">
-            Submit RFQ
-            {count > 0 && <span aria-label={`${count} items in your RFQ basket`}>{count}</span>}
-          </Link>
-        )}
+        <Link href="/submit-rfq" className="dock-rfq">
+          Submit RFQ
+          {count > 0 && <span aria-label={`${count} items in your RFQ basket`}>{count}</span>}
+        </Link>
       </nav>
       <noscript>
         <nav className="site-width static-directory" aria-label="Page directory">

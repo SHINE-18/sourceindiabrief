@@ -45,8 +45,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Wear & Consumable Components",
         whyItMatters:
           "Austenitic manganese steel castings (ASTM A128) require proper water quenching and flatness on mounting backs to prevent bolt shear under shock impact.",
-        x: 245,
-        y: 165,
+        x: 125,
+        y: 205,
       },
       {
         id: "toggle-pitman",
@@ -56,8 +56,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Castings & Forgings",
         whyItMatters:
           "The cast/forged pitman carries extreme cyclic compressive load while the toggle plate serves as a calibrated mechanical safety fuse against uncrushable tramp iron.",
-        x: 295,
-        y: 255,
+        x: 235,
+        y: 315,
       },
       {
         id: "flywheel",
@@ -67,8 +67,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Castings & Forgings",
         whyItMatters:
           "Heavy grey or ductile iron castings must be statically/dynamically balanced with taper-lock or keyed hub concentricity to avoid bearing vibration.",
-        x: 435,
-        y: 190,
+        x: 400,
+        y: 100,
       },
       {
         id: "eccentric-shaft",
@@ -78,8 +78,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Precision Machining",
         whyItMatters:
           "Forged alloy steel (42CrMo4) CNC-turned and ground to tight bearing journal run-out and ultrasonic soundness tolerances.",
-        x: 335,
-        y: 145,
+        x: 255,
+        y: 105,
       },
       {
         id: "main-frame",
@@ -89,7 +89,7 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Engineered Fabrications",
         whyItMatters:
           "Box-section structural plate weldment requiring full-penetration qualified welds, stress relieving, and post-weld line boring of bearing seats.",
-        x: 165,
+        x: 50,
         y: 240,
       },
       {
@@ -100,8 +100,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Power Transmission",
         whyItMatters:
           "Multi-groove sheaves matched to flywheel drive inertia alongside sheet-metal safety guarding built to maintenance access specs.",
-        x: 505,
-        y: 225,
+        x: 510,
+        y: 210,
       },
       {
         id: "hydraulic-css",
@@ -111,8 +111,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Hydraulics & Pneumatics",
         whyItMatters:
           "High-pressure wedge cylinders and power pack maintain closed-side setting (CSS) under load with bench-tested zero-leak seals.",
-        x: 375,
-        y: 300,
+        x: 430,
+        y: 310,
       },
       {
         id: "control-panel",
@@ -122,8 +122,8 @@ const machines: MachineDefinition[] = [
         categoryLabel: "Electrical & Automation",
         whyItMatters:
           "IP-rated motor starter, interlocks, lube pressure monitoring, and emergency-stop logic tested under powered FAT before dispatch.",
-        x: 560,
-        y: 135,
+        x: 595,
+        y: 230,
       },
     ],
   },
@@ -225,38 +225,6 @@ const machines: MachineDefinition[] = [
   },
 ];
 
-function JawCrusherSchematic() {
-  return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      {/* Main Frame base & hopper */}
-      <path
-        d="M110 295 L110 130 L175 100 L195 250 L285 275 L395 295 L425 320 L110 320 Z"
-        fill="rgba(39,42,40,0.35)"
-        stroke="var(--steel)"
-        strokeWidth="1.6"
-      />
-      {/* Fixed Jaw */}
-      <path d="M180 110 L215 110 L235 235 L198 235 Z" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
-      {/* Swing Jaw & Pitman */}
-      <path d="M260 115 L320 115 L295 245 L252 245 Z" fill="rgba(228,183,157,0.12)" stroke="var(--accent-2)" strokeWidth="1.6" />
-      {/* Toggle plate & hydraulic wedge */}
-      <line x1="285" y1="245" x2="365" y2="290" stroke="var(--text)" strokeWidth="2.5" />
-      <rect x="355" y="280" width="52" height="28" fill="none" stroke="var(--accent-2)" strokeWidth="1.4" />
-      {/* Eccentric shaft */}
-      <circle cx="335" cy="145" r="24" fill="var(--ink)" stroke="var(--text)" strokeWidth="1.8" />
-      {/* Flywheel */}
-      <circle cx="435" cy="190" r="62" fill="rgba(25,28,27,0.6)" stroke="var(--text)" strokeWidth="1.8" />
-      <circle cx="435" cy="190" r="46" fill="none" stroke="var(--accent-2)" strokeWidth="1" strokeDasharray="6 4" />
-      <circle cx="435" cy="190" r="14" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-      {/* Drive pulley & guard */}
-      <rect x="490" y="195" width="38" height="62" rx="4" fill="none" stroke="var(--steel)" strokeWidth="1.4" />
-      {/* Control cabinet */}
-      <rect x="538" y="95" width="52" height="82" fill="rgba(25,28,27,0.75)" stroke="var(--accent-2)" strokeWidth="1.4" />
-      <line x1="548" y1="115" x2="580" y2="115" stroke="var(--accent)" strokeWidth="1.5" />
-    </g>
-  );
-}
-
 function BeltConveyorSchematic() {
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
@@ -355,7 +323,7 @@ export function MachineExplorer() {
               <span>{activeMachine.subtitle}</span>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-ink">
+            <div className="relative aspect-[16/10] w-full bg-ink" style={activeMachine.id === "jaw-crusher" ? { backgroundImage: "url('/images/editorial/jaw-crusher-assembly.webp')", backgroundSize: "100% 100%" } : undefined}>
               <svg
                 role="img"
                 aria-label={`${activeMachine.title} component schematic`}
@@ -372,11 +340,8 @@ export function MachineExplorer() {
                     />
                   </pattern>
                 </defs>
-                <rect width="640" height="400" fill="url(#explorer-grid)" />
-                {activeMachine.id === "jaw-crusher" ? (
-                  <JawCrusherSchematic />
-                ) : (
-                  <BeltConveyorSchematic />
+                {activeMachine.id === "belt-conveyor" && (
+                  <><rect width="640" height="400" fill="url(#explorer-grid)" /><BeltConveyorSchematic /></>
                 )}
                 <g className="inspection-reticle" style={{ transform: `translate(${selectedHotspot.x}px, ${selectedHotspot.y}px)` }}>
                   <circle r="29" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 5" />

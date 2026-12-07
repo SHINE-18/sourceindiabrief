@@ -16,36 +16,28 @@ export interface HeroSlide {
 
 const SLIDES: HeroSlide[] = [
   {
-    src: "/images/hero/foundry.webp",
-    alt: "Molten metal pouring cleanly from an overhead foundry ladle into sand moulds",
-    label: "Foundry & Pour",
-    width: 1536,
-    height: 864,
-    objectPosition: "52% 45%",
+    src: "/images/hero/hero-people.webp",
+    alt: "A manufacturing professional looking across a sunlit factory hall",
+    label: "Manufacturing",
+    width: 1774,
+    height: 887,
+    objectPosition: "72% center",
   },
   {
-    src: "/images/hero/machining.webp",
-    alt: "Multi-axis CNC machining turning a precision alloy steel shaft",
-    label: "CNC Machining",
-    width: 1024,
-    height: 1024,
-    objectPosition: "50% 42%",
+    src: "/images/hero/hero-collaboration.webp",
+    alt: "Two colleagues reviewing a drawing together",
+    label: "Collaboration",
+    width: 1774,
+    height: 887,
+    objectPosition: "72% center",
   },
   {
-    src: "/images/hero/welding.webp",
-    alt: "A welder guiding a torch along a heavy structural steel frame on the shop floor",
-    label: "Heavy Fabrication",
-    width: 1024,
-    height: 1024,
-    objectPosition: "48% 38%",
-  },
-  {
-    src: "/images/hero/plant.webp",
-    alt: "Bright export-ready Indian machinery and assembly bay with overhead cranes",
-    label: "Assembly & Export",
-    width: 1536,
-    height: 864,
-    objectPosition: "55% 48%",
+    src: "/images/hero/hero-global.webp",
+    alt: "A container ship at a port at sunset",
+    label: "Global supply",
+    width: 1774,
+    height: 887,
+    objectPosition: "75% center",
   },
 ];
 
@@ -60,7 +52,7 @@ export function HeroSlideshow() {
     }
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % SLIDES.length);
-    }, 3000);
+    }, 6500);
     return () => window.clearInterval(timer);
   }, [paused]);
 
