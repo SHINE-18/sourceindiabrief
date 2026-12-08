@@ -53,7 +53,7 @@ export function Footer() {
               <h2>{label}</h2>
               {links.map(([name, href]) => (
                 <Link key={href} href={href}>
-                  {name}
+                  <span className="menu-reel"><span>{name}</span><span aria-hidden="true">{name}</span></span>
                 </Link>
               ))}
             </nav>

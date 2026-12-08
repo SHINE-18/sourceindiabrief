@@ -196,6 +196,12 @@ body:has(.site-directory[open]) {
   .directory-content a:is(:hover, :focus-visible) .menu-reel > span + span {
     animation: quote-in 0.18s ease-out both;
   }
+  .footer-directory nav a:is(:hover, :focus-visible) .menu-reel > span {
+    animation: quote-out 0.18s ease-out both;
+  }
+  .footer-directory nav a:is(:hover, :focus-visible) .menu-reel > span + span {
+    animation: quote-in 0.18s ease-out both;
+  }
 }
 @keyframes directory-roll {
   to {
@@ -331,13 +337,16 @@ body:has(.site-directory[open]) {
   grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
   gap: 2rem;
   padding-block: clamp(1.8rem, 3.5vw, 3.5rem);
-  border-top: 1px solid var(--dark-rule);
 }
 .footer-directory::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   height: 6px;
+  border-top: 1px solid var(--dark-rule);
   background: repeating-linear-gradient(90deg, #848a76 0 1px, transparent 1px 16px);
   background-size: 16px 100%;
   opacity: 0.55;
