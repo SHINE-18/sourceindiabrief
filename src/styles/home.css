@@ -177,7 +177,8 @@
     opacity 0.85s ease,
     visibility 0s;
 }
-.welder-photo img {
+.welder-photo img,
+.welder-photo video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -277,7 +278,7 @@
 }
 .welder-copy p {
   max-width: 34ch;
-  margin: clamp(1.3rem, 2vw, 2rem) 0;
+  margin: clamp(1.3rem, 2vw, 2rem) 0 clamp(1.3rem, 2vw, 2rem) 0.2rem;
   color: #e0e2d9;
   font-size: clamp(1rem, 1.25vw, 1.25rem);
   line-height: 1.55;
@@ -285,6 +286,7 @@
 .workshop .welder-copy .button {
   border-radius: 2rem;
   gap: 1rem;
+  margin-left: 0.2rem;
 }
 .workshop .assembly-invitation {
   display: block;
@@ -395,7 +397,7 @@
   }
   .welder-copy p {
     color: var(--subtle);
-    margin: 1.1rem 0 1.3rem;
+    margin: 1.1rem 0 1.3rem 0.2rem;
   }
   .workshop .assembly-invitation {
     background: #e9e9df;

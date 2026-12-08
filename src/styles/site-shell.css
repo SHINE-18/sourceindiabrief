@@ -34,6 +34,7 @@
   background: #343a32;
 }
 .site-directory {
+  scrollbar-width: none;
   position: fixed;
   inset: 0;
   width: min(900px, 90vw);
@@ -43,11 +44,12 @@
   margin: auto;
   border: 1px solid var(--dark-rule);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #848e80 var(--graphite);
   scroll-padding-top: 6rem;
   color: var(--chalk);
   background: var(--graphite);
+}
+.site-directory::-webkit-scrollbar {
+  display: none;
 }
 .site-directory::backdrop {
   background: rgba(9, 13, 10, 0.76);
@@ -102,7 +104,7 @@ body:has(.site-directory[open]) {
   letter-spacing: -0.06em;
 }
 .directory-content {
-  padding: clamp(24px, 3vw, 48px);
+  padding: clamp(12px, 2.5dvh, 32px) clamp(24px, 3vw, 48px);
 }
 .directory-content header {
   position: sticky;
@@ -114,10 +116,10 @@ body:has(.site-directory[open]) {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(4px, 1.5dvh, 16px);
 }
 .directory-content h2 {
-  font-size: clamp(2.7rem, 4vw, 4.2rem);
+  font-size: clamp(2rem, 7dvh, 4.2rem);
 }
 .close-index {
   display: grid;
@@ -132,8 +134,8 @@ body:has(.site-directory[open]) {
 }
 .directory-content nav a {
   border-top: 1px solid var(--dark-rule);
-  padding: 8px 0;
-  min-height: 44px;
+  padding: 4px 0;
+  min-height: clamp(36px, 6.6dvh, 56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -251,11 +253,11 @@ body:has(.site-directory[open]) {
   inset: 3px 3px 3px 44%;
   border-radius: 3px;
   background: var(--brass);
-  transition: inset 420ms cubic-bezier(.22, 1, .36, 1), border-radius 420ms ease;
+  transition: inset 750ms cubic-bezier(.22, 1, .36, 1), border-radius 750ms ease;
 }
 .control-dock .dock-rfq {
   background: transparent;
-  transition: color 250ms ease;
+  transition: color 400ms ease;
 }
 .control-dock:has(.index-toggle:is(:hover, :focus-visible))::before {
   inset: 3px 56% 3px 3px;
@@ -910,7 +912,7 @@ body:has(.page-opening) .control-dock {
     display: none;
   }
   .directory-content {
-    padding: 1.4rem;
+    padding: clamp(12px, 2dvh, 22px) 1.4rem;
   }
   .directory-content header {
     margin-bottom: 1rem;
