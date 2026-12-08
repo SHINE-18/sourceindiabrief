@@ -14,7 +14,7 @@ export function HeroSlideshow() {
         video.pause();
       } else {
         void video.play().catch(() => {
-          // The poster remains visible if autoplay is unavailable.
+          // The video stays paused if autoplay is unavailable.
         });
       }
     };
@@ -29,7 +29,7 @@ export function HeroSlideshow() {
         ref={videoRef}
         className="hero-video"
         src="/images/hero/sourcebrief.mp4"
-        poster="/images/hero/hero-people.webp"
+        poster="/images/hero/sourcebrief-poster.webp"
         muted
         loop
         playsInline

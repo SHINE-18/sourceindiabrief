@@ -48,16 +48,29 @@ export function Footer() {
               </a>
             )}
           </div>
-          {groups.map(({ label, links }) => (
-            <nav key={label} aria-label={`Footer ${label}`}>
-              <h2>{label}</h2>
+          {groups.map(({ label, links }) => {
+            const navigation = (
+              <nav aria-label={`Footer ${label}`}>
               {links.map(([name, href]) => (
                 <Link key={href} href={href}>
                   <span className="menu-reel"><span>{name}</span><span aria-hidden="true">{name}</span></span>
                 </Link>
               ))}
-            </nav>
-          ))}
+              </nav>
+            );
+            return (
+              <div key={label} className="footer-group">
+                <div className="footer-group-desktop">
+                  <h2>{label}</h2>
+                  {navigation}
+                </div>
+                <details className="footer-group-mobile" name="footer-navigation">
+                  <summary>{label}</summary>
+                  {navigation}
+                </details>
+              </div>
+            );
+          })}
         </div>
         <div className="footer-legal">
           <p>{IMAGE_COPYRIGHT_NOTICE}</p>
