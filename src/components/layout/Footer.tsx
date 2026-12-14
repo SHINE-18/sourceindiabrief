@@ -1,6 +1,5 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { capabilities } from "@/components/features/CapabilitiesList";
 import { primaryNavItems, siteConfig } from "@/content/site-config";
 import { IMAGE_COPYRIGHT_NOTICE } from "@/lib/image-protection";
 
@@ -8,13 +7,6 @@ const groups = [
   {
     label: "Main navigation",
     links: primaryNavItems.map(({ label, href }) => [label, href]),
-  },
-  {
-    label: "Capabilities",
-    links: capabilities.map(({ title }) => [
-      title,
-      `/#capability-${title.toLowerCase().replaceAll(" ", "-")}`,
-    ]),
   },
   {
     label: "Company",

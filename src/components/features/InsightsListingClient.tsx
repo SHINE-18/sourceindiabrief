@@ -112,7 +112,7 @@ export function InsightsListingClient({ posts }: { posts: InsightPost[] }) {
                 </span>
                 <Link
                   href={`/insights/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-accent-paper hover:text-accent-paper"
+                  className="inline-flex items-center gap-1 rounded-sm border border-transparent px-2 py-1 text-accent-paper hover:border-accent-paper focus-visible:border-accent-paper motion-safe:transition-colors"
                 >
                   Read <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </Link>

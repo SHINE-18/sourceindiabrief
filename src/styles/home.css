@@ -276,6 +276,36 @@
   letter-spacing: -0.063em;
   font-weight: 500;
 }
+.hero-message-stack {
+  display: grid;
+}
+.hero-message-stack > span {
+  grid-area: 1 / 1;
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+.hero-message-stack > [aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.hero-message-actions button {
+  min-height: 44px;
+  padding-inline: .5rem;
+  color: inherit;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-message-stack > span { transition: none; }
+}
 .welder-copy p {
   max-width: 34ch;
   margin: clamp(1.3rem, 2vw, 2rem) 0 clamp(1.3rem, 2vw, 2rem) 0.2rem;
@@ -683,6 +713,9 @@
 .workshop .family-list {
   border-top: 1px solid var(--rule);
 }
+.workshop .family-list button:first-child {
+  border-top: 1px solid var(--rule);
+}
 .workshop .family-list button {
   position: relative;
   display: flex;
@@ -942,7 +975,9 @@
 .workshop .application-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
 }
 .workshop .application-links article {
   display: flex;
@@ -951,7 +986,7 @@
   gap: 0.6rem;
   min-height: 150px;
   padding: 1.5rem;
-  border: 1px solid var(--rule);
+  background: var(--paper);
   color: var(--ink);
   font-size: clamp(1.15rem, 1.7vw, 1.7rem);
   font-weight: 550;
@@ -959,9 +994,14 @@
 }
 .workshop .application-link-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: .7rem;
+  margin: 0;
+  font: inherit;
+}
+.workshop .application-link-heading svg {
+  flex: none;
+  color: #aa710e;
 }
 .workshop .application-link-summary {
   color: var(--subtle);

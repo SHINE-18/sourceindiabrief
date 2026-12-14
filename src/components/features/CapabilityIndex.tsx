@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Check } from "lucide-react";
-import { ViewTransition, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { ViewTransition, useRef, useState, type KeyboardEvent } from "react";
 import { AddToRfqButton } from "./AddToRfqButton";
-import type { CategoryItem, CategorySlug, IndustryItem } from "@/content/types";
+import type { CategoryItem, CategorySlug } from "@/content/types";
 import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
 
 export type FamilyPreview = Pick<
@@ -15,40 +15,23 @@ export type FamilyPreview = Pick<
 
 export function CapabilityIndex({
   families,
-  sectors,
 }: {
   families: FamilyPreview[];
-  sectors: Pick<IndustryItem, "slug" | "title">[];
 }) {
-  const [industry, setIndustry] = useState("");
   const [selected, setSelected] = useState<CategorySlug>(families[0].slug);
-  const matches = families.filter(
-    (item) => !industry || item.applications.some((slug) => slug === industry)
-  );
-  const family = matches.find((item) => item.slug === selected) ?? matches[0];
+  const family = families.find((item) => item.slug === selected) ?? families[0];
   const tablist = useRef<HTMLDivElement>(null);
-  const filter = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    function closeFilter(event: PointerEvent) {
-      if (filter.current && !filter.current.contains(event.target as Node)) {
-        filter.current.open = false;
-      }
-    }
-    document.addEventListener("pointerdown", closeFilter);
-    return () => document.removeEventListener("pointerdown", closeFilter);
-  }, []);
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const nextIndex = {
-      ArrowDown: (index + 1) % matches.length,
-      ArrowUp: (index + matches.length - 1) % matches.length,
+      ArrowDown: (index + 1) % families.length,
+      ArrowUp: (index + families.length - 1) % families.length,
       Home: 0,
-      End: matches.length - 1,
+      End: families.length - 1,
     }[event.key];
     if (nextIndex === undefined) return;
     event.preventDefault();
-    setSelected(matches[nextIndex].slug);
+    setSelected(families[nextIndex].slug);
     tablist.current?.querySelectorAll("button")[nextIndex]?.focus();
   }
 
@@ -66,8 +49,6 @@ export function CapabilityIndex({
               <h2 id="source-title">Component index.</h2>
             </div>
             <p>
-              Browse the part families, see what each covers and find the details needed for a
-              quotation.{" "}
               <Link href="/what-we-source" className="line-link catalogue-link">
                 <span className="menu-reel">
                   <span>Full catalogue</span>
@@ -79,46 +60,6 @@ export function CapabilityIndex({
           </header>
           <div className="catalog-spread">
             <div className="family-file">
-              <div className="application-filter">
-                <span id="sector-label" className="sr-only">Industry</span>
-                <details
-                  className="industry-filter"
-                  ref={filter}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape" && filter.current?.open) {
-                      filter.current.open = false;
-                      filter.current.querySelector("summary")?.focus();
-                    }
-                  }}
-                >
-                  <summary aria-labelledby="sector-label sector-value">
-                    <span id="sector-value">{sectors.find((sector) => sector.slug === industry)?.title ?? "All industries"}</span>
-                    <ChevronDown size={18} aria-hidden="true" />
-                  </summary>
-                  <div className="industry-filter-options" role="group" aria-labelledby="sector-label">
-                    {[{ slug: "", title: "All industries" }, ...sectors].map((sector) => (
-                      <button
-                        key={sector.slug}
-                        type="button"
-                        aria-pressed={industry === sector.slug}
-                        onClick={() => {
-                          setIndustry(sector.slug);
-                          if (filter.current) {
-                            filter.current.open = false;
-                            filter.current.querySelector("summary")?.focus();
-                          }
-                        }}
-                      >
-                        {sector.title}
-                        {industry === sector.slug && <Check size={16} aria-hidden="true" />}
-                      </button>
-                    ))}
-                  </div>
-                </details>
-                <span className="micro" role="status">
-                  {matches.length} {matches.length === 1 ? "family" : "families"}
-                </span>
-              </div>
               <div
                 className="family-list"
                 ref={tablist}
@@ -126,7 +67,7 @@ export function CapabilityIndex({
                 aria-label="Product families"
                 aria-orientation="vertical"
               >
-                {matches.map((item, i) => (
+                {families.map((item, i) => (
                   <button
                     key={item.slug}
                     type="button"
@@ -148,7 +89,7 @@ export function CapabilityIndex({
                     value={family.slug}
                     onChange={(event) => setSelected(event.target.value as CategorySlug)}
                   >
-                    {matches.map((item) => (
+                    {families.map((item) => (
                       <option value={item.slug} key={item.slug}>
                         {item.title}
                       </option>

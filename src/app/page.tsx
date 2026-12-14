@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, CarFront, Layers, Settings, UtilityPole } from "lucide-react";
+import { ArrowUpRight, BrickWall, Building2, CarFront, Construction, Factory, Layers, Pickaxe, Recycle, Route, Settings, UtilityPole, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
 import { HeroSlideshow } from "@/components/features/HeroSlideshow";
+import { HeroMessages } from "@/components/features/HeroMessages";
 import { IndustryImage } from "@/components/features/IndustryImage";
 import { ScrollRevealObserver } from "@/components/features/ScrollRevealObserver";
 
@@ -15,6 +16,15 @@ import { shopFloorOperations } from "@/content/shop-floor";
 import { getAllInsights } from "@/lib/insights";
 import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
 import "@/styles/home.css";
+
+const applicationIcons: Record<string, LucideIcon> = {
+  mining: Pickaxe,
+  construction: Construction,
+  asphalt: Route,
+  concrete: BrickWall,
+  "industrial-processing": Factory,
+  recycling: Recycle,
+};
 
 const industryCards = [
   { title: "Industrial equipment", summary: "Engineered components and assemblies for demanding applications.", photo: "Industrial-equipment-v2", icon: Settings },
@@ -44,11 +54,9 @@ export default function HomePage() {
         <div className="welder-opening">
           <HeroSlideshow />
           <div className="welder-brand"><Logo /></div>
-          <div className="welder-copy">
-            <h1 id="hero-heading">India’s Strength.<br />Your Advantage.</h1>
-            <p>We connect the world’s industrial ambitions with India’s manufacturing strength.</p>
+          <HeroMessages>
             <Link className="button button-brass" href="/submit-rfq">Request a quote <ArrowUpRight size={19} aria-hidden="true" /></Link>
-          </div>
+          </HeroMessages>
         </div>
       </section>
       <section className="services section-pad" id="services" aria-labelledby="services-title">
@@ -75,7 +83,6 @@ export default function HomePage() {
             caption: images.hero.shotBrief,
           })
         )}
-        sectors={industries.map(({ slug, title }) => ({ slug, title }))}
       />
 
       <section
@@ -127,12 +134,15 @@ export default function HomePage() {
             </p>
           </header>
           <div className="application-links">
-            {industries.slice(0, 3).map((industry) => (
+            {industries.map((industry) => {
+              const Icon = applicationIcons[industry.slug] ?? Layers;
+              return (
               <article key={industry.slug}>
-                <span className="application-link-heading">{industry.title}</span>
+                <h3 className="application-link-heading"><Icon aria-hidden="true" size={24} strokeWidth={1.6} />{industry.title}</h3>
                 <span className="application-link-summary">{industry.summary}</span>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
