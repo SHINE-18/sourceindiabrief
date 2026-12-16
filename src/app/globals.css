@@ -3,17 +3,17 @@
 @import "../styles/catalogue.css";
 
 :root {
-  --ink: #191c19;
+  --ink: #1b1e1b;
   --graphite: #242823;
   --chalk: #f5f4ed;
   --mist: #e5e8e0;
-  --subtle: #505951;
-  --rule: #c4c9bd;
+  --subtle: #565c55;
+  --rule: #c8cbc3;
   --dark-rule: #4b5149;
-  --brass: #efb957;
+  --brass: #edb950;
   --ink-2: var(--graphite);
   --ink-3: #343a32;
-  --paper: #fbfaf5;
+  --paper: #faf9f4;
   --paper-2: var(--mist);
   --white: #fffefa;
   --paper-ink: var(--ink);
@@ -28,7 +28,12 @@
   --accent-2: #ffda97;
   --accent-paper: #755315;
   --accent-2-paper: var(--accent-paper);
-  --site-max: 92rem;
+  --site-max: 97.5rem;
+  --type-page: clamp(2.25rem, 1.35rem + 4vw, 6rem);
+  --type-section: clamp(2.25rem, 1.5rem + 3.5vw, 5.5rem);
+  --type-intro: clamp(1rem, 0.875rem + 0.4vw, 1.25rem);
+  --type-label: clamp(0.75rem, 0.69rem + 0.14vw, 0.875rem);
+  --icon-brass: #986614;
   --site-inset: clamp(20px, 5vw, 96px);
   --gutter: var(--site-inset);
   --mono: ui-monospace, Consolas, "Liberation Mono", monospace;

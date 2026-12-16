@@ -8,9 +8,9 @@ import type { SiteConfig } from "./types";
 export const siteConfig: SiteConfig = {
   siteName: "SourceInIndia",
   tagline: "Engineered components from India. Sourced, inspected, shipped.",
-  domain: "https://sourceinindia.com",
+  domain: "https://sourceinindia.in",
   contact: {
-    email: "hello@sourceinindia.com",
+    email: "hello@sourceinindia.in",
     phone: null, // TODO_CONFIRM
     whatsapp: null, // TODO_CONFIRM
     address: null, // TODO_CONFIRM

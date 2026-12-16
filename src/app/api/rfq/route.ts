@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendEmailWithAdapter } from "@/lib/email/resend-adapter";
+import { notificationRecipient, sendEmailWithAdapter } from "@/lib/email/resend-adapter";
 import { checkRfqRateLimit, extractClientIp, hashIpAddress } from "@/lib/rfq/rate-limit";
 import { rfqSubmissionSchema } from "@/lib/rfq/schema";
 import { persistRfqRecord } from "@/lib/rfq/supabase-adapter";
@@ -53,9 +53,9 @@ export async function POST(request: Request) {
       );
     }
 
+    const internalEmail = notificationRecipient();
     const { reference, mode: dbMode, fileLinks } = await persistRfqRecord(data, ipHash);
 
-    const internalEmail = process.env.RFQ_NOTIFY_EMAIL?.trim() || "desk@sourceinindia.com";
     const fileListHtml =
       fileLinks.length > 0
         ? `<ul>${fileLinks
@@ -96,6 +96,7 @@ export async function POST(request: Request) {
     // 2. Buyer auto-confirmation email
     await sendEmailWithAdapter({
       to: data.email,
+      replyTo: "hello@sourceinindia.in",
       subject: `RFQ Confirmation ${reference} — SourceInIndia`,
       html: `
         <h2>Thank you for submitting your RFQ</h2>
@@ -114,8 +115,8 @@ export async function POST(request: Request) {
       reference,
       mode: dbMode,
     });
-  } catch (err) {
-    console.error("RFQ submission error:", err);
+  } catch {
+    console.error("RFQ submission error");
     return NextResponse.json(
       { error: "Unable to process your RFQ submission right now. Your inputs remain intact—please retry." },
       { status: 500 }

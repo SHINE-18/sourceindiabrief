@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 .workshop .wrap {
-  width: min(1560px, calc(100% - 2 * var(--gutter)));
+  width: min(var(--site-max), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
 .workshop {
@@ -33,18 +33,18 @@
   line-height: 0.97;
 }
 .workshop h2:not(.embedded-rfq *) {
-  font-size: clamp(3.1rem, 5.65vw, 6.5rem);
+  font-size: var(--type-section);
   letter-spacing: -0.055em;
   line-height: 0.98;
 }
-.workshop h3:not(.embedded-rfq *) {
+.workshop h3:where(:not(.embedded-rfq *)) {
   font-size: clamp(1.6rem, 2.35vw, 2.6rem);
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
 .workshop .eyebrow,
 .workshop .micro {
-  font: 500 0.78rem/1.4 var(--mono);
+  font: 500 var(--type-label)/1.4 var(--mono);
   letter-spacing: 0.065em;
   text-transform: uppercase;
 }
@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 22px;
+  margin: 0 0 clamp(14px, 1.2vw, 22px);
 }
 .workshop .eyebrow::before {
   content: "";
@@ -70,6 +70,7 @@
   margin-bottom: clamp(28px, 3.8vw, 60px);
 }
 .workshop .section-head > p {
+  font-size: var(--type-intro);
   max-width: 34ch;
   color: var(--subtle);
 }
@@ -251,7 +252,7 @@
 }
 .welder-brand,
 .welder-copy {
-  margin-left: max(var(--gutter), calc((100% - 1560px) / 2));
+  margin-left: max(var(--gutter), calc((100% - var(--site-max)) / 2));
   position: relative;
   z-index: 3;
 }
@@ -263,7 +264,7 @@
   .welder-brand { top: 21px; }
 }
 .welder-copy {
-  max-width: min(50%, 790px);
+  max-width: min(50%, 920px);
   padding: 8.5rem 0 5.5rem;
   pointer-events: none;
 }
@@ -271,23 +272,10 @@
   pointer-events: auto;
 }
 .workshop .welder-copy h1:not(.embedded-rfq *) {
-  font-size: clamp(3.6rem, 6.8vw, 8.1rem);
+  font-size: clamp(3.125rem, 6.8vw, 8.1rem);
   line-height: 0.98;
   letter-spacing: -0.063em;
   font-weight: 500;
-}
-.hero-message-stack {
-  display: grid;
-}
-.hero-message-stack > span {
-  grid-area: 1 / 1;
-  opacity: 1;
-  transition: opacity 320ms ease;
-}
-.hero-message-stack > [aria-hidden="true"] {
-  opacity: 0;
-  pointer-events: none;
-  user-select: none;
 }
 .hero-message-actions {
   display: flex;
@@ -295,22 +283,11 @@
   align-items: center;
   gap: .75rem;
 }
-.hero-message-actions button {
-  min-height: 44px;
-  padding-inline: .5rem;
-  color: inherit;
-  font-size: .8rem;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-message-stack > span { transition: none; }
-}
 .welder-copy p {
   max-width: 34ch;
   margin: clamp(1.3rem, 2vw, 2rem) 0 clamp(1.3rem, 2vw, 2rem) 0.2rem;
   color: #e0e2d9;
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-size: var(--type-intro);
   line-height: 1.55;
 }
 .workshop .welder-copy .button {
@@ -423,7 +400,7 @@
     font-size: 0.68rem;
   }
   .workshop .welder-copy h1:not(.embedded-rfq *) {
-    font-size: clamp(3.1rem, 12.8vw, 5.2rem);
+    font-size: clamp(2.5rem, 12.8vw, 5.2rem);
   }
   .welder-copy p {
     color: var(--subtle);
@@ -694,7 +671,7 @@
 .workshop .industry-filter-options button[aria-pressed="true"] {
   background: var(--mist);
 }
-.workshop .industry-filter-options button[aria-pressed="true"] svg { color: #ac7424; }
+.workshop .industry-filter-options button[aria-pressed="true"] svg { color: var(--icon-brass); }
 @media (prefers-reduced-motion: reduce) {
   .workshop .industry-filter summary svg { transition: none; }
 }
@@ -746,7 +723,14 @@
   flex: 0 0 auto;
 }
 .workshop .family-list button:hover {
-  background: #e7e8de;
+  background: var(--mist);
+}
+.workshop .family-list button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workshop .family-list button { transition: none; }
 }
 .workshop .family-list button[aria-selected="true"] {
   background: var(--graphite);
@@ -923,6 +907,29 @@
 .workshop .services {
   background: var(--paper);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .capability-curtain > .services {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--panel-height)));
+  }
+  .capability-curtain > .catalog {
+    position: relative;
+    box-shadow: 0 -12px 32px rgb(20 24 22 / 8%);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Hold the index briefly with its label just inside the viewport. */
+  .capability-curtain > .catalog {
+    position: sticky;
+    top: calc(12px - var(--section-start));
+    min-height: calc(100svh + var(--section-start) - 12px);
+  }
+  .capability-curtain::after {
+    content: "";
+    display: block;
+    height: clamp(100px, 18svh, 200px);
+  }
+}
 .workshop .service-spread > header {
   align-self: start;
   display: grid;
@@ -933,7 +940,7 @@
   max-width: 35ch;
   margin: 0;
   color: var(--subtle);
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-size: var(--type-intro);
   line-height: 1.5;
 }
 .workshop .service-spread .section-link {
@@ -1001,7 +1008,7 @@
 }
 .workshop .application-link-heading svg {
   flex: none;
-  color: #aa710e;
+  color: var(--icon-brass);
 }
 .workshop .application-link-summary {
   color: var(--subtle);
@@ -1012,7 +1019,7 @@
 @media (max-width: 700px) {
   .workshop .application-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .workshop .application-links { grid-template-columns: 1fr; }
 }
 .workshop .industry-list {
@@ -1048,7 +1055,7 @@
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: clamp(470px, 66svh, 760px);
+  min-height: 100svh;
   background: var(--graphite);
 }
 .workshop .india-image {
@@ -1080,7 +1087,8 @@
   }
 }
 .workshop .india-copy h2 {
-  font-size: clamp(2.7rem, 4.6vw, 5rem);
+  font-size: clamp(2rem, 4.25vw, 3.25rem);
+  line-height: 1.05;
 }
 .workshop .india-copy > p:not(.eyebrow) {
   margin: 18px 0;
@@ -1129,6 +1137,9 @@
   color: var(--subtle);
 }
 .workshop .insights {
+  display: flex;
+  align-items: center;
+  min-height: 85svh;
   background: var(--mist);
 }
 .workshop .notes details {
@@ -1274,9 +1285,6 @@
 }
 
 @media (max-width: 700px) {
-  .workshop h2:not(.embedded-rfq *) {
-    font-size: clamp(2.8rem, 9vw, 3.75rem);
-  }
   .workshop .section-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1432,13 +1440,15 @@
     line-height: 1.17;
   }
   .workshop .india {
-    display: block;
-    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
   .workshop .india-image {
     position: relative;
     z-index: auto;
-    height: clamp(230px, 52vw, 360px);
+    flex: 1 0 auto;
+    height: max(230px, 48svh);
   }
   .workshop .india-copy {
     position: relative;
@@ -1845,8 +1855,8 @@
 }
 .workshop .sector-card {
   grid-column: span 2;
-  background: #f7f7f6;
-  color: #0b2340;
+  background: var(--paper);
+  color: var(--ink);
 }
 .workshop .sector-card:nth-child(n+4) { grid-column: span 3; }
 .workshop .sector-image { position: relative; }
@@ -1856,22 +1866,16 @@
   height: clamp(120px, 13vw, 182px);
   object-fit: cover;
 }
-.workshop .sector-card-copy {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 18px;
+.workshop .sector-card-copy { padding: 18px; }
+.workshop .sector-card-copy h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.01em; }
+.workshop .sector-card-copy p { text-wrap: pretty; margin: 8px 0 0; color: var(--subtle); line-height: 1.5; }
+@media (min-width: 761px) and (max-width: 960px) {
+  .workshop .sector-card:nth-child(-n+3) h3 {
+    min-block-size: 2lh;
+    text-wrap: balance;
+  }
 }
-.workshop .sector-card-copy svg {
-  flex: none;
-  width: 46px;
-  height: 36px;
-  padding-right: 12px;
-  border-right: 1px solid currentColor;
-  color: #bd811c;
-}
-.workshop .sector-card-copy h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
-.workshop .sector-card-copy p { margin: 8px 0 0; line-height: 1.4; }
+
 @media (max-width: 760px) {
   .workshop .sector-cards { grid-template-columns: 1fr; }
   .workshop .sector-cards .sector-card { grid-column: auto; }
@@ -1898,7 +1902,7 @@
 }
 .workshop .capabilities-list svg {
   display: block;
-  color: #ac7424;
+  color: var(--icon-brass);
   width: clamp(38px, 3vw, 48px);
   height: auto;
   margin-bottom: 18px;
@@ -1914,6 +1918,10 @@
   font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.5;
 }
+@media (max-width: 1120px) {
+  .workshop .applications .section-head { display: grid; gap: 16px; }
+  .workshop .applications .section-head > p { max-width: 56ch; }
+}
 @media (max-width: 900px) {
   .workshop .service-spread.capability-overview { grid-template-columns: 1fr; }
 }
@@ -1921,6 +1929,9 @@
   .workshop .capabilities-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 379px) {
+  .workshop .capabilities-list { grid-template-columns: 1fr; }
+}
 .workshop .specimen-quotation {
   margin-top: 12px;
   padding-block: 10px;

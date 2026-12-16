@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BrickWall, Building2, CarFront, Construction, Factory, Layers, Pickaxe, Recycle, Route, Settings, UtilityPole, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BrickWall, Construction, Factory, Layers, Pickaxe, Recycle, Route, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { CapabilityIndex } from "@/components/features/CapabilityIndex";
 import { HeroSlideshow } from "@/components/features/HeroSlideshow";
@@ -27,11 +27,11 @@ const applicationIcons: Record<string, LucideIcon> = {
 };
 
 const industryCards = [
-  { title: "Industrial equipment", summary: "Engineered components and assemblies for demanding applications.", photo: "Industrial-equipment-v2", icon: Settings },
-  { title: "Energy and infrastructure", summary: "Reliable manufacturing support for critical systems and projects.", photo: "Energy-and-infrastructure-v2", icon: UtilityPole },
-  { title: "Automotive and mobility", summary: "Precision, repeatability and supply-chain discipline.", photo: "Automotive-and-mobility-v2", icon: CarFront },
-  { title: "Construction and built environment", summary: "Manufacturing capability for durable, high-performance products.", photo: "Construction-and-built-environment-v2", icon: Building2 },
-  { title: "Specialist requirements", summary: "A flexible approach for complex or highly specific sourcing needs.", photo: "Specialist-requirements-v2", icon: Layers },
+  { title: "Industrial equipment", summary: "Crusher frames, gearbox housings, drive shafts and wear liners.", photo: "Industrial-equipment-v2" },
+  { title: "Energy and infrastructure", summary: "Pump housings, pipe flanges, valve assemblies and skid bases.", photo: "Energy-and-infrastructure-v2" },
+  { title: "Automotive and mobility", summary: "Wheel hubs, bearing caps, drive gears and mounting brackets.", photo: "Automotive-and-mobility-v2" },
+  { title: "Construction and built environment", summary: "Structural steel frames, access platforms, lifting cylinders and pivot pins.", photo: "Construction-and-built-environment-v2" },
+  { title: "Specialist requirements", summary: "Machined flanges, hydraulic manifold blocks and custom shaft couplings.", photo: "Specialist-requirements-v2" },
 ];
 
 const steps = [
@@ -59,31 +59,33 @@ export default function HomePage() {
           </HeroMessages>
         </div>
       </section>
-      <section className="services section-pad" id="services" aria-labelledby="services-title">
-        <div className="wrap service-spread capability-overview">
-          <header>
-            <div>
-              <p className="eyebrow">Capabilities</p>
-              <h2 id="services-title">Capabilities</h2>
-            </div>
-            <p>From engineering intent to dependable industrial supply.</p>
-          </header>
-          <CapabilitiesList />
-        </div>
-      </section>
-      <CapabilityIndex
-        families={categories.map(
-          ({ slug, title, summary, quotationInputs, applications, images }) => ({
-            slug,
-            title,
-            summary,
-            quotationInputs,
-            applications,
-            photo: `/images/categories/${slug}/preview.webp`,
-            caption: images.hero.shotBrief,
-          })
-        )}
-      />
+      <div className="capability-curtain">
+        <section className="services section-pad" id="services" aria-labelledby="services-title">
+          <div className="wrap service-spread capability-overview">
+            <header>
+              <div>
+                <p className="eyebrow">Capabilities</p>
+                <h2 id="services-title">Capabilities</h2>
+              </div>
+              <p>From engineering intent to dependable industrial supply.</p>
+            </header>
+            <CapabilitiesList />
+          </div>
+        </section>
+        <CapabilityIndex
+          families={categories.map(
+            ({ slug, title, summary, quotationInputs, applications, images }) => ({
+              slug,
+              title,
+              summary,
+              quotationInputs,
+              applications,
+              photo: `/images/categories/${slug}/preview.webp`,
+              caption: images.hero.shotBrief,
+            })
+          )}
+        />
+      </div>
 
       <section
         className="applications section-pad"
@@ -97,19 +99,19 @@ export default function HomePage() {
               <h2 id="industries-title">Industrial capability for demanding sectors.</h2>
             </div>
             <p>
-              We support global businesses that value technical precision, dependable supply and long-term manufacturing relationships.
+              Explore typical parts by industry, or browse the catalogue by component family.
+              <Link className="line-link catalogue-link" href="/what-we-source">
+                Browse components <ArrowUpRight aria-hidden="true" size={18} />
+              </Link>
             </p>
           </header>
           <div className="sector-cards">
-            {industryCards.map(({ title, summary, photo, icon: Icon }) => (
+            {industryCards.map(({ title, summary, photo }) => (
               <article className="sector-card" key={photo}>
                 <IndustryImage src={`/images/industry-cards/${photo}.webp`} />
                 <div className="sector-card-copy">
-                  <Icon aria-hidden="true" strokeWidth={1.5} />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{summary}</p>
-                  </div>
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
                 </div>
               </article>
             ))}

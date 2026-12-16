@@ -1,4 +1,4 @@
-      # SourceInIndia.com Launch Checklist
+      # sourceinindia.in Launch Checklist
 
 Complete every item below before pointing production DNS and advertising the live site.
 
@@ -7,10 +7,10 @@ Complete every item below before pointing production DNS and advertising the liv
 ## 1. Domain, DNS & Hosting (Vercel)
 
 - [ ] Connect this repository to a Vercel project (`Framework Preset: Next.js`, `Install Command: pnpm install`, `Build Command: pnpm build`).
-- [ ] Add custom domain (`sourceinindia.com` + `www.sourceinindia.com` redirect) under **Vercel → Settings → Domains**.
+- [ ] Add custom domain (`sourceinindia.in` + `www.sourceinindia.in` redirect) under **Vercel → Settings → Domains**.
 - [ ] Configure apex `A` record (`76.76.21.21` or Vercel-assigned anycast) and `www` `CNAME` (`cname.vercel-dns.com`).
 - [ ] Verify HTTPS TLS certificate issuance and test HSTS (`Strict-Transport-Security`) header on live domain.
-- [ ] Set `NEXT_PUBLIC_SITE_URL=https://sourceinindia.com` in Vercel Production Environment Variables.
+- [ ] Set `NEXT_PUBLIC_SITE_URL=https://sourceinindia.in` in Vercel Production Environment Variables.
 - [ ] Confirm `/design-system` returns `404`, `/sitemap.xml` and `/robots.txt` return `200`, and `/opengraph-image` renders cleanly.
 
 ---
@@ -21,7 +21,7 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
 
 | Variable | Purpose | Required for Prod |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical base URL (`https://sourceinindia.com`) | Yes |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL (`https://sourceinindia.in`) | Yes |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible site domain (only loads after cookie consent) | Optional |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public site key | Yes |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile server secret key | Yes |
@@ -29,10 +29,12 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only service role key (bypasses RLS strictly in API routes) | Yes |
 | `RESEND_API_KEY` | Resend transactional email API key | Yes |
 | `RFQ_NOTIFY_EMAIL` | Internal sourcing inbox receiving RFQ & contact alerts | Yes |
-| `RFQ_FROM_EMAIL` | Verified sender address on Resend domain (`noreply@sourceinindia.com`) | Yes |
+| `RFQ_FROM_EMAIL` | Verified sender address on Resend domain (`noreply@sourceinindia.in`) | Yes |
 | `RESEND_AUDIENCE_ID` | Optional Resend Audience ID for Insights newsletter signups | Optional |
 
 ---
+
+Set RFQ_NOTIFY_EMAIL privately on the hosting server. Configure hello@sourceinindia.in as a forwarding alias to that inbox at the mail provider. Send replies through the public alias to keep the destination private. Test direct mail, buyer replies and form notifications separately.
 
 ## 3. Supabase & Resend Setup
 
@@ -41,7 +43,7 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
    - Creates `public.rfq_submissions` with Row Level Security enabled and `anon`/`authenticated` access revoked.
    - Creates the private `rfq-files` Storage bucket (`public = false`, `50 MB` file cap).
 3. Verify `next.config.ts` CSP `connect-src` matches your Supabase project URL (`https://*.supabase.co`).
-4. In **Resend**, verify DKIM/SPF/DMARC DNS records for your sending domain (`sourceinindia.com`) before setting `RFQ_FROM_EMAIL`.
+4. In **Resend**, verify DKIM/SPF/DMARC DNS records for your sending domain (`sourceinindia.in`) before setting `RFQ_FROM_EMAIL`.
 5. Run an end-to-end live preview submission on `/submit-rfq` with a real `.step` or `.pdf` file and verify:
    - File uploads directly to private `rfq-files` bucket.
    - Record appears in `rfq_submissions` with `ip_hash` (not raw IP).
@@ -79,7 +81,7 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
 Run `Select-String` / `rg -n "TODO_CONFIRM" src content` before launch to confirm zero unresolved placeholders remain:
 
 - `src/content/site-config.ts:6` — Config contract docblock (`TODO_CONFIRM` items hidden when `null` / `[]`)
-- `src/content/site-config.ts:13` — `contact.email: null` (`TODO_CONFIRM`)
+- `src/content/site-config.ts:13` — `contact.email: hello@sourceinindia.in` (`TODO_CONFIRM`)
 - `src/content/site-config.ts:14` — `contact.phone: null` (`TODO_CONFIRM`)
 - `src/content/site-config.ts:15` — `contact.whatsapp: null` (`TODO_CONFIRM`)
 - `src/content/site-config.ts:16` — `contact.address: null` (`TODO_CONFIRM`)

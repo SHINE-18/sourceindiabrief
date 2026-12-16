@@ -1,155 +1,146 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PageOpening } from "@/components/layout/PageOpening";
-import { ArrowRight, ShieldCheck } from "lucide-react";
-import { BlueprintGrid } from "@/components/blueprint/BlueprintGrid";
-import { DimensionLine } from "@/components/blueprint/DimensionLine";
-import { PartLabel } from "@/components/blueprint/PartLabel";
 import { DynamicClusterMap } from "@/components/features/DynamicFeatures";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import "./why-india.css";
 
 export const metadata: Metadata = {
-  title: "Why India — Clusters & Risk Control",
+  title: "Why India — Manufacturing regions and sourcing risks",
   description:
-    "Why industrial buyers source castings, CNC parts, and assemblies from India—and how SourceInIndia manages quality, logistics, and IP risks.",
+    "Explore India’s manufacturing regions and compare the quality, logistics and drawing controls involved in sourcing industrial components.",
 };
 
-// DRAFT_COPY — no unverified statistics; indicative clusters marked TODO_CONFIRM
 const advantages = [
-  {
-    code: "ADV-01",
-    title: "Manufacturing depth across specialised clusters",
-    detail:
-      "Indian industrial regions have evolved around deep trade specialisations—foundry clusters for SG/grey iron and alloy steel, forging hubs, multi-axis CNC precision zones, and heavy structural fabrication yards with export track records.",
-  },
-  {
-    code: "ADV-02",
-    title: "Engineering talent fluent in international standards",
-    detail:
-      "Qualified mechanical engineers, metallurgists, and welding coordinators work routinely with ASTM, EN, DIN, BS, and ISO tolerances, supported by spectrometer, CMM, ultrasonic, and tensile testing labs.",
-  },
-  {
-    code: "ADV-03",
-    title: "Total landed cost competitiveness",
-    detail:
-      "Competitive machining hours, skilled fabrication labour, and domestic alloy availability allow realistic cost reductions on medium-to-heavy engineered components without sacrificing metallurgy.",
-  },
-  {
-    code: "ADV-04",
-    title: "Containerised & break-bulk export infrastructure",
-    detail:
-      "Direct sea connections from major west and south coast container ports (Mundra, Nhava Sheva, Chennai, Tuticorin) serve Australia, North America, Europe, the Middle East, Africa, and LATAM.",
-  },
+  [
+    "Specialist manufacturing regions",
+    "Regional clusters bring foundries, machine shops and testing labs closer together.",
+  ],
+  [
+    "Engineering and testing",
+    "Check whether a supplier can verify the alloy composition and critical dimensions on your drawing.",
+  ],
+  [
+    "Cost at your destination",
+    "Compare the full cost per part, including tooling, machining, inspection, packing and freight.",
+  ],
+  [
+    "Export routes",
+    "Ports on both coasts give you shipping options for container loads and oversized equipment.",
+  ],
 ];
 
-const riskControls = [
-  {
-    risk: "Quality & Metallurgical Variance",
-    reality:
-      "Unmonitored shops can relax heat-treatment soak times, omit NDT checks, or allow gauge drift between initial samples and volume batches.",
-    mitigation:
-      "Written quality plans before PO release, first-article verification, heat-batch EN 10204 3.1 cert checks, and physical pre-shipment inspection before freight booking.",
-  },
-  {
-    risk: "Communication & Drawing Interpretation",
-    reality:
-      "Ambiguous tolerances, unstated surface finishes, or delayed shop-floor query resolution lead to mismatched mating fits.",
-    mitigation:
-      "Drawing audit at intake, bilingual engineering coordination on the ground, weekly milestone WIP updates, and clear sign-off logs before tooling begins.",
-  },
-  {
-    risk: "Logistics & Port Delay",
-    reality:
-      "Poor moisture protection, weak timber bracing, or fragmented factory dispatches create transit corrosion and demurrage charges.",
-    mitigation:
-      "VCI oil/barrier export packing specs, container-load inspection, consolidated factory staging, and clean Incoterm documentation.",
-  },
-  {
-    risk: "IP & Drawing Confidentiality",
-    reality:
-      "Broadcasting drawings indiscriminately across unvetted brokers weakens specification control.",
-    mitigation:
-      "Private encrypted file intake, need-to-quote release strictly to audited plants, watermarked revision tracking, and NDA execution on request.",
-  },
+const controls = [
+  [
+    "Material quality",
+    "Heat treatment or dimensions can vary between the first sample and later batches.",
+    "Agree on the inspection plan before ordering. Check the first article, material certificates and finished parts before shipment.",
+  ],
+  [
+    "Drawing revisions",
+    "An unclear tolerance or missing surface finish can prevent two parts from fitting.",
+    "Resolve drawing queries and record approval of the current revision before tooling begins.",
+  ],
+  [
+    "Packing and delivery",
+    "Moisture, poor bracing or separate dispatches can damage parts or delay loading.",
+    "Specify corrosion protection and bracing, consolidate shipments and check loading and export documents.",
+  ],
+  [
+    "Confidentiality",
+    "Sharing drawings too widely makes it harder to control access and revisions.",
+    "Limit access to the suppliers needed for the quotation. Agree on an NDA when required and track the revisions shared.",
+  ],
 ];
 
 export default function WhyIndiaPage() {
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" className="why-india flex-1">
       <PageOpening
         label="Why India"
         title="From foundry to finishing shop."
-        summary="India offers foundry, forging, fabrication and CNC capacity for low-to-medium volume industrial components. Explore the manufacturing clusters and how our team manages quality, logistics and drawing control."
+        summary="Explore where India’s manufacturers cast, forge, fabricate and machine industrial parts, and how to assess suppliers for low and medium production volumes."
         image="/images/editorial/why-india.webp"
         imageAlt="Forklift carrying a timber crate beside a shipping container"
-      />
-      {/* Core Advantages */}
-      <section className="site-width py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {advantages.map((adv) => (
-            <Card key={adv.code} variant="paper" cornerMarks className="p-7">
-              <span className="font-mono text-xs text-accent-paper">{adv.code}</span>
-              <h2 className="mt-2 font-display text-xl font-bold text-paper-ink">{adv.title}</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-paper-steel">{adv.detail}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
+      >
+        <a className="region-link" href="#regions">
+          Explore manufacturing regions <ArrowDown size={18} aria-hidden />
+        </a>
+      </PageOpening>
 
-      {/* Honest Risks & Mitigations (Drafting Paper) */}
-      <section className="surface-paper relative border-y border-line-paper bg-paper py-16 text-paper-ink md:py-20">
-        <BlueprintGrid variant="paper" />
-        <div className="relative site-width space-y-8">
-          <div className="space-y-2">
-            <PartLabel code="RISK-CONTROL" label="HONEST RISKS & MITIGATIONS" variant="paper" />
-            <h2 className="font-display text-3xl font-bold text-paper-ink">
-              What can go wrong—and how we control it
-            </h2>
+      <section className="site-width india-section" aria-labelledby="advantages-title">
+        <p className="opening-label">Sourcing advantages</p>
+        <h2 id="advantages-title">Why source from India?</h2>
+        <div className="india-benefits">
+          <div className="foundry-photo">
+            <Image
+              src="/images/editorial/housing-inspection.webp"
+              alt="Engineer inspecting the machined flange of a cast housing"
+              style={{ objectPosition: "70% 35%" }}
+              fill
+              sizes="(max-width: 1023px) 90vw, (min-width: 1740px) 748px, 44vw"
+            />
           </div>
-
-          <DimensionLine label="ACTIVE SOURCING SAFEGUARDS" variant="paper" />
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {riskControls.map((item) => (
-              <div
-                key={item.risk}
-                className="rounded-[4px] border border-line-paper bg-paper-2 p-6 space-y-3"
-              >
-                <div className="flex items-center gap-2">
-                  <ShieldCheck aria-hidden="true" className="h-4 w-4 text-accent-paper shrink-0" />
-                  <h3 className="font-display text-lg font-bold text-paper-ink">{item.risk}</h3>
-                </div>
-                <p className="text-sm text-paper-steel">
-                  <strong className="text-paper-ink">Risk:</strong> {item.reality}
-                </p>
-                <p className="border-l-2 border-accent-2-paper pl-3 text-sm text-paper-ink">
-                  <strong className="font-mono text-xs uppercase text-accent-2-paper">
-                    Control:
-                  </strong>{" "}
-                  {item.mitigation}
-                </p>
-              </div>
+          <ol>
+            {advantages.map(([title, detail]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Interactive India Cluster Map */}
-      <section className="site-width py-16 md:py-20 space-y-8">
-        <DynamicClusterMap />
+      <section className="india-controls india-section" aria-labelledby="controls-title">
+        <div className="site-width">
+          <p className="opening-label">Risk management</p>
+          <h2 id="controls-title">From drawing review to dispatch</h2>
+          <table aria-labelledby="controls-title">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">What can go wrong</th>
+                <th scope="col">How to manage it</th>
+              </tr>
+            </thead>
+            <tbody>
+              {controls.map(([title, risk, control]) => (
+                <tr key={title}>
+                  <th scope="row">{title}</th>
+                  <td>
+                    <span aria-hidden>Risk</span>
+                    {risk}
+                  </td>
+                  <td>
+                    <span aria-hidden>Control</span>
+                    {control}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-line-paper bg-paper p-7">
+      <section id="regions" className="site-width india-section" aria-labelledby="regions-title">
+        <p className="opening-label">Regional capabilities</p>
+        <h2 id="regions-title">Manufacturing regions</h2>
+        <p className="region-guide">
+          Select a city to explore typical processes and component families. These examples are
+          indicative. Supplier suitability depends on your drawings and volumes.
+        </p>
+        <DynamicClusterMap />
+      </section>
+      <section className="india-enquiry">
+        <div className="site-width">
           <div>
-            <h2 className="font-display text-xl font-bold text-paper-ink">
-              Want a feasibility &amp; cluster match for your parts?
-            </h2>
-            <p className="mt-1 text-sm text-paper-steel">
-              Submit your drawing pack and target destination for a structured sourcing review.
-            </p>
+            <h2>Where could your part be made?</h2>
+            <p>Share your drawing, order quantity and destination for a sourcing review.</p>
           </div>
-          <ButtonLink href="/submit-rfq" variant="primary" size="lg">
-            Submit RFQ
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          <ButtonLink href="/submit-rfq" size="lg">
+            Submit RFQ <ArrowUpRight size={18} aria-hidden />
           </ButtonLink>
         </div>
       </section>

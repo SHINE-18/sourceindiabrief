@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Draft terms of use governing SourceInIndia.com technical specifications and enquiries.",
+  description: "Draft terms of use governing sourceinindia.in technical specifications and enquiries.",
 };
 
 // DRAFT_COPY — flagged for client & legal counsel sign-off prior to launch
@@ -31,7 +31,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-1.5">
               Material grades, ASTM/EN references, and manufacturing sequences shown on
-              SourceInIndia.com are indicative engineering guidance only. Final specifications,
+              sourceinindia.in are indicative engineering guidance only. Final specifications,
               tolerances, testing standards, and Incoterms are governed strictly by signed
               quotations, purchase orders, and approved buyer drawings.
             </p>
@@ -53,7 +53,7 @@ export default function TermsPage() {
             <p className="mt-1.5">
               Buyers retain full intellectual property ownership over all submitted drawings, CAD
               models, and proprietary designs. Site design, technical schematics, and visual media
-              on SourceInIndia.com may not be scraped or redistributed without written consent.
+              on sourceinindia.in may not be scraped or redistributed without written consent.
             </p>
           </div>
         </Card>

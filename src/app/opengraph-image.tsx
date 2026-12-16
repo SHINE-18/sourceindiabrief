@@ -63,7 +63,7 @@ export default async function OpenGraphImage() {
             Sourced in India.
           </span>
         </div>
-        <span style={{ color: "#e2e5dc", fontSize: 22 }}>sourceinindia.com</span>
+        <span style={{ color: "#e2e5dc", fontSize: 22 }}>sourceinindia.in</span>
       </div>
     </div>,
     size

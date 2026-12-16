@@ -1,4 +1,4 @@
-# SourceInIndia.com
+# sourceinindia.in
 
 B2B industrial sourcing and procurement web platform connecting overseas engineering and procurement teams with qualified Indian manufacturers.
 

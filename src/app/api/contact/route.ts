@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { sendEmailWithAdapter } from "@/lib/email/resend-adapter";
+import { notificationRecipient, sendEmailWithAdapter } from "@/lib/email/resend-adapter";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(120),
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     const { name, company, country, email, message } = parsed.data;
-    const notifyTarget = process.env.RFQ_NOTIFY_EMAIL?.trim() || "desk@sourceinindia.com";
+    const notifyTarget = notificationRecipient();
 
     const result = await sendEmailWithAdapter({
       to: notifyTarget,
@@ -57,8 +57,8 @@ export async function POST(request: Request) {
       ok: true,
       mode: result.mode,
     });
-  } catch (err) {
-    console.error("Contact route error:", err);
+  } catch {
+    console.error("Contact route error");
     return NextResponse.json(
       { error: "Unable to send your message right now. Please try again shortly." },
       { status: 500 }

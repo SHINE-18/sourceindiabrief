@@ -1,3 +1,4 @@
+import { notificationRecipient, sendEmailWithAdapter } from "@/lib/email/resend-adapter";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
     const audienceId = process.env.RESEND_AUDIENCE_ID?.trim();
 
     if (!apiKey) {
-      console.info("[MockNewsletterAdapter] Subscription recorded in dev:", { email });
+      if (process.env.NODE_ENV === "production") throw new Error("Email delivery unavailable");
       return NextResponse.json({ ok: true, mode: "mock" });
     }
 
@@ -40,21 +41,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, mode: "resend-audience" });
     }
 
-    const notifyEmail = process.env.RFQ_NOTIFY_EMAIL?.trim();
-    const fromEmail =
-      process.env.RFQ_FROM_EMAIL?.trim() || "SourceInIndia Desk <noreply@sourceinindia.com>";
-    if (notifyEmail) {
-      await resend.emails.send({
-        from: fromEmail,
-        to: notifyEmail,
-        subject: `[SourceInIndia Market Intelligence] New Subscriber: ${email}`,
-        text: `New market intelligence signup: ${email}`,
-      });
-    }
+    await sendEmailWithAdapter({
+      to: notificationRecipient(),
+      subject: "New SourceInIndia newsletter subscriber",
+      text: "New market intelligence signup: " + email,
+    });
 
     return NextResponse.json({ ok: true, mode: "resend-notify" });
-  } catch (err) {
-    console.error("Newsletter route error:", err);
+  } catch {
+    console.error("Newsletter route error");
     return NextResponse.json(
       { error: "Unable to complete signup right now. Please try again." },
       { status: 500 }
