@@ -7,5 +7,5 @@ export const IMAGE_PROTECTION_ENABLED = true;
 
 export const IMAGE_WATERMARK_TEXT = "SourceInIndia";
 export const IMAGE_COPYRIGHT_NOTICE =
-  "© sourceinindia.in — Technical documentation & component visuals. All rights reserved.";
+  "© 2026 SourceInIndia. All rights reserved";
 
