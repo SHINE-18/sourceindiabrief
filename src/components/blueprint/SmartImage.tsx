@@ -1,15 +1,20 @@
-import { hasPublicAsset } from "@/lib/media";
+"use client";
+
+import { useState } from "react";
 import { SmartImageView, type SmartImageViewProps } from "./SmartImageView";
 
-export type SmartImageProps = Omit<SmartImageViewProps, "hasAsset">;
+export type SmartImageProps = Omit<SmartImageViewProps, "hasAsset" | "onImageError">;
 
-/**
- * Server Component wrapper around SmartImageView.
- * Checks whether `src` exists inside `/public` at build/request time so missing
- * photographs cleanly render the Blueprint SVG placeholder with zero 404 requests.
- */
 export function SmartImage({ src, ...props }: SmartImageProps) {
-  const hasAsset = hasPublicAsset(src);
-  return <SmartImageView src={src} hasAsset={hasAsset} {...props} />;
+  // Cloudflare serves public assets separately from the worker filesystem.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  return (
+    <SmartImageView
+      {...props}
+      src={src}
+      hasAsset={Boolean(src) && failedSrc !== src}
+      onImageError={() => setFailedSrc(src)}
+    />
+  );
 }
 

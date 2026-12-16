@@ -8,6 +8,7 @@ import { SectionCut } from "./SectionCut";
 export interface SmartImageViewProps {
   src: string;
   hasAsset: boolean;
+  onImageError?: () => void;
   alt: string;
   width: number;
   height: number;
@@ -153,6 +154,7 @@ function CategoryBlueprintGlyph({
 export function SmartImageView({
   src,
   hasAsset,
+  onImageError,
   alt,
   width,
   height,
@@ -189,6 +191,7 @@ export function SmartImageView({
         <>
           <Image
             src={src}
+            onError={onImageError}
             alt={alt}
             width={width}
             height={height}
