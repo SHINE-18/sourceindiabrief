@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+import { generateRfqReference } from "./reference";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { RfqFileDescriptor, RfqSubmissionInput } from "./schema";
 
@@ -14,14 +14,6 @@ function getSupabaseAdmin(): SupabaseClient | null {
 
 export function sanitizeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
-}
-
-export function generateRfqReference(date = new Date()): string {
-  const yyyy = date.getUTCFullYear();
-  const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(date.getUTCDate()).padStart(2, "0");
-  const suffix = crypto.randomBytes(2).toString("hex").toUpperCase();
-  return `SII-RFQ-${yyyy}${mm}${dd}-${suffix}`;
 }
 
 export interface SignedUploadTarget {

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { notificationRecipient, sendEmailWithAdapter } from "@/lib/email/resend-adapter";
 import { checkRfqRateLimit, extractClientIp, hashIpAddress } from "@/lib/rfq/rate-limit";
 import { rfqSubmissionSchema } from "@/lib/rfq/schema";
-import { persistRfqRecord } from "@/lib/rfq/supabase-adapter";
+import { generateRfqReference } from "@/lib/rfq/reference";
 import { verifyTurnstileToken } from "@/lib/rfq/turnstile";
 
 function escapeHtml(value: string): string {
@@ -44,6 +44,17 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+    if (data.files.length) {
+      return NextResponse.json({ error: "Please arrange drawing transfer separately after submitting your RFQ." }, { status: 400 });
+    }
+
+    if (!process.env.RESEND_API_KEY?.trim() || !process.env.RFQ_FROM_EMAIL?.trim() ||
+        (process.env.NODE_ENV === "production" && !process.env.TURNSTILE_SECRET_KEY?.trim())) {
+      return NextResponse.json(
+        { error: "Online RFQ submission is temporarily unavailable. Your inputs are preserved. You can reach us at hello@sourceinindia.in." },
+        { status: 503 }
+      );
+    }
 
     const turnstile = await verifyTurnstileToken(data.turnstileToken, rawIp);
     if (!turnstile.success) {
@@ -54,19 +65,7 @@ export async function POST(request: Request) {
     }
 
     const internalEmail = notificationRecipient();
-    const { reference, mode: dbMode, fileLinks } = await persistRfqRecord(data, ipHash);
-
-    const fileListHtml =
-      fileLinks.length > 0
-        ? `<ul>${fileLinks
-            .map((f) => {
-              const kb = Math.max(1, Math.round(f.size / 1024));
-              return f.signedDownloadUrl
-                ? `<li><a href="${escapeHtml(f.signedDownloadUrl)}">${escapeHtml(f.name)}</a> (${kb} KB · 7-day signed link)</li>`
-                : `<li>${escapeHtml(f.name)} (${kb} KB · key: ${escapeHtml(f.key)})</li>`;
-            })
-            .join("")}</ul>`
-        : "<p>No files attached.</p>";
+    const reference = generateRfqReference();
 
     // 1. Internal notification email
     await sendEmailWithAdapter({
@@ -88,13 +87,11 @@ export async function POST(request: Request) {
         <p>${escapeHtml(data.description).replace(/\n/g, "<br />")}</p>
         ${data.notes ? `<h3>Additional Notes</h3><p>${escapeHtml(data.notes).replace(/\n/g, "<br />")}</p>` : ""}
         ${data.basket.length > 0 ? `<h3>Basket Items</h3><ul>${data.basket.map((b) => `<li>${escapeHtml(b.label)} (${escapeHtml(b.categorySlug)})</li>`).join("")}</ul>` : ""}
-        <h3>Attached Files</h3>
-        ${fileListHtml}
       `,
     });
 
     // 2. Buyer auto-confirmation email
-    await sendEmailWithAdapter({
+    const confirmationSent = await sendEmailWithAdapter({
       to: data.email,
       replyTo: "hello@sourceinindia.in",
       subject: `RFQ Confirmation ${reference} — SourceInIndia`,
@@ -109,11 +106,14 @@ export async function POST(request: Request) {
         </ol>
         <p>Please reply to this email quoting <strong>${escapeHtml(reference)}</strong> if you need to add updated revisions.</p>
       `,
+    }).then((result) => result.mode === "resend").catch(() => {
+      console.error("RFQ buyer confirmation failed");
+      return false;
     });
 
     return NextResponse.json({
       reference,
-      mode: dbMode,
+      confirmationSent,
     });
   } catch {
     console.error("RFQ submission error");

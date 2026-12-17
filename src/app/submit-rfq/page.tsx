@@ -7,7 +7,7 @@ import { IMAGE_PROTECTION_ENABLED } from "@/lib/image-protection";
 export const metadata: Metadata = {
   title: "Submit RFQ — Confidential Drawing Intake",
   description:
-    "Submit engineering drawings, quantities, and material specs for confidential component sourcing from qualified Indian manufacturers.",
+    "Submit quantities and material specifications for confidential component sourcing from qualified Indian manufacturers.",
 };
 
 export default function SubmitRfqPage() {
@@ -27,14 +27,12 @@ export default function SubmitRfqPage() {
           <p className="opening-label">RFQ desk</p>
           <h1>Request a quotation</h1>
           <p className="opening-summary">
-            Upload CAD models or 2D drawings, specify material standards and target quantities, or
-            request a mutual NDA prior to sharing proprietary specifications.
+            Describe your component, material and quantities. We?ll arrange drawing transfer separately. You can request a mutual NDA in the form.
           </p>
           <details className="intake-note">
             <summary>How we handle your drawings</summary>
             <p>
-              Your enquiry and drawings are encrypted. Only our sourcing engineers can access them
-              for routing and quotation review. Distribution requires NDA sign-off.
+              Tell us if you need an NDA before sharing drawings. Our team will follow up to arrange the transfer.
             </p>
           </details>
         </div>

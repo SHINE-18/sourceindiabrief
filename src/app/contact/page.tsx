@@ -41,8 +41,7 @@ export default function ContactPage() {
                 Have CAD or 2D drawings ready?
               </h2>
               <p className="text-sm text-paper-steel">
-                Our 3-step RFQ Desk supports encrypted upload of STEP, IGES, DWG, DXF, and PDF
-                files (up to 50 MB per file / 100 MB total).
+                Share your requirements first. Our team will follow up to arrange drawing transfer.
               </p>
               <ButtonLink href="/submit-rfq" variant="primary" size="md">
                 Open RFQ Desk

@@ -83,8 +83,7 @@ export function ContactForm() {
           Thank you—your enquiry has been received
         </h2>
         <p className="text-sm text-paper-steel">
-          If you also have drawings ready for quoting, you can attach STEP, DWG, or PDF files
-          directly through our confidential RFQ Desk.
+          If drawings are ready, mention them in your enquiry so we can arrange a transfer.
         </p>
         <Button variant="secondary" surface="paper" size="sm" onClick={() => setSubmitted(false)}>
           Send Another Message

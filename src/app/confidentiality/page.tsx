@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 export const metadata: Metadata = {
   title: "Drawing Confidentiality & NDA Policy",
   description:
-    "How SourceInIndia protects buyer CAD models, engineering drawings, private storage buckets, and pre-upload NDA execution.",
+    "How SourceInIndia protects buyer CAD models, engineering drawings, and NDA requests before drawing transfer.",
 };
 
 // DRAFT_COPY — flagged for client & legal counsel sign-off prior to launch
@@ -24,8 +24,7 @@ export default function ConfidentialityPage() {
             Drawing Confidentiality &amp; File Handling
           </h1>
           <p className="max-w-[65ch] text-base text-paper-steel">
-            Protecting proprietary designs is non-negotiable. This document outlines how uploaded
-            drawings are stored, who sees them, and how to execute an NDA before uploading files.
+            Protecting proprietary designs is non-negotiable. This page explains how to request an NDA and arrange drawing transfer.
           </p>
         </div>
       </section>
@@ -38,12 +37,10 @@ export default function ConfidentialityPage() {
               <span>Private Encrypted Vault</span>
             </div>
             <h2 className="font-display text-xl font-bold text-paper-ink">
-              No public file URLs
+              Drawing transfer after your RFQ
             </h2>
             <p className="text-sm leading-relaxed text-paper-steel">
-              Drawings uploaded via `/submit-rfq` go directly to a locked, non-public storage bucket
-              over TLS. Internal team notifications use short-lived signed links (7-day expiry);
-              files are never indexed or exposed on public endpoints.
+              Submit your requirements through the RFQ form. Our team will follow up to agree on how to transfer your drawings.
             </p>
           </Card>
 
@@ -53,7 +50,7 @@ export default function ConfidentialityPage() {
               <span>NDA First Option</span>
             </div>
             <h2 className="font-display text-xl font-bold text-paper-ink">
-              Execute a mutual NDA prior to upload
+              Execute a mutual NDA before sharing drawings
             </h2>
             <p className="text-sm leading-relaxed text-paper-steel">
               You can submit an RFQ with the &ldquo;Please send an NDA before I share files&rdquo;

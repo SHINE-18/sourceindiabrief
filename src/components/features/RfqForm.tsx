@@ -1,16 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
-  FileUp,
-  Lock,
-  RefreshCw,
-  Trash2,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -21,29 +16,11 @@ import type { BasketItem, CategorySlug } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { trackAnalyticsEvent } from "@/lib/analytics/events";
 import { useRfqBasketStore } from "@/lib/rfq/basket-store";
-import {
-  isAcceptedRfqFile,
-  RFQ_ACCEPTED_EXTENSIONS,
-  RFQ_MAX_FILE_BYTES,
-  RFQ_MAX_FILES,
-  RFQ_MAX_TOTAL_BYTES,
-  rfqSubmissionSchema,
-} from "@/lib/rfq/schema";
+import { rfqSubmissionSchema } from "@/lib/rfq/schema";
 import { RfqQualityMeter } from "./RfqQualityMeter";
 import { TurnstileWidget } from "./TurnstileWidget";
 
 const DRAFT_STORAGE_KEY = "sii-rfq-draft-v1";
-
-interface UploadItemState {
-  localId: string;
-  file: File;
-  name: string;
-  size: number;
-  status: "uploading" | "done" | "error";
-  progress: number;
-  key?: string;
-  error?: string;
-}
 
 interface DraftFields {
   name: string;
@@ -85,40 +62,6 @@ const initialDraft: DraftFields = {
   consent: false,
 };
 
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024 * 1024) {
-    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  }
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function uploadFileWithProgress(
-  url: string,
-  file: File,
-  onProgress: (pct: number) => void
-): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open("PUT", url, true);
-    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) {
-        onProgress(Math.min(99, Math.round((e.loaded / e.total) * 100)));
-      }
-    };
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        onProgress(100);
-        resolve();
-      } else {
-        reject(new Error(`Storage upload returned HTTP ${xhr.status}`));
-      }
-    };
-    xhr.onerror = () => reject(new Error("Network error uploading file"));
-    xhr.send(file);
-  });
-}
-
 export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
   const router = useRouter();
   const pushToast = useToastStore((s) => s.push);
@@ -130,16 +73,13 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [form, setForm] = useState<DraftFields>(initialDraft);
   const [basketDraft, setBasketDraft] = useState<BasketItem[]>([]);
-  const [uploads, setUploads] = useState<UploadItemState[]>([]);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [fileError, setFileError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   const submitted = useRef(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Hydrate autosaved draft + ?category= query param + Zustand basket
   useEffect(() => {
@@ -215,125 +155,6 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
     removeStoreBasketItem(id);
   };
 
-  const processSingleUpload = useCallback(async (item: UploadItemState) => {
-    setUploads((prev) =>
-      prev.map((u) =>
-        u.localId === item.localId
-          ? { ...u, status: "uploading", progress: 15, error: undefined }
-          : u
-      )
-    );
-
-    try {
-      const res = await fetch("/api/rfq/upload-url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          files: [{ name: item.name, size: item.size, type: item.file.type }],
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        throw new Error(json.error || "Upload preparation rejected");
-      }
-
-      const target = json.targets?.[0] as
-        | { key: string; signedUrl: string | null; mode: "supabase" | "mock" }
-        | undefined;
-      if (!target) {
-        throw new Error("Missing upload target");
-      }
-
-      if (target.mode === "supabase" && target.signedUrl) {
-        await uploadFileWithProgress(target.signedUrl, item.file, (pct) => {
-          setUploads((prev) =>
-            prev.map((u) => (u.localId === item.localId ? { ...u, progress: pct } : u))
-          );
-        });
-      } else {
-        setUploads((prev) =>
-          prev.map((u) => (u.localId === item.localId ? { ...u, progress: 100 } : u))
-        );
-      }
-
-      setUploads((prev) =>
-        prev.map((u) =>
-          u.localId === item.localId
-            ? { ...u, status: "done", progress: 100, key: target.key }
-            : u
-        )
-      );
-    } catch (err) {
-      setUploads((prev) =>
-        prev.map((u) =>
-          u.localId === item.localId
-            ? {
-                ...u,
-                status: "error",
-                progress: 0,
-                error: err instanceof Error ? err.message : "Upload failed",
-              }
-            : u
-        )
-      );
-    }
-  }, []);
-
-  const handleFilesSelected = (fileList: FileList | null) => {
-    if (!fileList || fileList.length === 0) return;
-    setFileError(null);
-
-    const incoming = Array.from(fileList);
-    if (uploads.length + incoming.length > RFQ_MAX_FILES) {
-      setFileError(`Maximum ${RFQ_MAX_FILES} files allowed per RFQ.`);
-      return;
-    }
-
-    const currentTotal = uploads.reduce((sum, u) => sum + u.size, 0);
-    let runningTotal = currentTotal;
-    const validToQueue: UploadItemState[] = [];
-
-    for (const file of incoming) {
-      if (!isAcceptedRfqFile(file.name)) {
-        setFileError(
-          `"${file.name}" is not an accepted type (${RFQ_ACCEPTED_EXTENSIONS.join(", ")}).`
-        );
-        return;
-      }
-      if (file.size <= 0) {
-        setFileError(`"${file.name}" is empty (0 bytes) and cannot be uploaded.`);
-        return;
-      }
-      if (file.size > RFQ_MAX_FILE_BYTES) {
-        setFileError(`"${file.name}" exceeds the 50 MB per-file limit.`);
-        return;
-      }
-      runningTotal += file.size;
-      if (runningTotal > RFQ_MAX_TOTAL_BYTES) {
-        setFileError("Combined files exceed the 100 MB total RFQ limit.");
-        return;
-      }
-
-      validToQueue.push({
-        localId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        file,
-        name: file.name,
-        size: file.size,
-        status: "uploading",
-        progress: 5,
-      });
-    }
-
-    setUploads((prev) => [...prev, ...validToQueue]);
-    for (const queued of validToQueue) {
-      void processSingleUpload(queued);
-    }
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
   const validateStep1 = (): boolean => {
     const errors: Record<string, string> = {};
     if (form.name.trim().length < 2) errors.name = "Please enter your name";
@@ -390,22 +211,10 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
     e.preventDefault();
     setSubmitError(null);
 
-    if (uploads.some((u) => u.status === "uploading")) {
-      setSubmitError("Please wait for all drawing uploads to complete before submitting.");
-      return;
-    }
-
-    if (uploads.some((u) => u.status === "error")) {
-      setSubmitError("One or more file uploads failed. Retry or remove failed files before submitting.");
-      return;
-    }
-
     const payload = {
       ...form,
       basket: basketDraft,
-      files: uploads
-        .filter((u) => u.status === "done" && u.key)
-        .map((u) => ({ key: u.key!, name: u.name, size: u.size })),
+      files: [],
       turnstileToken,
     };
 
@@ -443,7 +252,6 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
       } catch {}
       trackAnalyticsEvent("rfq_submit", {
         categoriesCount: clientCheck.data.categories.length,
-        filesCount: clientCheck.data.files.length,
       });
       clearBasket();
       pushToast({
@@ -473,7 +281,7 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
               {[
                 { num: 1, label: "1. About you" },
                 { num: 2, label: "2. Requirement" },
-                { num: 3, label: "3. Files & review" },
+                { num: 3, label: "3. Review & send" },
               ].map((s) => {
                 const isActive = step === s.num;
                 const isDone = step > s.num;
@@ -887,133 +695,24 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
                     Back
                   </Button>
                   <Button type="button" variant="primary" size="lg" onClick={goNext}>
-                    Continue to Files &amp; Confirm
+                    Continue to Review
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Button>
                 </div>
               </div>
             ) : null}
 
-            {/* STEP 3: FILES & CONFIRM */}
+            {/* STEP 3: REVIEW & SEND */}
             {step === 3 ? (
               <div key="rfq-page-3" className="rfq-folio-step space-y-6">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-paper-ink">
-                    Drawings, NDA &amp; Confirmation
+                    Review &amp; send
                   </h2>
                   <p className="mt-1 text-sm text-paper-steel">
-                    Attach drawings directly or request a mutual NDA prior to file transfer.
+                    Send your requirements now. Our team will arrange drawing transfer separately. You can request an NDA below.
                   </p>
                 </div>
-
-                {/* Upload Zone + Confidentiality Notice side by side */}
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-                  <div className="md:col-span-7">
-                    <label
-                      htmlFor="rfq-file-input"
-                      className="flex min-h-40 flex-col items-center justify-center rounded-[4px] border border-dashed border-accent/60 bg-white p-5 text-center transition-colors hover:border-accent cursor-pointer"
-                    >
-                      <FileUp aria-hidden="true" className="h-7 w-7 text-accent-paper" />
-                      <span className="mt-2 font-display text-sm font-semibold text-paper-ink">
-                        Select CAD &amp; PDF drawings
-                      </span>
-                      <span className="mt-1 text-sm text-paper-steel">
-                        PDF, DWG, DXF, STEP, STP, IGES, IGS, ZIP, PNG, JPG · Max 50 MB each · 10
-                        files / 100 MB total
-                      </span>
-                      <input
-                        ref={fileInputRef}
-                        id="rfq-file-input"
-                        type="file"
-                        multiple
-                        accept={RFQ_ACCEPTED_EXTENSIONS.map((ext) => `.${ext}`).join(",")}
-                        onChange={(e) => handleFilesSelected(e.target.files)}
-                        className="sr-only"
-                      />
-                    </label>
-                  </div>
-
-                  <div className="md:col-span-5 rounded-[4px] border border-line-paper bg-paper-2 p-4 flex flex-col justify-center">
-                    <div className="flex items-center gap-2 text-sm font-medium text-accent-paper">
-                      <Lock aria-hidden="true" className="h-4 w-4 shrink-0" />
-                      <span>Confidential Vault</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-paper-ink">
-                      Files are stored privately and encrypted. Only the sourcing team can access
-                      them. NDA available on request.
-                    </p>
-                  </div>
-                </div>
-
-                {fileError ? (
-                  <p role="alert" className="text-xs text-red-700">
-                    {fileError}
-                  </p>
-                ) : null}
-
-                {/* Per-file progress list */}
-                {uploads.length > 0 ? (
-                  <ul className="space-y-2.5">
-                    {uploads.map((u) => (
-                      <li
-                        key={u.localId}
-                        className="rounded-[4px] border border-line-paper bg-white p-3 text-xs"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate font-mono text-paper-ink">{u.name}</p>
-                            <p className="text-[11px] text-paper-steel">
-                              {formatFileSize(u.size)} ·{" "}
-                              {u.status === "done"
-                                ? "Ready"
-                                : u.status === "uploading"
-                                  ? `Uploading ${u.progress}%`
-                                  : u.error || "Upload failed"}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            {u.status === "done" ? (
-                              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-emerald-700" />
-                            ) : null}
-                            {u.status === "error" ? (
-                              <button
-                                type="button"
-                                onClick={() => void processSingleUpload(u)}
-                                aria-label={`Retry uploading ${u.name}`}
-                                className="rounded-[2px] border border-accent/60 p-1.5 text-accent-paper hover:bg-accent-2/10 cursor-pointer"
-                              >
-                                <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
-                              </button>
-                            ) : null}
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setUploads((prev) => prev.filter((item) => item.localId !== u.localId))
-                              }
-                              aria-label={`Remove ${u.name}`}
-                              className="rounded-[2px] border border-line-paper p-1.5 text-paper-steel hover:text-red-700 cursor-pointer"
-                            >
-                              <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                        <div className="mt-2 h-1 w-full overflow-hidden rounded-[1px] bg-paper-2">
-                          <div
-                            className={cn(
-                              "h-full transition-all duration-150",
-                              u.status === "error"
-                                ? "bg-red-400"
-                                : u.status === "done"
-                                  ? "bg-emerald-400"
-                                  : "bg-accent-2"
-                            )}
-                            style={{ width: `${u.progress}%` }}
-                          />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
 
                 <div>
                   <label htmlFor="rfq-notes" className="mb-2 block text-sm font-medium text-paper-ink">
@@ -1050,7 +749,7 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
                         className="mt-1 h-4 w-4 accent-accent-paper"
                       />
                       <span>
-                        I consent to SourceInIndia processing my enquiry details and attached
+                        I consent to SourceInIndia processing my enquiry details and
                         specifications to prepare a sourcing feasibility and quotation response. *
                       </span>
                     </label>
@@ -1087,8 +786,8 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
                 </div>
               ) : null}
               <div className="rfq-folio-sheet rfq-sheet-last" aria-hidden="true">
-                <span>Page 03 · Files &amp; review</span>
-                <span>CAD drawings, NDA &amp; confirm</span>
+                <span>Page 03 · Review &amp; send</span>
+                <span>NDA and submission</span>
               </div>
             </>
           ) : null}
@@ -1099,7 +798,6 @@ export function RfqForm({ embedded = false }: { embedded?: boolean } = {}) {
       {!embedded && <aside className="lg:col-span-4 space-y-6">
         <div className="lg:sticky lg:top-24 space-y-6">
           <RfqQualityMeter
-            hasDrawingOrNda={uploads.some((u) => u.status === "done") || form.nda_requested}
             hasQuantity={form.qty_first.trim().length > 0}
             hasMaterial={form.material.trim().length > 0}
             hasDestination={form.dest_country.trim().length > 0}

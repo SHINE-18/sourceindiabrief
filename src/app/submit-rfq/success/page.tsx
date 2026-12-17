@@ -67,8 +67,8 @@ export default async function SubmitRfqSuccessPage({
           ) : null}
 
           <p className="text-sm leading-relaxed text-paper-steel sm:text-base">
-            A confirmation copy with your reference number has been dispatched to your work email.
-            Keep this reference handy if you send revised drawings.
+            Your enquiry has been submitted.
+            Keep this reference handy when arranging drawing transfer.
           </p>
         </Card>
 

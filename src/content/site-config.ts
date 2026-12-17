@@ -49,6 +49,6 @@ export const primaryNavItems: NavLinkItem[] = [
   { label: "Why India", description: "Manufacturing advantages and procurement opportunities", href: "/why-india" },
   { label: "How We Work", description: "Supplier qualification and procurement methodology", href: "/how-we-work" },
   { label: "Insights", description: "Technical articles, sourcing guides and market intelligence", href: "/insights" },
-  { label: "Submit RFQ", description: "Confidential drawing and requirement submission", href: "/submit-rfq", isCta: true },
+  { label: "Submit RFQ", description: "Send your sourcing requirements", href: "/submit-rfq", isCta: true },
 ];
 

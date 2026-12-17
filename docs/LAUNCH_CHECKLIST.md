@@ -25,8 +25,6 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible site domain (only loads after cookie consent) | Optional |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public site key | Yes |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile server secret key | Yes |
-| `SUPABASE_URL` | Supabase project URL (`https://<ref>.supabase.co`) | Yes |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only service role key (bypasses RLS strictly in API routes) | Yes |
 | `RESEND_API_KEY` | Resend transactional email API key | Yes |
 | `RFQ_NOTIFY_EMAIL` | Internal sourcing inbox receiving RFQ & contact alerts | Yes |
 | `RFQ_FROM_EMAIL` | Verified sender address on Resend domain (`noreply@sourceinindia.in`) | Yes |
@@ -36,19 +34,12 @@ Configure all secrets in Vercel Production & Preview Environments (never commit 
 
 Set RFQ_NOTIFY_EMAIL privately on the hosting server. Configure hello@sourceinindia.in as a forwarding alias to that inbox at the mail provider. Send replies through the public alias to keep the destination private. Test direct mail, buyer replies and form notifications separately.
 
-## 3. Supabase & Resend Setup
+## 3. RFQ email delivery
 
-1. Create a dedicated Supabase project.
-2. Open **Supabase SQL Editor** and execute `supabase/schema.sql`:
-   - Creates `public.rfq_submissions` with Row Level Security enabled and `anon`/`authenticated` access revoked.
-   - Creates the private `rfq-files` Storage bucket (`public = false`, `50 MB` file cap).
-3. Verify `next.config.ts` CSP `connect-src` matches your Supabase project URL (`https://*.supabase.co`).
-4. In **Resend**, verify DKIM/SPF/DMARC DNS records for your sending domain (`sourceinindia.in`) before setting `RFQ_FROM_EMAIL`.
-5. Run an end-to-end live preview submission on `/submit-rfq` with a real `.step` or `.pdf` file and verify:
-   - File uploads directly to private `rfq-files` bucket.
-   - Record appears in `rfq_submissions` with `ip_hash` (not raw IP).
-   - Internal notification email arrives with 7-day signed download URL.
-   - Buyer auto-confirmation email arrives with `SII-RFQ-YYYYMMDD-XXXX` reference.
+1. Verify the sending domain in Resend and set the sender, private notification inbox and API key.
+2. Set both Turnstile keys for the production domain.
+3. Send a test RFQ. Check the notification and confirmation, and verify that they share the same reference number.
+4. Test the NDA request and confirm how the team will arrange drawing transfer separately.
 
 ---
 

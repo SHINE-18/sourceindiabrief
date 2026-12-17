@@ -211,7 +211,7 @@ export default async function IndustryDetailPage({
               Sourcing replacement wear parts or OEM assemblies for {ind.title.toLowerCase()}?
             </h2>
             <p className="mt-1.5 text-sm text-paper-steel">
-              Upload your drawings or part list to start feasibility and supplier matching.
+              Describe the parts you need so we can review feasibility and match suppliers.
             </p>
           </div>
           <ButtonLink href="/submit-rfq" variant="primary" size="lg">

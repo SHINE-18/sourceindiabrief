@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             <p className="mt-1.5">
               When you submit a contact enquiry or Request for Quotation (RFQ), we collect business
               contact details (name, company, role, work email, country, phone/WhatsApp if
-              provided), technical component descriptions, and any CAD/PDF drawings you upload.
+              provided), technical component descriptions and any drawings you share separately.
             </p>
           </div>
           <div>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
             <p className="mt-1.5">
               For abuse prevention on RFQ submissions, request IP addresses are processed solely as
               one-way cryptographic hashes (`ip_hash`) for rate limiting—raw IP addresses are not
-              persisted in the RFQ table.
+              stored by the RFQ form.
             </p>
           </div>
           <div>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-display text-lg font-semibold text-paper-ink">5. Deletion Requests</h2>
             <p className="mt-1.5">
-              You may request deletion or export of submitted RFQ records and uploaded drawings at
+              You may request deletion or export of submitted RFQ records and drawings shared separately at
               any time via the Contact page.
             </p>
           </div>

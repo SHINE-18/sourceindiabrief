@@ -3,7 +3,6 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
 
 export interface RfqQualityMeterProps {
-  hasDrawingOrNda: boolean;
   hasQuantity: boolean;
   hasMaterial: boolean;
   hasDestination: boolean;
@@ -11,14 +10,12 @@ export interface RfqQualityMeterProps {
 }
 
 export function RfqQualityMeter({
-  hasDrawingOrNda,
   hasQuantity,
   hasMaterial,
   hasDestination,
   hasDeadline,
 }: RfqQualityMeterProps) {
   const checks = [
-    { label: "Drawing attached (or NDA requested)", done: hasDrawingOrNda },
     { label: "First-order quantity", done: hasQuantity },
     { label: "Material specification", done: hasMaterial },
     { label: "Destination country", done: hasDestination },

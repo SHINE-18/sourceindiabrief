@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 const workflowSteps = [
   {
     code: "01",
-    title: "RFQ & Drawing Intake",
+    title: "Requirements and drawing review",
     detail:
-      "Receive controlled 2D/3D CAD files, material grades, quantities, and destination requirements under confidential vault storage (or prior NDA).",
+      "Review the material grade, quantities and destination. Agree on drawing transfer and any NDA requirements separately.",
   },
   {
     code: "02",
@@ -108,7 +108,7 @@ export default function HowWeWorkPage() {
         <div className="space-y-4 lg:sticky lg:top-24">
           <PartLabel variant="paper" code="TIMELINE" label="09-STEP SOURCING SEQUENCE" />
           <h2 className="font-display text-3xl font-bold text-paper-ink">
-            From Drawing Upload to Dock Delivery
+            From Drawing Review to Dock Delivery
           </h2>
           <figure><Image src="/images/editorial/process-workbench.webp" alt="Machined housing and shaft beside an engineering drawing and caliper" width={1254} height={1254} sizes="(max-width: 768px) 100vw, 45vw" /><figcaption className="mt-2 text-sm text-paper-steel">Illustrative housing and shaft.</figcaption></figure>
         </div>
@@ -222,7 +222,7 @@ export default function HowWeWorkPage() {
               Start with Step 01: send a drawing or component list
             </h2>
             <p className="mt-1 text-sm text-paper-steel">
-              NDA available prior to file upload. Files stay strictly confidential.
+              You can request an NDA before sharing drawings.
             </p>
           </div>
           <ButtonLink href="/submit-rfq" variant="primary" size="lg">
